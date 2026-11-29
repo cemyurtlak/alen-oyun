@@ -58,7 +58,20 @@
   <!-- Oyunu cihaza kaydet: sonraki açılışlar anında, görseller/sesler önbellekten -->
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+      window.addEventListener('load', () => {
+        // sw.js ve listesi her açılışta sunucudan kontrol edilir (önbellekten değil)
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+          reg.update().catch(() => {});
+          document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+        }).catch(() => {});
+        // yeni sürüm devreye girince sayfayı bir kez kendiliğinden yenile (eski kod çalışmaya devam etmesin)
+        const hadController = !!navigator.serviceWorker.controller;
+        let reloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!hadController || reloaded) return;
+          reloaded = true; location.reload();
+        });
+      });
     }
   </script>
 </body>

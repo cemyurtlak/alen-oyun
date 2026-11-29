@@ -4,6 +4,26 @@
 
 ---
 
+## Aşama 24 — Güncellemeler telefona hemen gelsin
+**Tarih:** 29.11.2026
+
+**Sorun (Cem):** "Oyuna güncelleme gitti mi, değişiklik yok gibi."
+
+**Bulgu:** GitHub'a gönderim başarılıydı (1a4ce4a). Yayındaki `penguin.js` yeni sürümdü (Chrome'da kontrol edildi:
+Last-Modified 29.11.2026 19:11, servis çalışanı sürümü 21c00d6e93). Telefon eski sürümü üç sebeple gösteriyordu:
+- GitHub Pages dosyaları tarayıcıda 10 dk saklatıyor; servis çalışanının "önce ağ" isteği bu önbellekten geliyordu.
+- Yeni servis çalışanı devreye girse de açık sayfa eski kodla çalışmaya devam ediyordu.
+- `sw.js` güncellemesi tarayıcının kendi zamanlamasına kalmıştı.
+
+**Yapılanlar:**
+- `sw.js`: kod dosyaları `fetch(..., { cache: 'no-cache' })` ile her seferinde sunucudan doğrulanır.
+- `index.html`: servis çalışanı `updateViaCache: 'none'` ile kaydedilir. Açılışta ve uygulamaya geri dönüldüğünde
+  güncelleme kontrol edilir. Yeni sürüm devreye girince sayfa bir kez kendiliğinden yenilenir (ilk kurulumda yenilenmez).
+
+**Değişen dosyalar:** `sw.js`, `index.html`, bu günlük.
+
+---
+
 ## Aşama 23 — Penguen Kayıyor büyük güncelleme + ev düğmesi + kenardan dokunma
 **Tarih:** 29.11.2026
 
