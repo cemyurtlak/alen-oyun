@@ -62,6 +62,8 @@
 | Dans: gerçek çocuk videoları (Pexels, sessiz, 360p), müzik oyunun kendi `Music` motorundan | Cem çizim bebekleri "saçma" buldu, gerçekten dans eden çocuk istedi; videolar küçük tutuldu (toplam 2,8 MB) |
 | 3B oyunlar Three.js r158 klasik derlemesiyle (`js/vendor/three.min.js`, `window.THREE`); yalnızca o oyun açılınca dinamik yüklenir | Modül derlemesi `file://` ve eski tarayıcılarda sorun çıkarır; 650 KB'lık dosya diğer bölümlerin açılışını yavaşlatmasın. Dosyanın başındaki uyarı satırı kaldırıldı (`!function…` ile) |
 | Yeni "en başta" kartlar `home.js` FIRST listesine eklenir | Kayıtlı sıra varsa yeni kartlar normalde en sona düşüyor |
+| Dokunma güvencesi `core.js` sonunda: düğmeye inen ve ≤40 px kayan dokunuş tıklama sayılır | Basınca küçülen/yüzen kartlarda kenardan dokunuş kayboluyordu. Yeni oyunda tıklama yerine `pointerdown` kullanılıyorsa sorun olmaz; çift sayım korunur |
+| Penguen oyununda pist `buildCourse()` ile her turda yeniden üretilir (rastgele kıvrım `CRV` + dizilim); nesneler pist eksenine göre `lx` (yanal konum) ile saklanır | Dünya x = `cx(z) + lx`; çarpışmalar yanal konumla hesaplanır |
 | Yüzdelik `padding` kullanılmaz | Yüzde, düğme yerine kapsayıcı genişliğine göre hesaplanıyor → görseller küçülüyordu |
 
 ## Yayın

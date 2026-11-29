@@ -287,3 +287,23 @@ const G = (() => {
     activities: {}    // etkinlik dosyaları buraya kaydolur
   };
 })();
+
+/* Dokunma güvencesi (Aşama 23): kartlar basılınca küçüldüğü/yüzdüğü için KENARINDAN basınca parmak kalktığında
+   kartın dışında kalıyor ve tarayıcı "tıklama" saymıyordu (ör. "İtfaiye"yi seçmek için tam ortaya basmak gerekiyordu).
+   Parmak bir düğmeye inip çok kaymadan (≤40 px, ≤0,8 sn) kalkarsa, tarayıcı tıklama üretmediyse biz üretiriz.
+   Aynı dokunuş iki kez sayılmaz. */
+(() => {
+  let down = null;
+  const SEL = 'button, .tile, [data-tap]';
+  document.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest && e.target.closest(SEL);
+    down = b ? { b, x: e.clientX, y: e.clientY, t: performance.now(), clicked: false } : null;
+  }, true);
+  document.addEventListener('click', (e) => { if (down && (down.b === e.target || down.b.contains(e.target))) down.clicked = true; }, true);
+  document.addEventListener('pointerup', (e) => {
+    const d = down;
+    if (!d) return;
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 40 || performance.now() - d.t > 800) return;
+    setTimeout(() => { if (!d.clicked && d.b.isConnected && !d.b.disabled) { d.clicked = true; d.b.click(); } }, 90);
+  }, true);
+})();

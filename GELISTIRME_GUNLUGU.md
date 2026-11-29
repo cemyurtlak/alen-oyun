@@ -4,6 +4,87 @@
 
 ---
 
+## Aşama 23 — Penguen Kayıyor büyük güncelleme + ev düğmesi + kenardan dokunma
+**Tarih:** 29.11.2026
+
+**İstekler (Cem):**
+- Penguen başta daha ileride dursun, çekince ekrana yaklaşsın.
+- Parkur daha uzun olsun.
+- Ara sıra yeşil bir NİTRO düğmesi çıksın; basınca renkli efektlerle hızlansın, sonra yavaşlasın.
+- Parkur dümdüz olmasın, sağa sola kıvrılsın. Benzer oyunları araştırıp fikir ekle.
+- Karakter seçimi olsun: farklı kıyafetli ve boylu penguenler, istenirse kedi ve köpek.
+- Farklı takla şekilleri olsun.
+- Parkurdaki nesnelerin yeri her başlangıçta değişsin.
+- Zıplama rampasından çıkınca bir süre hızlansın. Rampanın kenarına denk gelince içinden geçiyor.
+- Sol üstteki ev düğmesi bazen daralıp ince bir çizgiye dönüşüyor.
+- Diğer oyunlarda seçim için nesnenin tam ortasına dokunmak gerekiyor (ör. "İtfaiye").
+
+**Araştırma:** Snow Rider 3D, Sled Surfers gibi kızak oyunlarında öne çıkanlar: yolda toplanan hediyeler,
+güçlendiriciler (power-up), rampalar, kıvrımlı ve çeşitli parkurlar.
+
+**Yapılanlar (`js/act/penguin.js` baştan yazıldı):**
+- Başlangıç: nişan alırken kamera sabit ve uzakta; karakter ileride durur, çekildikçe ekrana doğru yaklaşır.
+- Pist 560 → 1150 birim (bir tur ~1,5–2 dk).
+- Kıvrımlı pist: merkez çizgisi iki sinüsün toplamı. Pist şeridi, çitler, ağaçlar, kulübeler ve tüm nesneler
+  kıvrımı izler; karakter ve kamera da pist yönüne döner. Virajda karakter hafifçe dışa kayar.
+- Her oyunda yeni parkur: kıvrımların genliği/sıklığı/fazı, nesnelerin dizilimi ve tünellerin yeri rastgele;
+  "Tekrar"da tümü yeniden üretilir.
+- NİTRO: 10–16 sn'de bir yeşil, nabız gibi parlayan roket düğmesi 6 sn görünür. Basınca 4,5 sn:
+  - kızağın roketlerinden alev, iki şerit gökkuşağı izi;
+  - ekranda dönen hız çizgileri, kamera açısı genişler;
+  - motor uğultusu, konfeti, övgü sesi.
+  Nitrodayken engeller çarpınca karakteri yavaşlatmadan havaya uçar. Sonra hız yavaşça normale iner.
+- Yeşil ok pistleri (yerde): üstünden geçince kısa hızlanma.
+- Rampalar: kızağın kenarı değse bile rampaya çıkar (algılama genişliği ±2,0 → ±2,9). Rampadan çıkınca 2,4 sn hızlanma.
+- 8 farklı takla, art arda aynısı gelmez: geri takla, öne takla, çift takla, fıçı dönüşü, topaç (360°),
+  çift topaç (720°), burgu, yana burgu.
+- Havadaki altın halkalar (⭐ sayacı), hediye kutuları (🎁 sayacı, konfeti patlaması), balıklar (🐟 sayacı).
+- 3 renkli ışıklı buz tüneli: içinde engel yok, balık dizisi ve hızlandırıcı var.
+- Karakter seçimi (altta 7 kart, seçim kaydedilir):
+  - Penguen (mavi bere, kırmızı atkı)
+  - Prenses Penguen (taç, pembe atkı ve fiyonk)
+  - Süper Penguen (rüzgârda dalgalanan kırmızı pelerin, maske; biraz büyük)
+  - Bebek Penguen (küçük, gri tüylü)
+  - Kral Penguen (büyük, sarı boyun lekeleri)
+  - Kedi (turuncu tekir)
+  - Köpek (sarkık kulaklı)
+  Kart resimleri oyun içinde 3B olarak üretilir. Seçince karakterin gerçek sesi (penguen / miyav / hav) ve adı
+  (Piku) çalar; sürüşteki sesler de seçilen karaktere göredir.
+- Hata gizlemesin: oyunun açılışındaki hatalar artık "Yüklenemedi" ile yutulmuyor, konsolda görünüyor.
+
+**Genel düzeltmeler:**
+- Ev ve diğer yuvarlak düğmeler: `flex: 0 0 auto` + kare oran; uzun başlıkta artık ezilmiyor.
+- Kenardan dokunma (`core.js`): kartlar basılınca küçüldüğü/yüzdüğü için kenardan basınca parmak kalkarken kartın
+  dışında kalıyordu ve tıklama sayılmıyordu. Artık parmak bir düğmeye inip çok kaymadan (≤40 px, ≤0,8 sn) kalkarsa
+  tıklama her zaman sayılır; aynı dokunuş iki kez sayılmaz. Tüm oyunlarda geçerli.
+
+**Değişen dosyalar:** `js/act/penguin.js`, `js/core.js`, `js/images.js`, `css/style.css`,
+`assets/img/wrapped_gift.webp` (yeni), `sw.js`/`sw_liste.js`, README, DEVAM_NOTLARI, bu günlük.
+
+**Test durumu:** Headless Chrome (dokunmatik telefon benzetimi, 420×860):
+- Bir seçeneğin kenarından dokunuş sayıldı.
+- Kedi, köpek ve bebek seçildi.
+- Bir tur ~80 sn sürdü (zikzak + 2 nitro): 36 balık, 3 yıldız, 4 hediye toplandı, %100 tamamlandı.
+- "Tekrar"da farklı parkur geldi.
+- Hata yok, kaydı olmayan cümle yok. Ekran görüntüleri kontrol edildi.
+
+---
+
+## Aşama 22 — Penguen sapanda daha çok geri çekiliyor
+**Tarih:** 29.11.2026
+
+**İstek (Cem):** Penguen ilk seferde daha fazla geriye çekilebilsin, bu çok az.
+
+**Yapılanlar (`js/act/penguin.js`):**
+- Geri çekme mesafesi 2,6 → 6,5 birim. İp V şeklinde belirgin gerilir; kamera da geri gelir, penguen görünür kalır.
+- Tam çekiş için gereken parmak hareketi ekran yüksekliğinin %28'inden %42'sine çıktı (daha uzun, daha hissedilir çekiş).
+- Tam çekişte başlangıç hızı 35 → 39.
+- Çekmeye başlayınca el ipucu gizlenir; çok az çekip bırakılırsa ipucu geri gelir.
+
+**Test durumu:** Headless Chrome: tam çekişte penguen sapanın çok gerisine geldi, bırakınca fırladı; hata yok. Ekran görüntüsü kontrol edildi.
+
+---
+
 ## Aşama 21 — Yeni oyun (en başta): Penguen Kayıyor (3B)
 **Tarih:** 29.11.2026
 

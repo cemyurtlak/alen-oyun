@@ -215,5 +215,5 @@ Object.assign(IMG, { '🌬️': 'wind_face', '👆': 'backhand_up', '👂': 'ear
 /* Aşama 18: yeni Fluent görselleri (dinozor, yiyecekler, çekiç) */
 Object.assign(IMG, {
   '🦕': 'sauropod', '🦖': 't_rex', '🦴': 'bone', '🍯': 'honey_pot', '🌿': 'herb', '🔨': 'hammer',
-  '🥬': 'leafy_green', '🪱': 'worm', '🪰': 'fly', '🥜': 'peanuts', '🌱': 'seedling', '🌋': 'volcano', '🌴': 'palm_tree', '⚽': 'soccer_ball'
+  '🥬': 'leafy_green', '🪱': 'worm', '🪰': 'fly', '🥜': 'peanuts', '🌱': 'seedling', '🌋': 'volcano', '🌴': 'palm_tree', '⚽': 'soccer_ball', '🎁': 'wrapped_gift'
 });

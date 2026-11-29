@@ -29,7 +29,7 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 ### 🎮 Oyunlar
 | Oyun | Ne yapar? |
 |---|---|
-| **Penguen Kayıyor** 🐧 | 3B karlı pist: sapanı aşağı çek-bırak → penguen lastik kızakla kayar; sola/sağa basarak engellerden kaç, rampalardan zıpla ve takla at, balıkları topla |
+| **Penguen Kayıyor** 🐧 | 3B karlı, kıvrımlı ve her oyunda yeniden üretilen pist. 7 karakter (5 penguen, kedi, köpek). Sapanı aşağı çek-bırak; sola/sağa basarak engellerden kaç. Rampalarda 8 çeşit takla, altın halkalar, hediyeler, balıklar, buz tüneli, yeşil NİTRO düğmesi ve ok pistleri |
 | **Kedi Koşusu** | Kediler uzaktan koşarak ekrana yaklaşır ve **ekrana zıplar**, camda pati izi bırakır. Her zıplayan kedi farklı bir gerçek miyavla zıplar (20 farklı kayıt); dokunulan kedi ayrıca sayılır (1–10). Sesler sırayla çalar, üst üste binmez. |
 | **Ses Taklidi** | İnek "Mööö", **uluyan köpek** "Auuuu", kedi, ördek, tavuk... Sesi dinler, hece hece duyar, "Sen yap!" der. Mikrofon çocuğun ses çıkarmasını algılar ve **her denemeyi** ödüllendirir. |
 | **Dans Edelim** 🪩 | Gerçek çocukların dans videoları (Pexels), oyunun neşeli müziğiyle; dansçı seçilir, Alen izleyip birlikte dans eder |
