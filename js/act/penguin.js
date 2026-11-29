@@ -579,6 +579,7 @@ G.activities.penguin = () => {
     const S = { phase: 'aim', pull: 0, x: 0, y: 0, z: 0, v: 0, vx: 0, vy: 0, air: false, airT: 0, airDur: 1, trick: [0, 0, 0], spinY: 0,
       steer: 0, fish: 0, stars: 0, gifts: 0, jumps: 0, shake: 0, endT: 0, lastPraise: 0, t: 0, boost: 0, boostMax: 40, nitroIn: 14, nitroShown: 0 };
     const START_Z = 0.6;
+    if (window.__pgTest) window.__pg = { S, cx: (z) => cx(z), ramps: () => ramps }; // yalnızca otomatik testler için
     const nitroBtn = $('#pgNitro');
     function reset() {
       buildCourse();
@@ -755,7 +756,10 @@ G.activities.penguin = () => {
         } else {
           S.v = Math.max(0, S.v - 14 * dt);
         }
+        const zPrev = S.z;
         S.z -= S.v * dt;
+        // hızlıyken bir karede birkaç birim ilerlenir: nesneler 'üstünden atlanmasın' diye geçiş (süpürme) kontrolü
+        const near = (z0, tol) => Math.abs(z0 - S.z) < tol || (zPrev >= z0 && S.z <= z0);
         // GERÇEKÇİ YANAL HAREKET (Aşama 26): kızak dünyada kendi yönünde gider, pistin kıvrımını kendiliğinden
         // izlemez. S.vx = dünyadaki yanal hız. Basılı tutunca o yöne ivmelenir; bırakınca sürtünmeyle yavaşça
         // azalır (kendi kendine ortalanmaz). Pist dönünce yönlendirilmezse çite yaklaşır, çite değince seker.
@@ -796,11 +800,12 @@ G.activities.penguin = () => {
           let onRamp = false;
           for (const r of ramps) {
             if (r.used) continue;
-            if (S.z <= r.z + 3.2 && S.z > r.z - 0.2 && Math.abs(S.x - r.lx) < 2.9) { // kızağın kenarı rampaya değse de çıkar (içinden geçmez)
+            const crossedTop = zPrev > r.z && S.z <= r.z;   // nitroda bir karede rampanın tepesini geçtiyse
+            if (((S.z <= r.z + 3.2 && S.z > r.z - 0.2) || crossedTop) && Math.abs(S.x - r.lx) < 2.9) { // kızağın kenarı rampaya değse de çıkar (içinden geçmez)
               onRamp = true;
-              const k = Math.min(1, (r.z + 3.2 - S.z) / 3.2);
+              const k = crossedTop ? 1 : Math.min(1, (r.z + 3.2 - S.z) / 3.2);
               S.y = Math.max(S.y, k * 1.25);
-              if (k >= 0.96) {
+              if (k >= 0.96 || S.z <= r.z + 0.15) {
                 r.used = true; S.air = true; S.vy = 10 + Math.min(40, S.v) * 0.16; S.v = Math.min(50, S.v + 3);
                 S.airT = 0; S.airDur = (S.vy + Math.sqrt(S.vy * S.vy + 2 * 20 * S.y)) / 20;
                 let t; do { t = Math.floor(Math.random() * TRICKS.length); } while (t === lastTrick);
@@ -816,10 +821,10 @@ G.activities.penguin = () => {
           if (!onRamp) S.y = Math.max(0, S.y - dt * 6);
         }
         if (S.phase === 'ride') {
-          for (const p of pads) if (!p.used && Math.abs(p.z - S.z) < 2.5 && Math.abs(p.lx - S.x) < 1.5 && S.y < 0.5) { p.used = true; startBoost(1.8, false); }
+          for (const p of pads) if (!p.used && near(p.z, 2.5) && Math.abs(p.lx - S.x) < 1.5 && S.y < 0.5) { p.used = true; startBoost(1.8, false); }
           for (const o of obstacles) {
             if (o.hit) continue;
-            if (Math.abs(o.z - S.z) < 1.05 && Math.abs(o.lx - S.x) < 1.25 && S.y < 1.1) {
+            if (near(o.z, 1.05) && Math.abs(o.lx - S.x) < 1.25 && S.y < 1.1) {
               o.hit = true;
               o.vy = 7; o.vx = (o.lx - S.x >= 0 ? 1 : -1) * 6; o.spin = 8;
               if (S.boost > 0) { SFX.bonk(); o.vy = 12; }
@@ -829,15 +834,15 @@ G.activities.penguin = () => {
           }
           for (const f of fishes) {
             if (f.got) continue;
-            if (Math.abs(f.z - S.z) < 1.3 && Math.abs(f.lx - S.x) < 1.4 && Math.abs(f.y - (S.y + 0.9)) < 1.6) { f.got = true; S.fish++; SFX.ding(); bump('#pgFish', S.fish); }
+            if (near(f.z, 1.3) && Math.abs(f.lx - S.x) < 1.4 && Math.abs(f.y - (S.y + 0.9)) < 1.6) { f.got = true; S.fish++; SFX.ding(); bump('#pgFish', S.fish); }
           }
           for (const h of hoops) {
             if (h.got) continue;
-            if (Math.abs(h.z - S.z) < 1.2 && Math.abs(h.lx - S.x) < 1.8 && Math.abs(h.y - (S.y + 0.8)) < 1.8) { h.got = true; S.stars++; SFX.ring(); bump('#pgStar', S.stars); confettiAt(h.m.position.x, h.y, h.z, 50); }
+            if (near(h.z, 1.2) && Math.abs(h.lx - S.x) < 1.8 && Math.abs(h.y - (S.y + 0.8)) < 1.8) { h.got = true; S.stars++; SFX.ring(); bump('#pgStar', S.stars); confettiAt(h.m.position.x, h.y, h.z, 50); }
           }
           for (const g of gifts) {
             if (g.got) continue;
-            if (Math.abs(g.z - S.z) < 1.2 && Math.abs(g.lx - S.x) < 1.4 && S.y < 1.6) {
+            if (near(g.z, 1.2) && Math.abs(g.lx - S.x) < 1.4 && S.y < 1.6) {
               g.got = true; g.vy = 6; S.gifts++; SFX.gift(); bump('#pgGift', S.gifts);
               confettiAt(g.m.position.x, 1, g.z, 70);
               if (S.gifts % 3 === 1) praise();
