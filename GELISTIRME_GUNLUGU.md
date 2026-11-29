@@ -4,6 +4,53 @@
 
 ---
 
+## Aşama 21 — Yeni oyun (en başta): Penguen Kayıyor (3B)
+**Tarih:** 29.11.2026
+
+**İstek (Cem):** Ana sayfada en başta bir penguen oyunu olsun:
+- Geriye çekip bırakınca karda bir şeyin üstünde kaymaya başlasın.
+- Sağa/sola basınca yavaşça sağa/sola kaysın, engellere çarpmamaya çalışılsın.
+- Bazı yerlerden zıplasın, havada süzülüp düşsün, takla atsın.
+- Ortam ve sesler eğlenceli olsun; gönderdiği oyun görsellerine (karlı pist, sapan ipi, lastik kızakta penguen) benzesin.
+
+**Yapılanlar:**
+- `js/act/penguin.js` (yeni) — Three.js r158 ile 3B oyun. `js/vendor/three.min.js` yalnızca bu oyun açılınca yüklenir,
+  diğer bölümlerin açılışını yavaşlatmaz.
+- Dünya:
+  - Karlı pist (560 birim) ve iki yanda ahşap çit.
+  - Karlı çam ağaçları (instanced, telefonda hızlı), kulübeler, kardan adamlar, uzakta karlı dağlar.
+  - Yağan kar taneleri, kızak arkasında kar püskürtmesi.
+- Penguen: kendi çizimimiz (siyah gövde, beyaz göğüs, iri gözler, pembe yanaklar, turuncu gaga ve ayaklar,
+  kırmızı atkı, ponponlu mavi bere). Sarı lastik kızağın yanlarında görseldeki gibi kırmızı roketler var.
+- Başlangıç: iki direk arasında sapan ipi. Ekran aşağı çekildikçe penguen geri gelir, ip gerilir ve gerilme sesi çıkar.
+  Bırakınca "boing" sesiyle fırlar; ne kadar çekilirse o kadar hızlı başlar. El işaretli animasyon nasıl oynanacağını gösterir.
+- Sürüş:
+  - Ekranın sol/sağ yarısına ya da alttaki büyük ok düğmelerine basılı tutunca yumuşakça o yöne kayar (klavye okları da çalışır).
+  - Hız hiçbir zaman çok düşmez; oyun hep bitişe ulaşır (2 yaş dostu).
+- Engeller (kaya, kardan adam, kütük, buz blok):
+  - Çarpınca "boing" sesi, penguen döner, engel havaya uçar, kamera sallanır ve hız düşer.
+  - Oyun bitmez, bazen "Oooo!" denir.
+- Mavi buz rampaları: penguen zıplar ("vuuu" sesi), havada kanat çırpar ve 1–2 takla atar; iniş "güp" sesi ve kar bulutuyla olur.
+  İlk zıplamada ve ara sıra "Zıpla zıpla!" denir. İnişlerde gerçek penguen sesi ya da kısa övgü gelir.
+- Balıklar: yolda sıralı, rampalardan sonra havada yay şeklinde dizili. Toplayınca "ding" sesi çıkar, sayaç artar.
+- Sesler: kayarken hıza göre değişen kar hışırtısı, arkada oyunun müziği kısık çalar.
+- Bitiş: bayraklı ve balonlu kapı, konfeti, kutlama, "Tekrar" düğmesi.
+- Üstte ilerleme çubuğu (%) ve balık sayacı var.
+- Ana sayfa: kart listenin en başında. Kayıtlı kart sırası olanlarda da en öne eklenir (`home.js` FIRST listesi);
+  basılı tutup taşınabilir.
+- Yeni ses kaydı gerekmedi: "Penguen!", "Zıpla zıpla!", "Oooo!" ve övgüler zaten Piku ile kayıtlıydı; penguen sesi gerçek kayıt.
+
+**Değişen dosyalar:** `js/act/penguin.js` (yeni), `js/vendor/three.min.js` + `THREE_LICENSE.txt` (yeni, MIT),
+`js/data.js`, `js/home.js`, `index.html`, `css/style.css`, `sw.js`/`sw_liste.js`, README, DEVAM_NOTLARI, bu günlük.
+
+**Test durumu:** Headless Chrome (WebGL/SwiftShader), 420×860:
+- İlk kart "Penguen Kayıyor".
+- Çek-bırak ile fırladı; zikzak sürüşte rampalardan takla attı, engellere çarptı, 13–15 balık toplandı.
+- Yaklaşık 50–60 sn'de %100'e ulaşıldı, "Tekrar" düğmesi çıktı.
+- Sayfa hatası yok, kaydı olmayan cümle yok. Ekran görüntüleri kontrol edildi.
+
+---
+
 ## Aşama 20 — Karga ve at sesleri yenilendi
 **Tarih:** 18.11.2026
 

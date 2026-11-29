@@ -73,7 +73,9 @@
       ...CATEGORIES.map((c, i) => ({ key: 'cat:' + c.id, html: (k) => tile(k, c.icon, c.tr, c.en, `data-cat="${i}" data-key="cat:${c.id}"`) }))
     ];
     const saved = Settings.get('homeOrder') || [];
-    const rank = (k) => { const i = saved.indexOf(k); return i < 0 ? 1000 + all.findIndex(x => x.key === k) : i; };
+    // Yeni eklenen ve en başta durması istenen kartlar (kayıtlı sırada yoksa en öne)
+    const FIRST = ['act:penguin'];
+    const rank = (k) => { const i = saved.indexOf(k); if (i < 0 && FIRST.includes(k)) return -100 + FIRST.indexOf(k); return i < 0 ? 1000 + all.findIndex(x => x.key === k) : i; };
     all.sort((a, b) => rank(a.key) - rank(b.key));
     const allTiles = all.map((x, k) => x.html(k)).join('');
     const root = G.screen('home', `

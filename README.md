@@ -29,6 +29,7 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 ### 🎮 Oyunlar
 | Oyun | Ne yapar? |
 |---|---|
+| **Penguen Kayıyor** 🐧 | 3B karlı pist: sapanı aşağı çek-bırak → penguen lastik kızakla kayar; sola/sağa basarak engellerden kaç, rampalardan zıpla ve takla at, balıkları topla |
 | **Kedi Koşusu** | Kediler uzaktan koşarak ekrana yaklaşır ve **ekrana zıplar**, camda pati izi bırakır. Her zıplayan kedi farklı bir gerçek miyavla zıplar (20 farklı kayıt); dokunulan kedi ayrıca sayılır (1–10). Sesler sırayla çalar, üst üste binmez. |
 | **Ses Taklidi** | İnek "Mööö", **uluyan köpek** "Auuuu", kedi, ördek, tavuk... Sesi dinler, hece hece duyar, "Sen yap!" der. Mikrofon çocuğun ses çıkarmasını algılar ve **her denemeyi** ödüllendirir. |
 | **Dans Edelim** 🪩 | Gerçek çocukların dans videoları (Pexels), oyunun neşeli müziğiyle; dansçı seçilir, Alen izleyip birlikte dans eder |
@@ -112,6 +113,7 @@ audio/voice/          ElevenLabs (Piku) konuşma kayıtları + index.js
 tools/                ses_listesi_olustur.js (cümle listesi), ses_uret.py (dizin + eksik listesi), elevenlabs_bol.py (bölme)
 assets/img/           3D görseller (Microsoft Fluent Emoji, MIT lisansı)
 assets/img/tint/      Renklendirilmiş balon, araba, yumurta, köpek balığı
+js/vendor/three.min.js  Three.js r158 (yalnızca Penguen Kayıyor açılınca yüklenir)
 sw.js, sw_liste.js    Önbellek (servis çalışanı) ve önbelleğe alınacak dosya listesi
 github_yukle.bat      Değişiklikleri GitHub'a gönderir (Git gerekir)
 ```

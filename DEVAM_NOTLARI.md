@@ -60,6 +60,8 @@
 | Konuşalım ve Konuşan Kedi kaldırıldı (mikrofon herhangi bir sesi kabul ediyordu); `parrot.js` dosyası duruyor ama yüklenmiyor | Cem: işe yaramıyor |
 | El fotoğrafları ten rengi maskesiyle kesilir (rembg değil); şerit fotoğraf gerçek panel çizgilerinden bölünür | Eşit bölme ve rakam örtüsü ellerin kenarını kesmişti |
 | Dans: gerçek çocuk videoları (Pexels, sessiz, 360p), müzik oyunun kendi `Music` motorundan | Cem çizim bebekleri "saçma" buldu, gerçekten dans eden çocuk istedi; videolar küçük tutuldu (toplam 2,8 MB) |
+| 3B oyunlar Three.js r158 klasik derlemesiyle (`js/vendor/three.min.js`, `window.THREE`); yalnızca o oyun açılınca dinamik yüklenir | Modül derlemesi `file://` ve eski tarayıcılarda sorun çıkarır; 650 KB'lık dosya diğer bölümlerin açılışını yavaşlatmasın. Dosyanın başındaki uyarı satırı kaldırıldı (`!function…` ile) |
+| Yeni "en başta" kartlar `home.js` FIRST listesine eklenir | Kayıtlı sıra varsa yeni kartlar normalde en sona düşüyor |
 | Yüzdelik `padding` kullanılmaz | Yüzde, düğme yerine kapsayıcı genişliğine göre hesaplanıyor → görseller küçülüyordu |
 
 ## Yayın

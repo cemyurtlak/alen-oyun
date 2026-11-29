@@ -290,6 +290,7 @@ const SOUND_ALIKE = [
 ];
 
 const ACTIVITIES = [
+  { id: 'penguin', tr: 'Penguen Kayıyor', en: 'Penguin Slide', icon: '🐧' },
   { id: 'catrun', tr: 'Kedi Koşusu', en: 'Kitty Run', icon: '😸' },
   { id: 'copy', tr: 'Ses Taklidi', en: 'Copy the Sound', icon: '🐮' },
   { id: 'dance', tr: 'Dans Edelim', en: "Let's Dance", icon: '🪩' },
