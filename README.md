@@ -29,7 +29,7 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 ### 🎮 Oyunlar
 | Oyun | Ne yapar? |
 |---|---|
-| **Penguen Kayıyor** 🐧 | 3B karlı, kıvrımlı ve her oyunda yeniden üretilen pist. 7 karakter (5 penguen, kedi, köpek). Sapanı aşağı çek-bırak (yana da çekilebilir: sol-arkaya çekersen sağa fırlar); sola/sağa basarak engellerden kaç. Pist yer yer yokuş aşağı/yukarı iner-çıkar. Rampalarda 8 çeşit takla, altın halkalar, hediyeler, balıklar, buz tüneli, yeşil NİTRO düğmesi ve ok pistleri |
+| **Penguen Kayıyor** 🐧 | 3B karlı, kıvrımlı ve her oyunda yeniden üretilen pist. 7 karakter (5 penguen, kedi, köpek). Sapanı aşağı çek-bırak (yana da çekilebilir: sol-arkaya çekersen sağa fırlar); sola/sağa basarak engellerden kaç. Pistte derin vadiler, yüksek tepeler ve keskin virajlar var. Rampalarda 8 çeşit takla, altın halkalar, hediyeler, balıklar, buz tüneli, yeşil NİTRO düğmesi ve ok pistleri |
 | **Kedi Koşusu** | Kediler uzaktan koşarak ekrana yaklaşır ve **ekrana zıplar**, camda pati izi bırakır. Her zıplayan kedi farklı bir gerçek miyavla zıplar (20 farklı kayıt); dokunulan kedi ayrıca sayılır (1–10). Sesler sırayla çalar, üst üste binmez. |
 | **Ses Taklidi** | İnek "Mööö", **uluyan köpek** "Auuuu", kedi, ördek, tavuk... Sesi dinler, hece hece duyar, "Sen yap!" der. Mikrofon çocuğun ses çıkarmasını algılar ve **her denemeyi** ödüllendirir. |
 | **Dans Edelim** 🪩 | Gerçek çocukların dans videoları (Pexels), oyunun neşeli müziğiyle; dansçı seçilir, Alen izleyip birlikte dans eder |
@@ -38,7 +38,7 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 | **Yumurta Sürprizi** | Renkli yumurtaya **bir kez** dokun, çatlasın; içinden civciv, ördek, kedi, baykuş... çıksın. Gerçek sesi ve adı duyulur; art arda dokununca sesler sıraya girer, hiçbiri atlanmaz. |
 | Dinozor Yumurtaları 🦕 | Yumurtaların önünde aynı renkte şekiller; şekle dokun → "Kırmızı! Üçgen!", yumurta çatlar, dinozor çıkar |
 | Çekiç Oyunu 🔨 | Delikli tahta, üstünde renkli toplar; dokun → çekiç vurur, top "tok" diye düşer, rengi söylenir |
-| Top Yuvarla ⚽ | 3B ahşap bilye pisti: raftaki parlak topa dokun → zikzak rampalardan dönerek yuvarlanır, ksilofon merdiveninde nota çalar, cam kutuya düşünce rengi söylenir |
+| Top Yuvarla ⚽ | 3B ahşap bilye pisti: raftaki parlak topa dokun → zikzak rampalardan dönerek yuvarlanır; rampalar tahta marimba gibi ayrı çıtalardan yapılı, top geçtikçe her çıta farklı nota çalar; en altta renkli ksilofon merdiveninde de nota çalar, cam kutuya düşünce rengi söylenir |
 | **Hayvan Evleri** | Doğrudan oyun: hayvanı **parmakla doğru evine sürükle** (ya da eve dokun). Doğru evde "Ördek gölde yaşar" denir; iki yanlışta doğru ev parlar. |
 | **Balon Patlat** | Renkli balonlar aşağıdan sürekli uçar, dokununca patlar; bazılarının altında sürpriz hayvan vardır. |
 | Baloncuk Patlat 🫧 | Su altında yükselen baloncuklara dokun: blop! İçindeki hayvan (36 hayvandan biri) kurtulur, gerçek sesi ve adı duyulur; boş baloncuklar sayılır |

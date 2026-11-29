@@ -1,6 +1,7 @@
 /* =========================================================
    TOP YUVARLA (3B bilye pisti) — Aşama 25'te 2B'den 3B'ye çevrildi.
-   Ahşap panoya tutturulmuş zikzak ahşap rampalar. Üstteki raftaki parlak renkli toplardan birine
+   Ahşap panoya tutturulmuş zikzak ahşap rampalar. RAMPALAR TAHTA MARİMBA (Aşama 29): her rampa ayrı tahta
+   çıtalardan yapılır; top üzerinden yuvarlanırken her çıta farklı bir nota çalar (tahta/marimba sesi), çıta hafifçe çöker. Üstteki raftaki parlak renkli toplardan birine
    (ya da ekranda herhangi bir yere) dokununca top rampaya düşer ve gerçek gibi DÖNEREK yuvarlanır:
    rampada yokuş aşağı hızlanır, uçta tampona çarpıp ("tok") alttaki rampaya düşer.
    En altta renkli KSİLOFON merdiveni: top basamaktan basamağa zıplar, her basamak bir nota çalar.
@@ -54,6 +55,8 @@ G.activities.roll = () => {
     const SFX = {
       tok: (v = 1) => { tone(420, 180, 0.09, 'triangle', 0.25 * v); noiseBurst(0.05, 0.25 * v, 1500); },
       thud: () => { tone(150, 60, 0.18, 'sine', 0.4); noiseBurst(0.08, 0.2, 700, 'lowpass'); },
+      // tahta (marimba) sesi: tokmak tıkırtısı + kısa sıcak temel ton + tahtaya özgü ~4 kat üst ton
+      wood: (f, v = 1) => { noiseBurst(0.02, 0.16 * v, f * 5); tone(f, f * 0.995, 0.6, 'sine', 0.3 * v); tone(f * 3.93, f * 3.9, 0.12, 'sine', 0.07 * v); tone(f * 2, f * 2, 0.18, 'triangle', 0.035 * v); },
       note: (i) => { const f = NOTES[i % NOTES.length]; tone(f, f, 0.9, 'sine', 0.3); tone(f * 4, f * 4, 0.25, 'sine', 0.06); tone(f * 2, f * 2, 0.5, 'triangle', 0.06); },
       clink: () => { tone(2100, 2000, 0.25, 'sine', 0.12); tone(3150, 3100, 0.18, 'sine', 0.06, 0.02); },
       pick: () => tone(500, 900, 0.12, 'sine', 0.2)
@@ -118,10 +121,24 @@ G.activities.roll = () => {
       { x0: -5.6, y0: 0.2, x1: 4.6, y1: -0.9 },
       { x0: 5.6, y0: -3.0, x1: -4.6, y1: -4.1 }
     ];
+    // her rampa kendi notalarını çalar (pentatonik: her zaman uyumlu); yukarıdan aşağı inildikçe sesler kalınlaşır
+    const PENTA = [261.63, 293.66, 329.63, 392.0, 440.0];
+    const pn = (k) => PENTA[((k % 5) + 5) % 5] * Math.pow(2, Math.floor(k / 5));
+    const RAMP_NOTES = [0, 1, 2, 3].map(i => Array.from({ length: 8 }, (_, k) => pn(5 - i * 2 + k)));
+    const SLAT_MATS = ['#e9c088', '#c98d52', '#ddb070', '#b47740', '#f0cf9c', '#a86c38'].map((c, k) =>
+      new T.MeshStandardMaterial({ map: woodTex(c, k % 2 ? '#5e3816' : '#8a5a2b', 256, 128, 14), roughness: 0.6 }));
     RAMPS.forEach((r, i) => {
       const len = Math.hypot(r.x1 - r.x0, r.y1 - r.y0), ang = Math.atan2(r.y1 - r.y0, r.x1 - r.x0);
       const g = new T.Group();
-      const base = new T.Mesh(new T.BoxGeometry(len + 0.6, 0.22, 1.3), woodLight); base.position.y = -0.11; g.add(base);
+      // taban: ayrı tahta çıtalar (marimba tuşları), tonları sırayla açık/koyu
+      const NS = RAMP_NOTES[i].length, full = len + 0.6, sw = full / NS;
+      r.slats = [];
+      for (let k = 0; k < NS; k++) {
+        const sl = new T.Mesh(new T.BoxGeometry(sw - 0.07, 0.22, 1.3), SLAT_MATS[(k + i) % SLAT_MATS.length]);
+        sl.position.set(-full / 2 + sw * (k + 0.5), -0.11, 0); g.add(sl);
+        r.slats.push({ m: sl, press: 0 });
+      }
+      { const under = new T.Mesh(new T.BoxGeometry(full, 0.08, 1.0), woodDark); under.position.y = -0.27; g.add(under); } // çıtaları taşıyan alt kiriş
       { const rail = new T.Mesh(new T.BoxGeometry(len + 0.6, 0.5, 0.12), woodDark); rail.position.set(0, 0.14, -0.6); g.add(rail); }   // arka korkuluk
       { const lipF = new T.Mesh(new T.BoxGeometry(len + 0.6, 0.14, 0.1), woodDark); lipF.position.set(0, 0.03, 0.6); g.add(lipF); }  // önde alçak kenar: top görünür
       g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
@@ -224,6 +241,13 @@ G.activities.roll = () => {
         b.x += dir * b.v * (Math.abs(r.x1 - r.x0) / len) * dt;
         b.y = rampY(r, b.x) + R;
         b.rot -= dir * (b.v * dt) / R;
+        { // hangi çıtanın üstünde? yeni çıtaya geçince o çıtanın notası
+          const full = Math.abs(r.x1 - r.x0) + 0.6 * Math.abs(r.x1 - r.x0) / Math.hypot(r.x1 - r.x0, r.y1 - r.y0);
+          const left = Math.min(r.x0, r.x1) - (full - Math.abs(r.x1 - r.x0)) / 2;
+          const kw = Math.max(0, Math.min(r.slats.length - 1, Math.floor((b.x - left) / full * r.slats.length)));
+          const k = dir > 0 ? kw : r.slats.length - 1 - kw;   // gidiş sırası (sola giden rampada çıtalar ters dizili)
+          if (k !== b.slat) { b.slat = k; SFX.wood(RAMP_NOTES[b.ramp][k], Math.min(1, 0.55 + b.v / 10)); r.slats[k].press = 0.18; }
+        }
         if ((dir > 0 && b.x >= r.bx - 0.28 - R) || (dir < 0 && b.x <= r.bx + 0.28 + R)) {
           SFX.tok(Math.min(1, b.v / 6));
           pulse(r.bump);
@@ -239,7 +263,7 @@ G.activities.roll = () => {
           const r = RAMPS[tg.ramp], lo = Math.min(r.x0, r.x1), hi = Math.max(r.x0, r.x1);
           const xx = Math.max(lo + 0.2, Math.min(hi - 0.2, b.x));
           if (b.vy < 0 && b.y <= rampY(r, xx) + R) {
-            b.x = xx; b.y = rampY(r, xx) + R; b.state = 'ramp'; b.ramp = tg.ramp; b.v = Math.max(2.5, Math.abs(b.vx) * 0.5 + 2.5);
+            b.x = xx; b.y = rampY(r, xx) + R; b.state = 'ramp'; b.ramp = tg.ramp; b.v = Math.max(2.5, Math.abs(b.vx) * 0.5 + 2.5); b.slat = -1;
             SFX.thud();
           }
         } else if (tg.xyl !== undefined) {
@@ -311,6 +335,7 @@ G.activities.roll = () => {
       let rolling = 0;
       for (const b of balls) { step(b, dt / 2); step(b, dt / 2); if (b.state === 'ramp') rolling += b.v; }
       if (rollG) rollG.gain.setTargetAtTime(Math.min(0.5, rolling * 0.06), ac.currentTime, 0.05);
+      for (const r of RAMPS) for (const s of r.slats) if (s.press > 0) { s.press = Math.max(0, s.press - dt); s.m.position.y = -0.11 - Math.sin((s.press / 0.18) * Math.PI) * 0.06; }
       for (let i = pulses.length - 1; i >= 0; i--) {
         const p = pulses[i]; p.t += dt;
         const s = 1 + Math.sin(Math.min(1, p.t / 0.25) * Math.PI) * 0.15;

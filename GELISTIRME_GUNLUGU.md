@@ -4,6 +4,29 @@
 
 ---
 
+## Aşama 29 — Penguen: derin vadiler, yüksek tepeler, keskin virajlar · Top Yuvarla: nota çalan tahta rampalar
+**Tarih:** 29.11.2026
+
+**İstek (Cem):** Daha derin yokuşlar olsun, daha da yükseğe çıkılabilsin (derinlik/yükseklik anlaşılmıyor). Virajların
+derinliği de çok az. Top Yuvarla'da üstteki tahta rampalar da nota çalan yapıya dönüşsün, her basamak (çıta) farklı nota çalsın.
+(İlk anlayışım yanlıştı: alttaki renkli ksilofonu tahta merdivene çevirmiştim; Cem düzeltti, ksilofon eski haline döndü.)
+
+**Yapılanlar:**
+- `js/act/penguin.js`:
+  - Tepeler: `HL` genlikleri 6–9 → 16–24 (+5–8), dalga boyu 100–140 → yükseklik yaklaşık ±30, eğim ~%30'a kadar.
+  - Virajlar: `CRV` genlikleri 6–10 → 18–26 (+5–8); dağlar pistten 48–95 uzağa alındı.
+  - Dönüş gücü hıza bağlı (`max(8, v·0,5)`), en düşük hız 12 (yokuş yukarı hiç durmaz). Sis 60–230 (uzak tepeler görünür).
+- `js/act/roll.js`:
+  - Her rampanın tabanı 8 ayrı tahta çıtadan (6 farklı tahta tonu, aralarda boşluk, altta taşıyıcı kiriş).
+  - Top yeni çıtaya geçince o çıtanın notası çalar: tahta/marimba sesi (tokmak tıkırtısı + temel ton + ~3,93 kat üst ton),
+    çıta hafifçe çöker. Notalar pentatonik (her zaman uyumlu); her rampada 8 farklı nota, aşağıdaki rampalar daha kalın.
+  - En alttaki renkli ksilofon merdiveni aynen kaldı.
+
+**Test durumu:** Headless Chrome: penguen pistinde yükseklik −17…+4 arası ilk 300 birimde, virajlar ve vadiler görünüyor; hata yok.
+Top Yuvarla: rampa 1'de 523→1319 Hz sırayla 8 nota, her rampada farklı notalar duyuldu (ses düğümleri kaydedilerek doğrulandı); hata yok.
+
+---
+
 ## Aşama 28 — Penguen: yana nişan alma, yokuşlar, daha çok tümsek ve nitro
 **Tarih:** 29.11.2026
 

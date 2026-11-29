@@ -125,7 +125,7 @@ G.activities.penguin = () => {
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(1.75, window.devicePixelRatio || 1));
     const scene = new T.Scene();
-    scene.fog = new T.Fog(0xd7ecff, 45, 150);
+    scene.fog = new T.Fog(0xd7ecff, 60, 230);   // uzak tepeler/vadiler görünsün (Aşama 29)
     const camera = new T.PerspectiveCamera(58, 1, 0.1, 400);
     const hemi = new T.HemisphereLight(0xffffff, 0xc4dcff, 2.3); scene.add(hemi);
     const sun = new T.DirectionalLight(0xffffff, 1.6); sun.position.set(6, 12, 6); scene.add(sun);
@@ -428,9 +428,10 @@ G.activities.penguin = () => {
     function buildCourse() {
       if (course) { scene.remove(course); course.traverse(o => { if (o.geometry && !Object.values(GEO).includes(o.geometry)) o.geometry.dispose(); }); }
       course = new T.Group(); scene.add(course);
-      CRV = { a1: rnd(6, 10), a2: rnd(2, 4), w1: rnd(70, 110), w2: rnd(32, 48), p1: rnd(0, 6.28), p2: rnd(0, 6.28) };
+      CRV = { a1: rnd(18, 26), a2: rnd(5, 8), w1: rnd(85, 115), w2: rnd(36, 48),   // Aşama 29: virajlar çok daha derin
+              p1: rnd(0, 6.28), p2: rnd(0, 6.28) };
       obstacles = []; ramps = []; fishes = []; hoops = []; gifts = []; pads = [];
-      HL = { a1: rnd(6, 9), w1: rnd(70, 100), p1: rnd(0, 6.28), a2: rnd(2, 3.5), w2: rnd(30, 45), p2: rnd(0, 6.28) };
+      HL = { a1: rnd(16, 24), w1: rnd(100, 140), p1: rnd(0, 6.28), a2: rnd(5, 8), w2: rnd(40, 55), p2: rnd(0, 6.28) }; // Aşama 29: derin vadiler, yüksek tepeler (±30)
       { const gp = ground.geometry.attributes.position;          // zemini tepelere göre bük
         for (let i = 0; i < gp.count; i++) gp.setZ(i, hY(ground.position.z - gp.getY(i)) - 0.02);
         gp.needsUpdate = true; ground.geometry.computeVertexNormals(); }
@@ -467,7 +468,7 @@ G.activities.penguin = () => {
         }); }
       // dağlar
       for (let i = 0; i < 40; i++) {
-        const side = i % 2 ? 1 : -1, z = -40 - Math.random() * (L + 80), x = cx(z) + side * rnd(34, 80);
+        const side = i % 2 ? 1 : -1, z = -40 - Math.random() * (L + 80), x = cx(z) + side * rnd(48, 95);
         const h = rnd(22, 52), r = rnd(14, 26);
         const mm = new T.Mesh(GEO.mtn, mat.rock2); mm.scale.set(r, h, r); mm.position.set(x, h / 2 - 1 + hY(z), z); course.add(mm);
         const cp = new T.Mesh(GEO.mtn, mat.snow); cp.scale.set(r * 0.42, h * 0.42, r * 0.42); cp.position.set(x, h - h * 0.21 - 1 + hY(z), z); course.add(cp);
@@ -779,7 +780,7 @@ G.activities.penguin = () => {
             const sl = dhdz(S.z);
             S.v += 12 * sl / Math.sqrt(1 + sl * sl) * dt;
             S.v -= (S.v > 30 ? 4 : 0.4) * dt;
-            S.v = Math.max(10, Math.min(46, S.v));
+            S.v = Math.max(12, Math.min(46, S.v));
           }
           if (!nitroBtn.classList.contains('show') && S.boost <= 0) {
             S.nitroIn -= dt;
@@ -796,7 +797,8 @@ G.activities.penguin = () => {
         // izlemez. S.vx = dünyadaki yanal hız. Basılı tutunca o yöne ivmelenir; bırakınca sürtünmeyle yavaşça
         // azalır (kendi kendine ortalanmaz). Pist dönünce yönlendirilmezse çite yaklaşır, çite değince seker.
         const steering = S.phase === 'ride' && S.steer !== 0;
-        if (steering) S.vx += (S.steer * 8 - S.vx) * Math.min(1, dt * 3);
+        // dönüş gücü hızla artar: derin virajlar hızlıyken de dönülebilsin
+        if (steering) S.vx += (S.steer * Math.max(8, S.v * 0.5) - S.vx) * Math.min(1, dt * 3);
         else S.vx *= Math.max(0, 1 - dt * (S.air ? 0.2 : 0.9));
         S.wx += S.vx * dt;
         S.x = S.wx - cx(S.z);

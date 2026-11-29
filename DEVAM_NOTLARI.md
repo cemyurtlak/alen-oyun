@@ -64,6 +64,8 @@
 | Yeni "en başta" kartlar `home.js` FIRST listesine eklenir | Kayıtlı sıra varsa yeni kartlar normalde en sona düşüyor |
 | Dokunma güvencesi `core.js` sonunda: düğmeye inen ve ≤40 px kayan dokunuş tıklama sayılır | Basınca küçülen/yüzen kartlarda kenardan dokunuş kayboluyordu. Yeni oyunda tıklama yerine `pointerdown` kullanılıyorsa sorun olmaz; çift sayım korunur |
 | Penguen oyununda pist `buildCourse()` ile her turda yeniden üretilir (rastgele kıvrım `CRV` + dizilim); nesneler pist eksenine göre `lx` (yanal konum) ile saklanır | Dünya x = `cx(z) + lx`; çarpışmalar yanal konumla hesaplanır |
+| Top Yuvarla rampaları 8'er tahta çıtadan (marimba); notalar pentatonik `pn(5 − rampa·2 + çıta)`, gidiş sırasına göre yükselir; sola giden rampada çıta dizisi ters | Cem: üstteki tahtalar da nota çalsın; en alttaki renkli ksilofon aynen kalsın (tahta merdivene çevrilmesin) |
+| Penguen pistinde dönüş gücü hıza bağlı: `max(8, v·0,5)` | Derin virajlar hızlıyken de dönülebilsin |
 | 3B oyunlar `G.loadThree()` ile Three.js yükler | Penguen Kayıyor ve Top Yuvarla 3B; diğer 2B bölümler isteğe göre sırayla 3B'ye çevrilebilir (Cem: "çoğu yer 3 boyutlu olsa daha güzel") |
 | Penguen pist yüksekliği `hY(z)` yalnızca z'ye bağlı; `S.y` zemine göre yükseklik. Yeni bir pist nesnesi eklerken y'ye `hY(z)` eklenmeli (`add()` bunu kendisi yapar; `puff`/`confettiAt` de) | Zemin düzlemi tek parça bükülebilsin, çarpışmalar göreli yükseklikle aynı kalsın |
 | Sapanda yana nişan: `S.aimX`; bırakınca `vx = −aimX·(3+pull·4)` | Cem: sol arkaya çekince sağa yönelsin |
