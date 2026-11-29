@@ -388,7 +388,7 @@ G.activities.penguin = () => {
     canvas.addEventListener('pointermove', (e) => {
       if (!drag) return;
       if (drag.steer) { const r = canvas.getBoundingClientRect(); S.steer = (e.clientX - r.left) < r.width / 2 ? -1 : 1; return; }
-      const p = Math.max(0, Math.min(1, (e.clientY - drag.y0) / (wrap.clientHeight * 0.28)));
+      const p = Math.max(0, Math.min(1, (e.clientY - drag.y0) / (wrap.clientHeight * 0.42)));
       S.pull = p;
       if (Math.abs(p - drag.last) > 0.08) { SFX.stretch(p); drag.last = p; }
     });
@@ -421,7 +421,7 @@ G.activities.penguin = () => {
 
     function launch() {
       S.phase = 'ride';
-      S.v = 15 + S.pull * 20;
+      S.v = 15 + S.pull * 24;
       S.pull = 0;
       SFX.launch();
       drawRope(-0.15);
@@ -483,9 +483,9 @@ G.activities.penguin = () => {
 
       if (S.phase === 'aim') {
         // penguen ipe yaslanmış; çekildikçe geri gelir, ip gerilir
-        const back = S.pull * 2.6;
+        const back = S.pull * 6.5;   // ilk çekişte bol bol geri gelsin
         S.z = START_Z + back;
-        drawRope(0.25 + back * 0.55);
+        drawRope(0.25 + back * 0.5);
         bird.position.y = 0.32 + Math.sin(S.t * 3) * 0.03;
         flippers.forEach((f, i) => { f.rotation.z = (i ? -1 : 1) * (0.25 + Math.sin(S.t * 4) * 0.15 + S.pull * 0.6); });
         tilt.rotation.set(-S.pull * 0.25, 0, 0);
@@ -611,7 +611,7 @@ G.activities.penguin = () => {
       sprayGeo.attributes.position.needsUpdate = true;
 
       // kamera: arkadan ve biraz yukarıdan takip
-      const tx = S.x * 0.8, ty = 4.1 + S.y * 0.85, tz = S.z + (S.phase === 'aim' ? 7.6 : 9.4);
+      const tx = S.x * 0.8, ty = 4.1 + S.y * 0.85, tz = S.z + (S.phase === 'aim' ? 7.6 + S.pull * 1.5 : 9.4);
       camPos.x += (tx - camPos.x) * Math.min(1, dt * 4);
       camPos.y += (ty - camPos.y) * Math.min(1, dt * 3);
       camPos.z += (tz - camPos.z) * Math.min(1, dt * 6);
