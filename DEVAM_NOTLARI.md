@@ -65,6 +65,8 @@
 | Dokunma güvencesi `core.js` sonunda: düğmeye inen ve ≤40 px kayan dokunuş tıklama sayılır | Basınca küçülen/yüzen kartlarda kenardan dokunuş kayboluyordu. Yeni oyunda tıklama yerine `pointerdown` kullanılıyorsa sorun olmaz; çift sayım korunur |
 | Penguen oyununda pist `buildCourse()` ile her turda yeniden üretilir (rastgele kıvrım `CRV` + dizilim); nesneler pist eksenine göre `lx` (yanal konum) ile saklanır | Dünya x = `cx(z) + lx`; çarpışmalar yanal konumla hesaplanır |
 | 3B oyunlar `G.loadThree()` ile Three.js yükler | Penguen Kayıyor ve Top Yuvarla 3B; diğer 2B bölümler isteğe göre sırayla 3B'ye çevrilebilir (Cem: "çoğu yer 3 boyutlu olsa daha güzel") |
+| Penguen pist yüksekliği `hY(z)` yalnızca z'ye bağlı; `S.y` zemine göre yükseklik. Yeni bir pist nesnesi eklerken y'ye `hY(z)` eklenmeli (`add()` bunu kendisi yapar; `puff`/`confettiAt` de) | Zemin düzlemi tek parça bükülebilsin, çarpışmalar göreli yükseklikle aynı kalsın |
+| Sapanda yana nişan: `S.aimX`; bırakınca `vx = −aimX·(3+pull·4)` | Cem: sol arkaya çekince sağa yönelsin |
 | Penguen yanal hareketi dünya koordinatında (`S.wx`, `S.vx`); pist kıvrımı otomatik izlenmez, çitten seker | Cem: kendi kendine ortalaması fiziğe aykırı |
 | Yüzdelik `padding` kullanılmaz | Yüzde, düğme yerine kapsayıcı genişliğine göre hesaplanıyor → görseller küçülüyordu |
 

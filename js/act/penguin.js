@@ -4,6 +4,8 @@
      Süper Penguen (pelerin), Bebek Penguen (küçük, gri tüylü), Kral Penguen (büyük), Kedi, Köpek.
      Seçim saklanır. Her karakterin kendi gerçek sesi var (penguen / miyav / hav).
    • Sapan: karakter ileride durur. Ekranı AŞAĞI ÇEK → ekrana doğru geri gelir, ip gerilir; BIRAK → fırlar.
+     Çekerken SOLA/SAĞA da çekilebilir: sol-arkaya çekilince bırakınca sağa doğru fırlar (sarı nişan noktaları yönü gösterir).
+   • YOKUŞLAR: pist yer yer iner, yer yer çıkar; inişte hızlanır, çıkışta yavaşlar, havada yokuş aşağı daha uzun uçar.
    • Pist her oyunda YENİDEN ÜRETİLİR: kıvrımlar ve tüm nesnelerin yerleri her seferinde farklıdır.
      Pist sağa sola kıvrılır; virajda karakter hafifçe dışa kayar. Sol/sağa basılı tut → o yöne kayar.
    • Engeller (kaya, kardan adam, kütük, buz blok): çarpınca seker, döner, yavaşlar — oyun bitmez.
@@ -141,7 +143,7 @@ G.activities.penguin = () => {
     };
 
     const L = 4600, HALF = 5.4;   // Aşama 26: 4 kat uzun (tur ~4–5 dk)
-    const ground = new T.Mesh(new T.PlaneGeometry(260, L + 320), mat.snow);
+    const ground = new T.Mesh(new T.PlaneGeometry(700, L + 320, 1, Math.ceil((L + 320) / 2)), mat.snow); // yokuşlara göre her oyunda bükülür
     ground.rotation.x = -Math.PI / 2; ground.position.z = -L / 2 + 40; scene.add(ground);
 
     // paylaşılan geometriler / dokular
@@ -335,9 +337,9 @@ G.activities.penguin = () => {
       const top = new T.Mesh(new T.TorusGeometry(0.2, 0.06, 6, 14), mat.metal); top.position.set(sx * 3.1, 1.85, 1.2); sling.add(top);
     }
     let ropeMesh = null;
-    function drawRope(pullZ) {
+    function drawRope(pullZ, px = 0) {
       if (ropeMesh) { sling.remove(ropeMesh); ropeMesh.geometry.dispose(); }
-      const curve = new T.QuadraticBezierCurve3(new T.Vector3(-3.1, 1.25, 1.2), new T.Vector3(0, 0.75, 1.2 + pullZ * 2), new T.Vector3(3.1, 1.25, 1.2));
+      const curve = new T.QuadraticBezierCurve3(new T.Vector3(-3.1, 1.25, 1.2), new T.Vector3(px, 0.75, 1.2 + pullZ * 2), new T.Vector3(3.1, 1.25, 1.2));
       ropeMesh = new T.Mesh(new T.TubeGeometry(curve, 24, 0.07, 6, false), mat.rope);
       sling.add(ropeMesh);
     }
@@ -350,6 +352,12 @@ G.activities.penguin = () => {
     const dcx = (z) => (cx(z + 0.5) - cx(z - 0.5));
     const curv = (z) => (cx(z + 2) - 2 * cx(z) + cx(z - 2)) / 4;
     const heading = (z) => Math.atan(dcx(z));
+    // YOKUŞLAR (Aşama 28): pistin yüksekliği yalnızca z'ye bağlı → zemin, pist, çit, ağaç hepsi aynı tepeleri izler.
+    // Başlangıçta düz; sonra rastgele iniş ve çıkışlar (her oyunda farklı).
+    let HL = null;
+    const hY = (z) => { const s = -z; return smooth(50, 150, s) * (HL.a1 * (Math.sin(s / HL.w1 + HL.p1) - Math.sin(HL.p1)) + HL.a2 * (Math.sin(s / HL.w2 + HL.p2) - Math.sin(HL.p2))); };
+    const dhdz = (z) => hY(z + 0.5) - hY(z - 0.5);          // >0 → ileri (−z) gidiş yokuş aşağı
+    const pitch = (z) => Math.atan(-dhdz(z));                // ileriye doğru eğim açısı (+ = yokuş yukarı)
 
     let course = null;
     let obstacles = [], ramps = [], fishes = [], hoops = [], gifts = [], pads = [];
@@ -422,12 +430,16 @@ G.activities.penguin = () => {
       course = new T.Group(); scene.add(course);
       CRV = { a1: rnd(6, 10), a2: rnd(2, 4), w1: rnd(70, 110), w2: rnd(32, 48), p1: rnd(0, 6.28), p2: rnd(0, 6.28) };
       obstacles = []; ramps = []; fishes = []; hoops = []; gifts = []; pads = [];
-      const add = (obj, lx, z, y = 0) => { obj.position.set(cx(z) + lx, y, z); obj.rotation.y = heading(z); course.add(obj); return obj; };
+      HL = { a1: rnd(6, 9), w1: rnd(70, 100), p1: rnd(0, 6.28), a2: rnd(2, 3.5), w2: rnd(30, 45), p2: rnd(0, 6.28) };
+      { const gp = ground.geometry.attributes.position;          // zemini tepelere göre bük
+        for (let i = 0; i < gp.count; i++) gp.setZ(i, hY(ground.position.z - gp.getY(i)) - 0.02);
+        gp.needsUpdate = true; ground.geometry.computeVertexNormals(); }
+      const add = (obj, lx, z, y = 0, slope = false) => { obj.position.set(cx(z) + lx, y + hY(z), z); obj.rotation.order = 'YXZ'; obj.rotation.y = heading(z); if (slope) obj.rotation.x = pitch(z); course.add(obj); return obj; };
 
       // pist şeridi
       { const zs = []; for (let z = 30; z > -L - 50; z -= 2) zs.push(z);
         const pos = new Float32Array(zs.length * 6), idx = [];
-        zs.forEach((z, i) => { const c = cx(z), w = HALF + 0.9; pos.set([c - w, 0.012, z, c + w, 0.012, z], i * 6); if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
+        zs.forEach((z, i) => { const c = cx(z), w = HALF + 0.9; const hy = hY(z) + 0.04; pos.set([c - w, hy, z, c + w, hy, z], i * 6); if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
         const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
         course.add(new T.Mesh(g, mat.track)); }
       // çit
@@ -436,8 +448,8 @@ G.activities.penguin = () => {
         const m = new T.Matrix4(), q = new T.Quaternion(), one = new T.Vector3(1, 1, 1), p = new T.Vector3(), up = new T.Vector3(0, 1, 0);
         let k = 0;
         for (let z = 8; z > -L - 20; z -= 4) for (const sx of [-1, 1]) {
-          m.makeTranslation(cx(z) + sx * (HALF + 1.6), 0.55, z); posts.setMatrixAt(k, m);
-          const zm = z - 2; q.setFromAxisAngle(up, heading(zm)); p.set(cx(zm) + sx * (HALF + 1.6), 0.85, zm); m.compose(p, q, one); rails.setMatrixAt(k, m); k++;
+          m.makeTranslation(cx(z) + sx * (HALF + 1.6), 0.55 + hY(z), z); posts.setMatrixAt(k, m);
+          const zm = z - 2; q.setFromEuler(new T.Euler(pitch(zm), heading(zm), 0, 'YXZ')); p.set(cx(zm) + sx * (HALF + 1.6), 0.85 + hY(zm), zm); m.compose(p, q, one); rails.setMatrixAt(k, m); k++;
         }
         posts.count = rails.count = k; course.add(posts, rails); }
       // ağaçlar
@@ -450,24 +462,24 @@ G.activities.penguin = () => {
         const m = new T.Matrix4(), q = new T.Quaternion(), sc = new T.Vector3(), p = new T.Vector3(), up = new T.Vector3(0, 1, 0);
         parts.forEach(([g, mt, y]) => {
           const im = new T.InstancedMesh(g, mt, spots.length);
-          spots.forEach(([x, z, s], i) => { q.setFromAxisAngle(up, (x * 7 + z) % 6.28); sc.set(s, s, s); p.set(x, y * s, z); m.compose(p, q, sc); im.setMatrixAt(i, m); });
+          spots.forEach(([x, z, s], i) => { q.setFromAxisAngle(up, (x * 7 + z) % 6.28); sc.set(s, s, s); p.set(x, y * s + hY(z), z); m.compose(p, q, sc); im.setMatrixAt(i, m); });
           course.add(im);
         }); }
       // dağlar
       for (let i = 0; i < 40; i++) {
         const side = i % 2 ? 1 : -1, z = -40 - Math.random() * (L + 80), x = cx(z) + side * rnd(34, 80);
         const h = rnd(22, 52), r = rnd(14, 26);
-        const mm = new T.Mesh(GEO.mtn, mat.rock2); mm.scale.set(r, h, r); mm.position.set(x, h / 2 - 1, z); course.add(mm);
-        const cp = new T.Mesh(GEO.mtn, mat.snow); cp.scale.set(r * 0.42, h * 0.42, r * 0.42); cp.position.set(x, h - h * 0.21 - 1, z); course.add(cp);
+        const mm = new T.Mesh(GEO.mtn, mat.rock2); mm.scale.set(r, h, r); mm.position.set(x, h / 2 - 1 + hY(z), z); course.add(mm);
+        const cp = new T.Mesh(GEO.mtn, mat.snow); cp.scale.set(r * 0.42, h * 0.42, r * 0.42); cp.position.set(x, h - h * 0.21 - 1 + hY(z), z); course.add(cp);
       }
       for (let i = 0; i < 7; i++) {
         const x = cx(-L) + (i - 3) * 30, h = rnd(45, 70), r = 26;
-        const mm = new T.Mesh(GEO.mtn, mat.rock); mm.scale.set(r, h, r); mm.position.set(x, h / 2 - 1, -L - 110); course.add(mm);
-        const cp = new T.Mesh(GEO.mtn, mat.snow); cp.scale.set(r * 0.45, h * 0.45, r * 0.45); cp.position.set(x, h - h * 0.225 - 1, -L - 110); course.add(cp);
+        const mm = new T.Mesh(GEO.mtn, mat.rock); mm.scale.set(r, h, r); mm.position.set(x, h / 2 - 1 + hY(-L - 110), -L - 110); course.add(mm);
+        const cp = new T.Mesh(GEO.mtn, mat.snow); cp.scale.set(r * 0.45, h * 0.45, r * 0.45); cp.position.set(x, h - h * 0.225 - 1 + hY(-L - 110), -L - 110); course.add(cp);
       }
       // kulübeler, süs kardan adamlar
-      for (let z = -20; z > -L; z -= rnd(55, 100)) { const c = cabin(); c.position.set(cx(z) + (Math.random() < 0.5 ? -1 : 1) * (HALF + rnd(9, 15)), 0, z); c.rotation.y = Math.random() * 6; course.add(c); }
-      for (let z = -12; z > -L; z -= rnd(35, 70)) { const s = snowman(1.1); s.position.set(cx(z) + (Math.random() < 0.5 ? -1 : 1) * (HALF + rnd(4, 7)), 0, z); s.rotation.y = Math.random() - 0.5; course.add(s); }
+      for (let z = -20; z > -L; z -= rnd(55, 100)) { const c = cabin(); c.position.set(cx(z) + (Math.random() < 0.5 ? -1 : 1) * (HALF + rnd(9, 15)), hY(z), z); c.rotation.y = Math.random() * 6; course.add(c); }
+      for (let z = -12; z > -L; z -= rnd(35, 70)) { const s = snowman(1.1); s.position.set(cx(z) + (Math.random() < 0.5 ? -1 : 1) * (HALF + rnd(4, 7)), hY(z), z); s.rotation.y = Math.random() - 0.5; course.add(s); }
 
       // pist üstündeki nesneler — her oyunda farklı dizilim
       const LANES = [-3.6, -1.2, 1.2, 3.6];
@@ -482,22 +494,22 @@ G.activities.penguin = () => {
             const a = new T.Mesh(new T.TorusGeometry(HALF + 1.4, 0.45, 8, 24, Math.PI), mat.iceArch); add(a, 0, tz, 0);
             for (const s of [-1, 0, 1]) { const lamp = new T.Mesh(new T.SphereGeometry(0.28, 10, 8), E(cols[(k + s + 5) % 5])); const ang = Math.PI / 2 + s * 0.9; lamp.position.set(Math.cos(ang) * (HALF + 0.95), Math.sin(ang) * (HALF + 0.95), 0); a.add(lamp); }
           }
-          const pz = z - 3; add(padMesh(), 0, pz); pads.push({ lx: 0, z: pz, used: false });
+          const pz = z - 3; add(padMesh(), 0, pz, 0, true); pads.push({ lx: 0, z: pz, used: false });
           for (let k = 0; k < 6; k++) { const fz = z - 6 - k * 3, fx = Math.sin(k + seg) * 2.5; add(fishMesh(), fx, fz, 0.8); fishes.push({ m: course.children[course.children.length - 1], lx: fx, z: fz, y: 0.8, got: false }); }
           z -= 34;
-        } else if (r < 0.13) {
+        } else if (r < 0.22) {   // zıplama tümseği (Aşama 28: daha sık)
           const rx = rnd(-2, 2);
-          add(rampMesh(), rx, z); ramps.push({ lx: rx, z, used: false });
+          add(rampMesh(), rx, z, 0, true); ramps.push({ lx: rx, z, used: false });
           const hz = z - rnd(8, 10), hy = rnd(3.8, 4.8);
           const h = add(hoopMesh(), rx, hz, hy); hoops.push({ m: h, lx: rx, z: hz, y: hy, got: false });
           for (let k = 0; k < 3; k++) { const fz = z - 14 - k * 3.2, fy = 3.6 - k * 0.9; const f = add(fishMesh(), rx, fz, fy); fishes.push({ m: f, lx: rx, z: fz, y: fy, got: false }); }
           z -= rnd(34, 44);
-        } else if (r < 0.19) {
+        } else if (r < 0.28) {
           const px = LANES[Math.floor(Math.random() * 4)];
-          add(padMesh(), px, z); pads.push({ lx: px, z, used: false });
+          add(padMesh(), px, z, 0, true); pads.push({ lx: px, z, used: false });
           for (let k = 0; k < 2; k++) { const gx = LANES[(LANES.indexOf(px) + 1 + k * 2) % 4], gz = z - 10 - k * 6; const g = add(giftMesh(), gx, gz); gifts.push({ m: g, lx: gx, z: gz, got: false, vy: 0 }); }
           z -= rnd(30, 38);
-        } else if (r < 0.45) {
+        } else if (r < 0.5) {
           // sakin bölüm: yalnızca balık yayı ya da hediye (engel yok)
           const fx = rnd(-3.5, 3.5);
           for (let k = 0; k < 5; k++) { const fz = z - k * 2.6, lx = fx + Math.sin(k * 0.9) * 1.5; const f = add(fishMesh(), lx, fz, 0.8); fishes.push({ m: f, lx, z: fz, y: 0.8, got: false }); }
@@ -558,8 +570,8 @@ G.activities.penguin = () => {
     }
     const snowFx = makeSystem(120, 0.5, false), colorFx = makeSystem(400, 0.6, true);
     const RAINBOW = [[1, 0.25, 0.3], [1, 0.6, 0.1], [1, 0.9, 0.2], [0.3, 0.9, 0.4], [0.3, 0.7, 1], [0.6, 0.4, 1]];
-    const puff = (x, y, z, n, spd) => { for (let i = 0; i < n; i++) snowFx.emit(x + (Math.random() - 0.5) * 1.2, y, z + (Math.random() - 0.5), (Math.random() - 0.5) * spd, Math.random() * spd * 0.8 + 1, Math.random() * spd * 0.6, 0.6 + Math.random() * 0.4); };
-    const confettiAt = (x, y, z, n) => { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = rnd(3, 8); colorFx.emit(x, y, z, Math.cos(a) * s, rnd(4, 10), Math.sin(a) * s, rnd(1.2, 1.8), RAINBOW[i % 6]); } };
+    const puff = (x, y, z, n, spd) => { y += hY(z); for (let i = 0; i < n; i++) snowFx.emit(x + (Math.random() - 0.5) * 1.2, y, z + (Math.random() - 0.5), (Math.random() - 0.5) * spd, Math.random() * spd * 0.8 + 1, Math.random() * spd * 0.6, 0.6 + Math.random() * 0.4); };
+    const confettiAt = (x, y, z, n) => { y += hY(z); for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = rnd(3, 8); colorFx.emit(x, y, z, Math.cos(a) * s, rnd(4, 10), Math.sin(a) * s, rnd(1.2, 1.8), RAINBOW[i % 6]); } };
 
     /* ================= TAKLALAR ================= */
     // Her zıplayışta farklı bir hareket: [x ekseni (takla), y ekseni (topaç), z ekseni (fıçı)]
@@ -577,15 +589,15 @@ G.activities.penguin = () => {
 
     /* ================= DURUM ================= */
     const S = { phase: 'aim', pull: 0, x: 0, y: 0, z: 0, v: 0, vx: 0, vy: 0, air: false, airT: 0, airDur: 1, trick: [0, 0, 0], spinY: 0,
-      steer: 0, fish: 0, stars: 0, gifts: 0, jumps: 0, shake: 0, endT: 0, lastPraise: 0, t: 0, boost: 0, boostMax: 40, nitroIn: 14, nitroShown: 0 };
+      steer: 0, fish: 0, stars: 0, gifts: 0, jumps: 0, shake: 0, endT: 0, lastPraise: 0, t: 0, boost: 0, boostMax: 40, nitroIn: 14, nitroShown: 0, aimX: 0 };
     const START_Z = 0.6;
-    if (window.__pgTest) window.__pg = { S, cx: (z) => cx(z), ramps: () => ramps }; // yalnızca otomatik testler için
+    if (window.__pgTest) window.__pg = { S, cx: (z) => cx(z), hY: (z) => hY(z), ramps: () => ramps }; // yalnızca otomatik testler için
     const nitroBtn = $('#pgNitro');
     function reset() {
       buildCourse();
       Object.assign(S, { phase: 'aim', pull: 0, x: 0, y: 0, z: START_Z, v: 0, vx: 0, vy: 0, air: false, airT: 0, trick: [0, 0, 0], spinY: 0,
-        fish: 0, stars: 0, gifts: 0, jumps: 0, shake: 0, endT: 0, boost: 0, nitroIn: rnd(10, 16), wx: 0, lastWall: 0 });
-      sling.visible = true; drawRope(0.25);
+        fish: 0, stars: 0, gifts: 0, jumps: 0, shake: 0, endT: 0, boost: 0, nitroIn: rnd(6, 9), wx: 0, lastWall: 0, aimX: 0 });
+      sling.visible = true; drawRope(0.25); aimDots.forEach(d => { d.visible = false; });
       ['#pgFish', '#pgStar', '#pgGift'].forEach(s => { $(s).textContent = '0'; });
       $('#pgHint').classList.remove('hide');
       $('#pgAgain').classList.remove('show');
@@ -612,7 +624,7 @@ G.activities.penguin = () => {
     const held = { l: false, r: false };
     canvas.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      if (S.phase === 'aim') { drag = { y0: e.clientY, last: 0 }; canvas.setPointerCapture(e.pointerId); $('#pgHint').classList.add('hide'); return; }
+      if (S.phase === 'aim') { drag = { y0: e.clientY, x0: e.clientX, last: 0 }; canvas.setPointerCapture(e.pointerId); $('#pgHint').classList.add('hide'); return; }
       if (S.phase === 'ride') { const r = canvas.getBoundingClientRect(); drag = { steer: true }; S.steer = (e.clientX - r.left) < r.width / 2 ? -1 : 1; canvas.setPointerCapture(e.pointerId); }
     });
     canvas.addEventListener('pointermove', (e) => {
@@ -620,6 +632,8 @@ G.activities.penguin = () => {
       if (drag.steer) { const r = canvas.getBoundingClientRect(); S.steer = (e.clientX - r.left) < r.width / 2 ? -1 : 1; return; }
       const p = Math.max(0, Math.min(1, (e.clientY - drag.y0) / (wrap.clientHeight * 0.42)));
       S.pull = p;
+      // yana çekme: sola çekilirse bırakınca sağa doğru fırlar (sapan gibi)
+      S.aimX = Math.max(-1, Math.min(1, (e.clientX - drag.x0) / (wrap.clientWidth * 0.3)));
       if (Math.abs(p - drag.last) > 0.08) { SFX.stretch(p); drag.last = p; }
     });
     const endDrag = () => {
@@ -627,7 +641,7 @@ G.activities.penguin = () => {
       const wasSteer = drag.steer; drag = null;
       if (wasSteer) { S.steer = (held.l ? -1 : 0) + (held.r ? 1 : 0); return; }
       if (S.phase === 'aim') {
-        if (S.pull < 0.12) { S.pull = 0; $('#pgHint').classList.remove('hide'); return; }
+        if (S.pull < 0.12) { S.pull = 0; S.aimX = 0; $('#pgHint').classList.remove('hide'); return; }
         launch();
       }
     };
@@ -644,7 +658,7 @@ G.activities.penguin = () => {
       if (e.key === 'ArrowLeft') held.l = e.type === 'keydown';
       if (e.key === 'ArrowRight') held.r = e.type === 'keydown';
       if (!drag || !drag.steer) S.steer = (held.l ? -1 : 0) + (held.r ? 1 : 0);
-      if (e.type === 'keydown' && (e.key === ' ' || e.key === 'ArrowDown') && S.phase === 'aim') { S.pull = 0.8; launch(); }
+      if (e.type === 'keydown' && (e.key === ' ' || e.key === 'ArrowDown') && S.phase === 'aim') { S.pull = 0.8; S.aimX = 0; launch(); }
       if (e.type === 'keydown' && e.key === 'ArrowUp' && nitroBtn.classList.contains('show')) startBoost(4.5, true);
     };
     window.addEventListener('keydown', onKey); window.addEventListener('keyup', onKey);
@@ -652,10 +666,18 @@ G.activities.penguin = () => {
     $('#pgAgain').onclick = () => { Sounds.tap(); reset(); };
 
     const charSnd = () => CHARS[charIdx].snd;
+    // sapan: geri çekme miktarı → hız, yana çekme → ters yöne yanal hız
+    const AIM_SIDE = 2.6;
+    const aimVel = () => ({ v: 15 + S.pull * 24, vx: -S.aimX * (3 + S.pull * 4) });
+    const aimDots = [];
+    for (let i = 0; i < 7; i++) { const d = new T.Mesh(new T.SphereGeometry(0.16 - i * 0.012, 10, 8), E(0xffe14d)); d.visible = false; scene.add(d); aimDots.push(d); }
     function launch() {
       S.phase = 'ride';
-      S.v = 15 + S.pull * 24;
-      S.pull = 0;
+      const lv = aimVel();
+      S.v = lv.v; S.vx = lv.vx;
+      S.x = S.aimX * AIM_SIDE; S.wx = cx(S.z) + S.x;
+      S.pull = 0; S.aimX = 0;
+      aimDots.forEach(d => { d.visible = false; });
       SFX.launch();
       drawRope(-0.15);
       setTimeout(() => { if (!stopped) drawRope(0.25); }, 140);
@@ -676,7 +698,7 @@ G.activities.penguin = () => {
       if (S.phase !== 'ride') return;
       S.boost = Math.max(S.boost, dur);
       S.boostMax = big ? 52 : 40;
-      if (big) { nitroBtn.classList.remove('show'); S.nitroIn = rnd(20, 32); }
+      if (big) { nitroBtn.classList.remove('show'); S.nitroIn = rnd(10, 15); }   // Aşama 28: nitro daha sık
       root.classList.add('boosting');
       flames.forEach(f => { f.visible = true; });
       if (big) { SFX.nitro(); S.shake = 0.5; confettiAt(cx(S.z) + S.x, 1, S.z + 1, 40); S.lastPraise = 0; praise(); }
@@ -732,7 +754,11 @@ G.activities.penguin = () => {
       if (S.phase === 'aim') {
         const back = S.pull * 6.5;
         S.z = START_Z + back;
-        drawRope(0.25 + back * 0.5);
+        S.x += (S.aimX * AIM_SIDE - S.x) * Math.min(1, dt * 12);
+        drawRope(0.25 + back * 0.5, S.x * 0.9);
+        // nişan noktaları: bırakınca gideceği yön
+        const lv = aimVel(), show = S.pull >= 0.12;
+        aimDots.forEach((d, i) => { d.visible = show; if (show) { const k = 2.5 + i * 2.2; d.position.set(S.x + lv.vx / lv.v * k * 1.6, 0.2 + Math.sin(S.t * 6 - i) * 0.06, S.z - k); } });
         rider.position.y = 0.32 * CHARS[charIdx].scale + Math.sin(S.t * 3) * 0.03;
         arms.forEach((f, i) => { f.rotation.z = (i ? -1 : 1) * (0.25 + Math.sin(S.t * 4) * 0.15 + S.pull * 0.6); });
         tilt.rotation.set(-S.pull * 0.25, 0, 0);
@@ -743,11 +769,17 @@ G.activities.penguin = () => {
             S.v += (S.boostMax - S.v) * Math.min(1, dt * 2.5);
             setEngine(0.09, 90 + S.v * 3);
             const wx = cx(S.z) + S.x, h = heading(S.z);
-            for (const sx of [-1.25, 1.25]) colorFx.emit(wx + Math.cos(h) * sx, S.y + 0.5, S.z - Math.sin(h) * sx + 1.2, rnd(-0.75, 0.75), rnd(0, 1.5), rnd(2, 4), 0.7, RAINBOW[Math.floor(S.t * 18) % 6]);
+            for (const sx of [-1.25, 1.25]) colorFx.emit(wx + Math.cos(h) * sx, hY(S.z) + S.y + 0.5, S.z - Math.sin(h) * sx + 1.2, rnd(-0.75, 0.75), rnd(0, 1.5), rnd(2, 4), 0.7, RAINBOW[Math.floor(S.t * 18) % 6]);
             flames.forEach(f => { f.scale.set(1, 1, rnd(0.7, 1.5)); });
             if (S.boost <= 0) { root.classList.remove('boosting'); flames.forEach(f => { f.visible = false; }); setEngine(0, 90); }
           } else if (!S.air) {
-            S.v = S.v > 26 ? S.v - 7 * dt : Math.max(12, S.v - 0.6 * dt);
+            // yokuş aşağı hızlanır, yokuş yukarı yavaşlar (ama hiç durmaz)
+            // FİZİK: eğim boyunca yerçekimi bileşeni (g·sinθ) — inişte yavaş yavaş hızlanır, çıkışta yavaş yavaş
+            // yavaşlar; kar sürtünmesi az, 30 üstünde hava direnci artar. En az 10 → hiç durmaz (Cem'in isteği).
+            const sl = dhdz(S.z);
+            S.v += 12 * sl / Math.sqrt(1 + sl * sl) * dt;
+            S.v -= (S.v > 30 ? 4 : 0.4) * dt;
+            S.v = Math.max(10, Math.min(46, S.v));
           }
           if (!nitroBtn.classList.contains('show') && S.boost <= 0) {
             S.nitroIn -= dt;
@@ -783,6 +815,7 @@ G.activities.penguin = () => {
         drift = S.vx - (-dcx(S.z) * S.v);                 // piste göre yanal hız (yatma açısı için)
         // hava + takla
         if (S.air) {
+          S.y -= hY(S.z) - hY(zPrev);          // havada gerçek (mutlak) yörünge: yokuş aşağıda daha uzun uçar
           S.vy -= 20 * dt;
           S.y += S.vy * dt;
           S.airT += dt;
@@ -861,7 +894,8 @@ G.activities.penguin = () => {
         if (S.spinY > 0) S.spinY = Math.max(0, S.spinY - dt * 9);
         let rx = 0, ry = 0, rz = 0;
         if (S.air) {
-          const p = Math.min(1, S.airT / (S.airDur * 0.88)), e = p * p * (3 - 2 * p);
+          const rem = (S.vy + Math.sqrt(Math.max(0, S.vy * S.vy + 40 * S.y))) / 20; // yere kalan süre (yokuşa göre değişir)
+          const p = Math.min(1, S.airT / Math.max(0.05, (S.airT + rem) * 0.88)), e = p * p * (3 - 2 * p);
           rx = S.trick[0] * e; ry = S.trick[1] * e; rz = S.trick[2] * e;
         }
         tilt.rotation.set(rx, S.spinY + ry, -Math.max(-8, Math.min(8, drift)) * 0.05 + rz);
@@ -872,7 +906,7 @@ G.activities.penguin = () => {
 
       for (const o of obstacles) if (o.hit && o.m.visible) {
         o.vy -= 20 * dt; o.m.position.y += o.vy * dt; o.m.position.x += o.vx * dt; o.m.rotation.z += o.spin * dt;
-        if (o.m.position.y < -2) o.m.visible = false;
+        if (o.m.position.y < hY(o.z) - 2) o.m.visible = false;
       }
       for (const f of fishes) {
         if (!f.m.visible || Math.abs(f.z - S.z) > 120) continue;
@@ -892,10 +926,14 @@ G.activities.penguin = () => {
 
       const aim = S.phase === 'aim';
       const wx = aim ? S.x : S.wx;
-      peng.position.set(wx, S.y, S.z);
+      const gy = hY(S.z);
+      peng.position.set(wx, gy + S.y, S.z);
+      peng.rotation.order = 'YXZ';
+      peng.rotation.x += ((S.air ? 0 : pitch(S.z)) - peng.rotation.x) * Math.min(1, dt * 6);
       // gidiş yönüne bak (pistin yönüne değil)
-      if (aim) peng.rotation.y = 0; else if (S.v > 0.5) peng.rotation.y += (Math.atan2(-S.vx, S.v) - peng.rotation.y) * Math.min(1, dt * 8);
-      shadow.position.set(wx, 0.03, S.z);
+      if (aim) { const lv = aimVel(); peng.rotation.y = S.pull >= 0.12 ? Math.atan2(-lv.vx, lv.v) : 0; } else if (S.v > 0.5) peng.rotation.y += (Math.atan2(-S.vx, S.v) - peng.rotation.y) * Math.min(1, dt * 8);
+      shadow.position.set(wx, gy + 0.05, S.z); shadow.rotation.x = -Math.PI / 2 + pitch(S.z);
+      flakePts.position.y = gy;
       shadow.scale.setScalar(Math.max(0.4, 1 - S.y / 8));
 
       for (let i = 0; i < flakeN; i++) {
@@ -908,11 +946,11 @@ G.activities.penguin = () => {
       colorFx.step(dt, 6);
 
       const cz = S.z + 9.4;
-      const tx = aim ? 0 : cx(cz) + S.x * 0.8, ty = aim ? 4.8 : 4.1 + S.y * 0.85, tz = aim ? START_Z + 12.5 : cz;
+      const tx = aim ? 0 : cx(cz) + S.x * 0.8, ty = aim ? 4.8 : hY(cz) + 4.1 + S.y * 0.85, tz = aim ? START_Z + 12.5 : cz;
       camPos.x += (tx - camPos.x) * Math.min(1, dt * 4);
       camPos.y += (ty - camPos.y) * Math.min(1, dt * 3);
       camPos.z += (tz - camPos.z) * Math.min(1, dt * (aim ? 6 : 4));
-      if (aim) camLook.set(0, 1, START_Z - 9); else camLook.set(cx(S.z - 10) + S.x * 0.7, 0.9 + S.y * 0.6, S.z - 10);
+      if (aim) camLook.set(0, 1, START_Z - 9); else camLook.set(cx(S.z - 10) + S.x * 0.7, hY(S.z - 10) + 0.9 + S.y * 0.6, S.z - 10);
       if (S.shake > 0) { S.shake -= dt; camera.position.set(camPos.x + (Math.random() - 0.5) * S.shake * 0.5, camPos.y + (Math.random() - 0.5) * S.shake * 0.5, camPos.z); }
       else camera.position.copy(camPos);
       camera.lookAt(camLook);

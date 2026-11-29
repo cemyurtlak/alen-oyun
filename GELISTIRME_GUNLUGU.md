@@ -4,6 +4,50 @@
 
 ---
 
+## Aşama 28 — Penguen: yana nişan alma, yokuşlar, daha çok tümsek ve nitro
+**Tarih:** 29.11.2026
+
+**İstek (Cem):** Penguen geriye çekilirken sağa sola da kaydırılabilsin (sol arkaya çekince bırakınca sağa yönelsin).
+Parkura biraz daha zıplama tümseği eklensin. Bazı yerler yokuş aşağı, bazı yerler yokuş yukarı olsun. Nitro daha çok çıksın.
+
+**Yapılanlar (`js/act/penguin.js`):**
+- **Yana nişan:** çekerken parmağın yatay hareketi `S.aimX` (−1…1). Karakter o yana kayar (en çok 2,6 birim), ipin ortası
+  onunla gider. Bırakınca ters yöne yanal hız: `vx = −aimX·(3 + pull·4)`. Önde 7 sarı nişan noktası gidiş yönünü gösterir;
+  karakter de o yöne döner.
+- **Yokuşlar:** `hY(z)` yükseklik fonksiyonu (her oyunda rastgele iki sinüs, başlangıçta düz). Zemin (700 genişlik, 2 birimlik
+  dilimler) bu yüksekliğe göre bükülür; pist şeridi, çitler (eğimli korkuluk), ağaçlar, dağlar, kulübeler, kardan adamlar,
+  pist nesneleri, parçacıklar, gölge, kar taneleri ve kamera hepsi bu yüksekliği izler. Rampalar ve ok pistleri yokuşa göre eğik.
+  - Yerdeyken fizik (Cem'in ek isteği: çıkışta yavaş yavaş yavaşlasın, inişte yavaş yavaş hızlansın, tamamen durmasın):
+    eğim boyunca yerçekimi `12·sinθ` her iki yönde aynı; kar sürtünmesi 0,4, 30 üstünde hava direnci 4. Hız en az 10 (hiç durmaz), en çok 46.
+  - Havada yörünge mutlak: yokuş aşağıda daha uzun uçar. Takla ilerlemesi yere kalan süreye göre hesaplanır (yarım kalmaz).
+  - Karakter yokuşa göre öne/arkaya eğilir.
+- **Daha çok tümsek:** rampa olasılığı %13 → %22 (4600 birimlik pistte ~20–30 rampa).
+- **Daha çok nitro:** ilk nitro 6–9 sn, sonraki 10–15 sn sonra (önceden 10–16 / 20–32).
+
+**Test durumu:** Headless Chrome: sol-arkaya çekip bırakınca sağa fırladı (vx +4); yokuşlar çalışıyor (yükseklik −4…+19),
+inişte hız 40'a çıkıyor, çıkışta ~11–25; rampalardan zıplıyor; nitro ~6 sn'de çıktı. Konsol hatası yok.
+
+---
+
+## Aşama 27 — Nitrodayken de rampalardan zıplar
+**Tarih:** 29.11.2026
+
+**İstek (Cem):** Karakter hızlandırıldığında atlama tümseklerinden atlamıyor, düz geçiyor; hızlıyken de zıplasın.
+
+**Sebep:** Nitroda hız ~52 birim/sn; bir karede 1–2,5 birim ilerleniyor. Zıplama, rampanın tepesindeki çok dar bir
+aralıkta (son ~0,13 birim) kontrol edildiği için bu aralık tek karede atlanıyordu.
+
+**Yapılanlar (`js/act/penguin.js`):**
+- Geçiş (süpürme) kontrolü: önceki ve şimdiki konum arasında rampanın tepesi geçildiyse zıplama tetiklenir;
+  tepeye 0,15 birim yaklaşınca da tetiklenir.
+- Aynı süpürme kontrolü engeller, balıklar, halkalar, hediyeler ve ok pistleri için de eklendi; hızlıyken hiçbiri atlanmaz.
+- Otomatik test için `window.__pgTest` açıkken iç durum `window.__pg` ile okunabilir (normal kullanımda kapalı).
+
+**Test durumu:** Headless Chrome, sürekli nitro (hız 52), penguen her rampaya hizalandı: 5 rampanın 4'ünden zıpladı.
+5.'nin üstünden önceki zıplamanın havasında uçarak geçti. Hata yok.
+
+---
+
 ## Aşama 26 — Penguen: gerçekçi yanal hareket, kalıcı NİTRO, sade ve 4 kat uzun parkur
 **Tarih:** 29.11.2026
 
