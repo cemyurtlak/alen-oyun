@@ -772,3 +772,13 @@ img { -webkit-user-drag: none; }
 @keyframes speedSpin { from { transform: rotate(0deg) scale(1.05); } to { transform: rotate(7.5deg) scale(1.05); } }
 .pg-chars { flex-wrap: nowrap; gap: 6px; }
 .pg-char { width: min(12vmin, 92px, calc((100vw - 76px) / 7)); height: min(12vmin, 92px, calc((100vw - 76px) / 7)); min-width: 44px; min-height: 44px; border-radius: 14px; border-width: 3px; }
+
+/* ---------- Top Yuvarla 3B (Aşama 25) ---------- */
+.roll3d { padding: 0; background: linear-gradient(180deg, #fdf3e3 0%, #f4e2c8 100%); }
+.roll3d .topbar { position: relative; z-index: 6; padding: 10px 14px 0; }
+.r3-wrap { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; }
+.r3-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.r3-hint { position: absolute; left: 22%; top: 15%; width: clamp(56px, 12vmin, 96px); height: clamp(56px, 12vmin, 96px); z-index: 5; pointer-events: none; animation: r3tap 1.2s ease-in-out infinite; transition: opacity .3s; }
+.r3-hint .pic { width: 100%; height: 100%; }
+.r3-hint.hide { opacity: 0; }
+@keyframes r3tap { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(14px) scale(.9); } }

@@ -140,7 +140,7 @@ G.activities.penguin = () => {
       brown: M(0x9a6a43), brown2: M(0x6e4528), noseBlack: M(0x2a1d18), cape: M(0xe3262f, { side: T.DoubleSide }), emperorY: M(0xffcf3a)
     };
 
-    const L = 1150, HALF = 5.4;
+    const L = 4600, HALF = 5.4;   // Aşama 26: 4 kat uzun (tur ~4–5 dk)
     const ground = new T.Mesh(new T.PlaneGeometry(260, L + 320), mat.snow);
     ground.rotation.x = -Math.PI / 2; ground.position.z = -L / 2 + 40; scene.add(ground);
 
@@ -420,7 +420,7 @@ G.activities.penguin = () => {
     function buildCourse() {
       if (course) { scene.remove(course); course.traverse(o => { if (o.geometry && !Object.values(GEO).includes(o.geometry)) o.geometry.dispose(); }); }
       course = new T.Group(); scene.add(course);
-      CRV = { a1: rnd(7, 12), a2: rnd(3, 7), w1: rnd(60, 95), w2: rnd(26, 40), p1: rnd(0, 6.28), p2: rnd(0, 6.28) };
+      CRV = { a1: rnd(6, 10), a2: rnd(2, 4), w1: rnd(70, 110), w2: rnd(32, 48), p1: rnd(0, 6.28), p2: rnd(0, 6.28) };
       obstacles = []; ramps = []; fishes = []; hoops = []; gifts = []; pads = [];
       const add = (obj, lx, z, y = 0) => { obj.position.set(cx(z) + lx, y, z); obj.rotation.y = heading(z); course.add(obj); return obj; };
 
@@ -471,7 +471,7 @@ G.activities.penguin = () => {
 
       // pist üstündeki nesneler — her oyunda farklı dizilim
       const LANES = [-3.6, -1.2, 1.2, 3.6];
-      const tunnels = new Set(); while (tunnels.size < 3) tunnels.add(4 + Math.floor(Math.random() * 40));
+      const tunnels = new Set(); while (tunnels.size < 6) tunnels.add(4 + Math.floor(Math.random() * 110));
       let z = -40, seg = 0;
       while (z > -L + 45) {
         seg++;
@@ -485,21 +485,27 @@ G.activities.penguin = () => {
           const pz = z - 3; add(padMesh(), 0, pz); pads.push({ lx: 0, z: pz, used: false });
           for (let k = 0; k < 6; k++) { const fz = z - 6 - k * 3, fx = Math.sin(k + seg) * 2.5; add(fishMesh(), fx, fz, 0.8); fishes.push({ m: course.children[course.children.length - 1], lx: fx, z: fz, y: 0.8, got: false }); }
           z -= 34;
-        } else if (r < 0.3) {
+        } else if (r < 0.13) {
           const rx = rnd(-2, 2);
           add(rampMesh(), rx, z); ramps.push({ lx: rx, z, used: false });
           const hz = z - rnd(8, 10), hy = rnd(3.8, 4.8);
           const h = add(hoopMesh(), rx, hz, hy); hoops.push({ m: h, lx: rx, z: hz, y: hy, got: false });
           for (let k = 0; k < 3; k++) { const fz = z - 14 - k * 3.2, fy = 3.6 - k * 0.9; const f = add(fishMesh(), rx, fz, fy); fishes.push({ m: f, lx: rx, z: fz, y: fy, got: false }); }
-          z -= rnd(26, 32);
-        } else if (r < 0.42) {
+          z -= rnd(34, 44);
+        } else if (r < 0.19) {
           const px = LANES[Math.floor(Math.random() * 4)];
           add(padMesh(), px, z); pads.push({ lx: px, z, used: false });
           for (let k = 0; k < 2; k++) { const gx = LANES[(LANES.indexOf(px) + 1 + k * 2) % 4], gz = z - 10 - k * 6; const g = add(giftMesh(), gx, gz); gifts.push({ m: g, lx: gx, z: gz, got: false, vy: 0 }); }
-          z -= rnd(22, 28);
+          z -= rnd(30, 38);
+        } else if (r < 0.45) {
+          // sakin bölüm: yalnızca balık yayı ya da hediye (engel yok)
+          const fx = rnd(-3.5, 3.5);
+          for (let k = 0; k < 5; k++) { const fz = z - k * 2.6, lx = fx + Math.sin(k * 0.9) * 1.5; const f = add(fishMesh(), lx, fz, 0.8); fishes.push({ m: f, lx, z: fz, y: 0.8, got: false }); }
+          if (Math.random() < 0.4) { const gx = fx > 0 ? -2.4 : 2.4; const g = add(giftMesh(), gx, z - 8); gifts.push({ m: g, lx: gx, z: z - 8, got: false, vy: 0 }); }
+          z -= rnd(30, 42);
         } else {
           const lanes = LANES.slice().sort(() => Math.random() - 0.5);
-          const nObs = Math.random() < 0.45 ? 2 : 1;
+          const nObs = Math.random() < 0.15 ? 2 : 1;
           for (let k = 0; k < nObs; k++) {
             const kind = Math.random();
             const o = kind < 0.4 ? rock() : kind < 0.7 ? snowman(0.85) : kind < 0.85 ? stump() : iceBlock();
@@ -510,7 +516,7 @@ G.activities.penguin = () => {
           const fx = lanes[nObs];
           for (let k = 0; k < 3; k++) { const fz = z + 2 - k * 2.4; const f = add(fishMesh(), fx, fz, 0.8); fishes.push({ m: f, lx: fx, z: fz, y: 0.8, got: false }); }
           if (Math.random() < 0.35 && lanes[nObs + 1] !== undefined) { const gx = lanes[nObs + 1]; const g = add(giftMesh(), gx, z - 4); gifts.push({ m: g, lx: gx, z: z - 4, got: false, vy: 0 }); }
-          z -= rnd(15, 23);
+          z -= rnd(30, 44);
         }
       }
       // bitiş kapısı
@@ -577,7 +583,7 @@ G.activities.penguin = () => {
     function reset() {
       buildCourse();
       Object.assign(S, { phase: 'aim', pull: 0, x: 0, y: 0, z: START_Z, v: 0, vx: 0, vy: 0, air: false, airT: 0, trick: [0, 0, 0], spinY: 0,
-        fish: 0, stars: 0, gifts: 0, jumps: 0, shake: 0, endT: 0, boost: 0, nitroIn: rnd(10, 16), nitroShown: 0 });
+        fish: 0, stars: 0, gifts: 0, jumps: 0, shake: 0, endT: 0, boost: 0, nitroIn: rnd(10, 16), wx: 0, lastWall: 0 });
       sling.visible = true; drawRope(0.25);
       ['#pgFish', '#pgStar', '#pgGift'].forEach(s => { $(s).textContent = '0'; });
       $('#pgHint').classList.remove('hide');
@@ -669,7 +675,7 @@ G.activities.penguin = () => {
       if (S.phase !== 'ride') return;
       S.boost = Math.max(S.boost, dur);
       S.boostMax = big ? 52 : 40;
-      if (big) { nitroBtn.classList.remove('show'); S.nitroIn = rnd(16, 26); }
+      if (big) { nitroBtn.classList.remove('show'); S.nitroIn = rnd(20, 32); }
       root.classList.add('boosting');
       flames.forEach(f => { f.visible = true; });
       if (big) { SFX.nitro(); S.shake = 0.5; confettiAt(cx(S.z) + S.x, 1, S.z + 1, 40); S.lastPraise = 0; praise(); }
@@ -744,19 +750,33 @@ G.activities.penguin = () => {
           }
           if (!nitroBtn.classList.contains('show') && S.boost <= 0) {
             S.nitroIn -= dt;
-            if (S.nitroIn <= 0 && S.z > -L + 60) { nitroBtn.classList.add('show'); S.nitroShown = 6; SFX.pop(); }
-          } else if (nitroBtn.classList.contains('show')) {
-            S.nitroShown -= dt;
-            if (S.nitroShown <= 0) { nitroBtn.classList.remove('show'); S.nitroIn = rnd(8, 14); }
-          }
+            if (S.nitroIn <= 0 && S.z > -L + 60) { nitroBtn.classList.add('show'); SFX.pop(); }
+          } // NİTRO düğmesi basılana kadar ekranda kalır (Cem'in isteği)
         } else {
           S.v = Math.max(0, S.v - 14 * dt);
         }
         S.z -= S.v * dt;
-        const target = S.phase === 'ride' ? S.steer * 7.5 : 0;
-        S.vx += (target - S.vx) * Math.min(1, dt * 4);
-        drift = S.phase === 'ride' && !S.air ? curv(S.z) * S.v * S.v * 0.55 : 0;
-        S.x = Math.max(-HALF, Math.min(HALF, S.x + (S.vx + drift) * dt));
+        // GERÇEKÇİ YANAL HAREKET (Aşama 26): kızak dünyada kendi yönünde gider, pistin kıvrımını kendiliğinden
+        // izlemez. S.vx = dünyadaki yanal hız. Basılı tutunca o yöne ivmelenir; bırakınca sürtünmeyle yavaşça
+        // azalır (kendi kendine ortalanmaz). Pist dönünce yönlendirilmezse çite yaklaşır, çite değince seker.
+        const steering = S.phase === 'ride' && S.steer !== 0;
+        if (steering) S.vx += (S.steer * 8 - S.vx) * Math.min(1, dt * 3);
+        else S.vx *= Math.max(0, 1 - dt * (S.air ? 0.2 : 0.9));
+        S.wx += S.vx * dt;
+        S.x = S.wx - cx(S.z);
+        if (Math.abs(S.x) > HALF) {
+          const side = Math.sign(S.x);
+          S.x = side * HALF; S.wx = cx(S.z) + S.x;
+          const trackVx = -dcx(S.z) * S.v;                // pistin bu noktada yana kayma hızı
+          if ((S.vx - trackVx) * side > 0) {
+            S.vx = trackVx - side * (1.2 + Math.abs(S.vx - trackVx) * 0.35);   // çitten yumuşak sekme
+            if (S.phase === 'ride' && performance.now() - (S.lastWall || 0) > 400) {
+              S.lastWall = performance.now(); SFX.bonk(); S.v *= 0.96; S.shake = 0.25;
+              puff(S.wx + side * 0.6, 0.5, S.z, 10, 3);
+            }
+          }
+        }
+        drift = S.vx - (-dcx(S.z) * S.v);                 // piste göre yanal hız (yatma açısı için)
         // hava + takla
         if (S.air) {
           S.vy -= 20 * dt;
@@ -803,7 +823,7 @@ G.activities.penguin = () => {
               o.hit = true;
               o.vy = 7; o.vx = (o.lx - S.x >= 0 ? 1 : -1) * 6; o.spin = 8;
               if (S.boost > 0) { SFX.bonk(); o.vy = 12; }
-              else { S.v *= 0.55; S.spinY = Math.PI * 2; S.vx = (S.x - o.lx >= 0 ? 1 : -1) * 6; SFX.bonk(); S.shake = 0.6; if (!Speech.busy() && Math.random() < 0.6) Speech.seq([{ t: 'Oooo!', l: 'tr-TR' }]); }
+              else { S.v *= 0.55; S.spinY = Math.PI * 2; S.vx = -dcx(S.z) * S.v + (S.x - o.lx >= 0 ? 1 : -1) * 6; SFX.bonk(); S.shake = 0.6; if (!Speech.busy() && Math.random() < 0.6) Speech.seq([{ t: 'Oooo!', l: 'tr-TR' }]); }
               puff(o.m.position.x, 0.6, o.z, 30, 6);
             }
           }
@@ -839,7 +859,7 @@ G.activities.penguin = () => {
           const p = Math.min(1, S.airT / (S.airDur * 0.88)), e = p * p * (3 - 2 * p);
           rx = S.trick[0] * e; ry = S.trick[1] * e; rz = S.trick[2] * e;
         }
-        tilt.rotation.set(rx, S.spinY + ry, -(S.vx + drift) * 0.06 + rz);
+        tilt.rotation.set(rx, S.spinY + ry, -Math.max(-8, Math.min(8, drift)) * 0.05 + rz);
         arms.forEach((f, i) => { f.rotation.z = (i ? -1 : 1) * (S.air || S.boost > 0 ? 1.2 + Math.sin(S.t * 22) * 0.4 : 0.35 + Math.sin(S.t * 8) * 0.12); });
         if (S.phase === 'ride' && !S.air) rider.position.y = 0.32 * sc + Math.abs(Math.sin(S.t * 10)) * 0.04;
         if (cape) cape.rotation.x = 0.35 + Math.min(1.1, S.v / 40) + Math.sin(S.t * 14) * 0.08;
@@ -866,9 +886,10 @@ G.activities.penguin = () => {
       }
 
       const aim = S.phase === 'aim';
-      const wx = aim ? S.x : cx(S.z) + S.x;
+      const wx = aim ? S.x : S.wx;
       peng.position.set(wx, S.y, S.z);
-      peng.rotation.y = aim ? 0 : heading(S.z);
+      // gidiş yönüne bak (pistin yönüne değil)
+      if (aim) peng.rotation.y = 0; else if (S.v > 0.5) peng.rotation.y += (Math.atan2(-S.vx, S.v) - peng.rotation.y) * Math.min(1, dt * 8);
       shadow.position.set(wx, 0.03, S.z);
       shadow.scale.setScalar(Math.max(0.4, 1 - S.y / 8));
 

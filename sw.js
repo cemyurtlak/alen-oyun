@@ -3,7 +3,7 @@
    - Görsel ve sesler: önce önbellek (anında açılır), yoksa indirip saklar
    - Kurulumdan sonra tüm görseller ve efekt sesleri arka planda yavaşça indirilir
    SURUM değeri tools/sw_liste.py ile otomatik güncellenir. */
-const SURUM = '21c00d6e93';
+const SURUM = '41b5919c2e';
 const KOD = 'alen-kod-' + SURUM, MEDYA = 'alen-medya-v4';
 importScripts('sw_liste.js');
 
@@ -50,7 +50,8 @@ async function onceOnbellek(r) {
 async function onceAg(r) {
   const c = await caches.open(KOD);
   try {
-    const y = await fetch(r);
+    // tarayıcı önbelleğini atla (GitHub Pages dosyaları 10 dk saklatıyor): güncelleme hemen gelsin
+    const y = await fetch(r, { cache: 'no-cache' });
     if (y.ok) c.put(r, y.clone()).catch(() => {});
     return y;
   } catch (err) {

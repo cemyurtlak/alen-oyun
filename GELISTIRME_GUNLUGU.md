@@ -4,6 +4,62 @@
 
 ---
 
+## Aşama 26 — Penguen: gerçekçi yanal hareket, kalıcı NİTRO, sade ve 4 kat uzun parkur
+**Tarih:** 29.11.2026
+
+**İstek (Cem):**
+- Nitro gelince basılana kadar gitmesin.
+- Çok fazla zıplama, hızlandırma ve engel var; azalt.
+- Parkur hâlâ kısa; 4 katı olsun.
+- Kendi kendine sağa sola gidip ortalıyor; fizik kurallarına uygun değil.
+
+**Yapılanlar (`js/act/penguin.js`):**
+- Yanal hareket artık dünyada: `S.wx` dünya konumu, `S.vx` dünya yanal hızı. Kızak pistin kıvrımını kendiliğinden
+  izlemez, kendi yönünde gider.
+  - Basılı tutunca o yöne ivmelenir; bırakınca sürtünmeyle yavaşça durur (ortalanmaz).
+  - Pist dönünce yönlendirilmezse çite yaklaşır, çite değince "tok" sesiyle yumuşakça içeri seker ve çok az yavaşlar.
+  - Karakter pistin değil, gittiği yönün tarafına döner.
+  - Virajlar biraz yumuşatıldı (genlik 6–10 + 2–4, dalga boyu 70–110 / 32–48) ki yönlendirmek mümkün olsun.
+- NİTRO düğmesi basılana kadar ekranda kalır. Basıldıktan sonraki ilk çıkışı 20–32 sn sonradır.
+- Parkur 1150 → 4600 birim (dokunmadan ~%20/90 sn; tur ~4–5 dk).
+- Daha sade pist:
+  - Rampa olasılığı %30 → %13, ok pisti %12 → %6.
+  - Yeni "sakin bölüm" (%26): yalnızca balık yayı, bazen hediye; engel yok.
+  - Bir arada iki engel olasılığı %45 → %15.
+  - Bölüm aralıkları 15–23 → 30–44 birim. Buz tüneli 6 adet (uzun pistte).
+
+**Top Yuvarla:** her topun rengi söylensin diye ses kuyruğu sınırı 4 → 8.
+
+**Test durumu:** Headless Chrome, 90 sn dokunmadan sürüş: penguen virajlarda çite yaklaşıp sekti, ortalanmadı;
+nitro düğmesi basılmadıkça ekranda kaldı; pist seyrek; hata yok. Ekran görüntüleri kontrol edildi.
+
+---
+
+## Aşama 25 — Top Yuvarla 3B oldu (gerçekçi bilye pisti)
+**Tarih:** 29.11.2026
+
+**İstek (Cem):** Topların yukarıdan aşağı düştüğü ortam gerçekçi değil, oyun 2 boyutlu; çoğu yer 3 boyutlu olsa daha güzel olur.
+
+**Yapılanlar:**
+- `js/act/roll.js` baştan yazıldı (Three.js).
+- Ortam:
+  - Çerçeveli ahşap pano, kanvasla üretilen ahşap dokusu.
+  - Panoya vidalı 4 zikzak ahşap rampa: arkada korkuluk, önde alçak kenar (top görünsün).
+  - Uçlarda renkli tamponlar; zemin ve mavi halı; yumuşak gölgeler.
+- Toplar: parlak (PBR), beyaz şeritli; şerit dönüşü gösterir. Rampada yokuş aşağı hızlanır, gerçek gibi döner.
+  Uçtaki tampona çarpar ("tok", tampon zıplar) ve alttaki rampaya düşer ("güp").
+- Ksilofon merdiveni: 6 renkli tahta. Top basamaktan basamağa zıplar, her basamak bir nota çalar (Do-Re-Mi-Sol-La-Do).
+- Cam kutu: top düşünce "tın" sesi çıkar ve rengi söylenir; toplar kutuda üst üste dizilir.
+- Raf: 6 top bekler. Topa (yakınına da) dokunmak o topu, başka yere dokunmak sıradaki topu gönderir.
+  Birden çok top aynı anda yuvarlanabilir. Yuvarlanma uğultusu hıza göre değişir.
+- 6 top kutuya inince kutlama; raf yeniden dolar.
+- `core.js`: `G.loadThree()` (Three.js'i yalnızca gerektiğinde yükleyen ortak fonksiyon).
+
+**Test durumu:** Headless Chrome 420×860 ve 1024×700: 6 top kutuya indi, renkler söylendi, kutlama geldi; hata yok.
+Ekran görüntüleri kontrol edildi.
+
+---
+
 ## Aşama 24 — Güncellemeler telefona hemen gelsin
 **Tarih:** 29.11.2026
 

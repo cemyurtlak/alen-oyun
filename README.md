@@ -38,7 +38,7 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 | **Yumurta Sürprizi** | Renkli yumurtaya **bir kez** dokun, çatlasın; içinden civciv, ördek, kedi, baykuş... çıksın. Gerçek sesi ve adı duyulur; art arda dokununca sesler sıraya girer, hiçbiri atlanmaz. |
 | Dinozor Yumurtaları 🦕 | Yumurtaların önünde aynı renkte şekiller; şekle dokun → "Kırmızı! Üçgen!", yumurta çatlar, dinozor çıkar |
 | Çekiç Oyunu 🔨 | Delikli tahta, üstünde renkli toplar; dokun → çekiç vurur, top "tok" diye düşer, rengi söylenir |
-| Top Yuvarla ⚽ | Sepetteki renkli topa dokun → zikzak rampalardan dönerek, gürül gürül yuvarlanır; kutuya düşünce rengi söylenir |
+| Top Yuvarla ⚽ | 3B ahşap bilye pisti: raftaki parlak topa dokun → zikzak rampalardan dönerek yuvarlanır, ksilofon merdiveninde nota çalar, cam kutuya düşünce rengi söylenir |
 | **Hayvan Evleri** | Doğrudan oyun: hayvanı **parmakla doğru evine sürükle** (ya da eve dokun). Doğru evde "Ördek gölde yaşar" denir; iki yanlışta doğru ev parlar. |
 | **Balon Patlat** | Renkli balonlar aşağıdan sürekli uçar, dokununca patlar; bazılarının altında sürpriz hayvan vardır. |
 | Baloncuk Patlat 🫧 | Su altında yükselen baloncuklara dokun: blop! İçindeki hayvan (36 hayvandan biri) kurtulur, gerçek sesi ve adı duyulur; boş baloncuklar sayılır |

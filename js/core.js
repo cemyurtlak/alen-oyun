@@ -307,3 +307,11 @@ const G = (() => {
     setTimeout(() => { if (!d.clicked && d.b.isConnected && !d.b.disabled) { d.clicked = true; d.b.click(); } }, 90);
   }, true);
 })();
+
+/* 3B oyunlar için Three.js'i yalnızca gerektiğinde yükle (Aşama 25) */
+G.loadThree = () => window.THREE ? Promise.resolve() : (G._threeP = G._threeP || new Promise((res, rej) => {
+  const s = document.createElement('script');
+  s.src = 'js/vendor/three.min.js';
+  s.onload = res; s.onerror = () => { G._threeP = null; rej(); };
+  document.head.appendChild(s);
+}));
