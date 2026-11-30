@@ -4,6 +4,25 @@
 
 ---
 
+## Aşama 31 — Şişeleri Vur: büyük şişeler, tur sonu düzeltmesi
+**Tarih:** 30.11.2026
+
+**İstek (Cem):** Şişeler daha büyük olsun, içinde ne olduğu anlaşılmıyor. Tüm şişeler kırılınca hiçbir şey olmuyor, bekliyor.
+
+**Sebep:** Tur sonu kutlaması, renk adlarının söylendiği konuşma kuyruğuna bağlıydı; kuyruk takılırsa ya da bir şişe masanın
+arkasına/altına düşüp kırılmadan kalırsa sayım hiç tamamlanmıyordu.
+
+**Yapılanlar (`js/act/bottles.js`):**
+- Şişeler büyüdü: boy 1,3 → 1,9, yarıçap 0,3 → 0,44. İçinde tabandan omza kadar 5 katman, daha büyük (0,13) ve hafif ışıldayan
+  bilyeler; cam daha açık renkli. Kırılınca 14 bilye saçılır. Raflar 1,0 derinlikte; top 0,36.
+- Dizilimler en çok 3 sıra: 3-2-1, 4-3-2, 3-3-1, 4-3. Kamera büyük şişelere göre ayarlandı.
+- `checkDone()` artık konuşma kuyruğundan bağımsız: tüm şişeler bitince 1,3 sn sonra kutlama, ardından yeni dizilim.
+- `sweepFallen()`: masadan düşüp yerde, masanın arkasında ya da yanında kırılmadan duran şişe kırılır (tur kilitlenmez).
+
+**Test durumu:** Headless Chrome: 3-2-1 dizisi 6 atışta bitti → kutlama → 4-3-2 yeni dizi geldi. Bilyeler cam içinde net. Hata yok.
+
+---
+
 ## Aşama 30 — Yeni oyunlar: Şişeleri Vur, Meyve Kavanozu · 3B Çekiç Oyunu · Dans ve Yemek Zamanı çıkarıldı
 **Tarih:** 30.11.2026
 

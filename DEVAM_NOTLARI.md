@@ -60,6 +60,7 @@
 | Konuşalım ve Konuşan Kedi kaldırıldı (mikrofon herhangi bir sesi kabul ediyordu); `parrot.js` dosyası duruyor ama yüklenmiyor | Cem: işe yaramıyor |
 | El fotoğrafları ten rengi maskesiyle kesilir (rembg değil); şerit fotoğraf gerçek panel çizgilerinden bölünür | Eşit bölme ve rakam örtüsü ellerin kenarını kesmişti |
 | Aşama 30: Dans Edelim ve Yemek Zamanı oyundan çıkarıldı (data.js ACTIVITIES + index.html script). `dance.js`, `feed.js`, `assets/video/` diskte duruyor; Cem isterse silinebilir (izin alınmadan silinmez) | Cem: Alen dansı sevmedi, yemek zamanını da çıkar |
+| Şişeleri Vur tur sonu `checkDone()` konuşma kuyruğundan bağımsız; `sweepFallen()` masadan düşen kırılmamış şişeleri kırar | Aşama 31: kuyruk/kaybolan şişe yüzünden tur bitmiyordu |
 | Şişeleri Vur fiziği: cannon-es; şişe gövdesi kutu, raflar tahta kutu; dizi başta `sleep()` → yalnız çarpışmayla uyanır. Top şişeyi kırınca hızı ×0,3. Kırılma: topla >1,2 m/s ya da başka bir şeye >6,8 m/s çarpma. Her kırılmada geri kalanlar `wakeUp()` | Cem: tek atışta hepsi dağılmasın, fizik dengesi korunsun |
 | Meyve Kavanozu: kendi 2B Verlet fiziği (6 tekrar çakışma çözme, 120 Hz alt adım); eşleşme = aynı tür, temas mesafesi `r1+r2+0,12R`, grup ≥3 | Kütüphanesiz, hafif; her turda 4 meyve türü, sıradakinin %45'i kavanozda 1–2 tane olan türden (eşleşme kolay) |
 | Çekiç Oyunu 3B: animasyonla (fizik motoru yok) — çekiç durum makinesi move→down→hold→up, top push→fall→roll→tray→hop | Her vuruşta aynı güvenilir sonuç; çocuk hızlı basınca en çok 2 vuruş sırada |

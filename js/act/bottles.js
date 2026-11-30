@@ -140,13 +140,14 @@ G.activities.bottles = () => {
     addStatic(new C.Box(new C.Vec3(9, 1, 0.2)), 0, FLOOR_Y + 0.8, 6.5, M.wood);          // ön kenar
 
     /* ---------- Şişeler ---------- */
-    const BH = 1.3, BR = 0.3;   // şişe boyu / yarıçapı
+    const BH = 1.9, BR = 0.44;   // şişe boyu / yarıçapı (Aşama 31: büyütüldü, içi net görünsün)
     const prof = [[0.001, 0], [0.26, 0], [0.3, 0.05], [0.3, 0.74], [0.27, 0.86], [0.15, 0.98], [0.115, 1.06], [0.115, 1.2], [0.135, 1.22], [0.135, 1.27], [0.001, 1.27]];
-    const bottleGeo = new T.LatheGeometry(prof.map(p => new T.Vector2(p[0], p[1] - BH / 2)), 28);
-    const capGeo = new T.CylinderGeometry(0.14, 0.14, 0.08, 16);
-    const marbleGeo = new T.SphereGeometry(0.1, 16, 12);
+    const SX = BR / 0.3, SY = BH / 1.3;
+    const bottleGeo = new T.LatheGeometry(prof.map(p => new T.Vector2(p[0] * SX, p[1] * SY - BH / 2)), 32);
+    const capGeo = new T.CylinderGeometry(0.14 * SX, 0.14 * SX, 0.1, 16);
+    const MR = 0.13, marbleGeo = new T.SphereGeometry(MR, 16, 12);
     const marbleMats = {};
-    const marbleMat = (c) => marbleMats[c.key] || (marbleMats[c.key] = new T.MeshStandardMaterial({ color: new T.Color(c.hex), roughness: 0.12, metalness: 0.05, emissive: new T.Color(c.hex), emissiveIntensity: 0.08 }));
+    const marbleMat = (c) => marbleMats[c.key] || (marbleMats[c.key] = new T.MeshStandardMaterial({ color: new T.Color(c.hex), roughness: 0.12, metalness: 0.05, emissive: new T.Color(c.hex), emissiveIntensity: 0.25 }));
     const shardGeo = new T.BufferGeometry(); shardGeo.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 0.16, 0.03, 0, 0.05, 0.14, 0], 3)); shardGeo.computeVertexNormals();
     const shardMat = new T.MeshStandardMaterial({ color: 0xd9f2ff, transparent: true, opacity: 0.6, roughness: 0.05, side: T.DoubleSide });
 
@@ -155,13 +156,14 @@ G.activities.bottles = () => {
 
     function makeBottle(c, x, y, z) {
       const g = new T.Group();
-      const glass = new T.Mesh(bottleGeo, new T.MeshStandardMaterial({ color: new T.Color(c.hex).lerp(new T.Color(0xffffff), 0.65), transparent: true, opacity: 0.38, roughness: 0.04, metalness: 0.15, depthWrite: false }));
+      const glass = new T.Mesh(bottleGeo, new T.MeshStandardMaterial({ color: new T.Color(c.hex).lerp(new T.Color(0xffffff), 0.8), transparent: true, opacity: 0.32, roughness: 0.02, metalness: 0.25, depthWrite: false }));
       glass.castShadow = true; g.add(glass);
-      const cap = new T.Mesh(capGeo, new T.MeshStandardMaterial({ color: 0xd9d9d9, metalness: 0.7, roughness: 0.3 })); cap.position.y = 1.27 - BH / 2 + 0.03; g.add(cap);
+      const cap = new T.Mesh(capGeo, new T.MeshStandardMaterial({ color: 0xd9d9d9, metalness: 0.7, roughness: 0.3 })); cap.position.y = 1.27 * SY - BH / 2 + 0.04; g.add(cap);
       const mm = marbleMat(c);   // içerideki bilyeler (görünür)
-      const P = [[0, 0], [0.16, 0], [-0.16, 0], [0.08, 0.14], [-0.08, 0.14], [0.08, -0.14], [-0.08, -0.14]];
-      for (let layer = 0; layer < 3; layer++) for (let k = 0; k < (layer < 2 ? 7 : 4); k++) {
-        const m = new T.Mesh(marbleGeo, mm); m.position.set(P[k][0] + (layer % 2) * 0.03, -BH / 2 + 0.12 + layer * 0.17, P[k][1]); g.add(m);
+      // camın içi: tabandan omza kadar katman katman renkli bilye
+      const P = [[0, 0], [0.27, 0], [-0.27, 0], [0.135, 0.23], [-0.135, 0.23], [0.135, -0.23], [-0.135, -0.23]];
+      for (let layer = 0; layer < 5; layer++) for (let k = 0; k < (layer < 4 ? 7 : 4); k++) {
+        const m = new T.Mesh(marbleGeo, mm); m.position.set(P[k][0] + (layer % 2) * 0.05, -BH / 2 + 0.16 + layer * 0.24, P[k][1] + (layer % 2) * 0.03); g.add(m);
       }
       scene.add(g);
       const body = new C.Body({ mass: 1, material: M.glass, shape: new C.Box(new C.Vec3(BR, BH / 2, BR)), sleepSpeedLimit: 0.2, sleepTimeLimit: 0.4, linearDamping: 0.05, angularDamping: 0.15 });
@@ -178,22 +180,22 @@ G.activities.bottles = () => {
       return b;
     }
     function makePlank(len, x, y) {
-      const m = new T.Mesh(new T.BoxGeometry(len, 0.1, 0.72), plankMat); m.castShadow = m.receiveShadow = true; scene.add(m);
-      const body = new C.Body({ mass: 1.4, material: M.wood, shape: new C.Box(new C.Vec3(len / 2, 0.05, 0.36)), sleepSpeedLimit: 0.2, sleepTimeLimit: 0.4, angularDamping: 0.2 });
+      const m = new T.Mesh(new T.BoxGeometry(len, 0.1, 1.0), plankMat); m.castShadow = m.receiveShadow = true; scene.add(m);
+      const body = new C.Body({ mass: 1.4, material: M.wood, shape: new C.Box(new C.Vec3(len / 2, 0.05, 0.5)), sleepSpeedLimit: 0.2, sleepTimeLimit: 0.4, angularDamping: 0.2 });
       body.position.set(x, y, 0); world.addBody(body); body.sleep();
       return { m, body };
     }
-    const LAYOUTS = [[4, 3, 2, 1], [3, 2, 1], [4, 3, 2], [3, 3, 2, 1]];
+    const LAYOUTS = [[3, 2, 1], [4, 3, 2], [3, 3, 1], [4, 3]];
     function build() {
       round++; broken = 0; busyRound = false;
       const rows = LAYOUTS[(round - 1) % LAYOUTS.length];
       const cols = [];
       let yb = 0, ci = Math.floor(Math.random() * BCOLS.length);
       rows.forEach((n, r) => {
-        const sp = 0.72, x0 = -(n - 1) * sp / 2;
+        const sp = BR * 2 + 0.1, x0 = -(n - 1) * sp / 2;
         for (let i = 0; i < n; i++) { bottles.push(makeBottle(BCOLS[ci++ % BCOLS.length], x0 + i * sp, yb + BH / 2 + 0.002, 0)); }
         yb += BH + 0.004;
-        if (r < rows.length - 1) { planks.push(makePlank((n - 1) * sp + 0.75, 0, yb + 0.05)); yb += 0.104; }
+        if (r < rows.length - 1) { planks.push(makePlank((n - 1) * sp + BR * 2 + 0.3, 0, yb + 0.05)); yb += 0.104; }
         cols.push(n);
       });
       total = bottles.length;
@@ -223,10 +225,10 @@ G.activities.bottles = () => {
       SFX.smash();
       // bilyeler saçılır
       const mm = marbleMat(b.c);
-      for (let k = 0; k < 11; k++) {
+      for (let k = 0; k < 14; k++) {
         const m = new T.Mesh(marbleGeo, mm); m.castShadow = true; scene.add(m);
-        const body = new C.Body({ mass: 0.06, material: M.marble, shape: new C.Sphere(0.1), linearDamping: 0.12, angularDamping: 0.2, sleepSpeedLimit: 0.05, sleepTimeLimit: 1 });
-        body.position.set(p.x + rnd(-0.18, 0.18), p.y + rnd(-0.4, 0.3), p.z + rnd(-0.15, 0.15));
+        const body = new C.Body({ mass: 0.06, material: M.marble, shape: new C.Sphere(MR), linearDamping: 0.12, angularDamping: 0.2, sleepSpeedLimit: 0.05, sleepTimeLimit: 1 });
+        body.position.set(p.x + rnd(-0.25, 0.25), p.y + rnd(-0.6, 0.4), p.z + rnd(-0.22, 0.22));
         const a = rnd(0, Math.PI * 2), s = rnd(1.2, 3.2);
         body.velocity.set(Math.cos(a) * s + (bv ? bv.x * 0.15 : 0), rnd(1, 3.5), Math.sin(a) * s * 0.8 + (bv ? bv.z * 0.12 : 0));
         body.addEventListener('collide', (e) => { const v = Math.abs(e.contact.getImpactVelocityAlongNormal()); if (v > 0.7) (e.body.userData && e.body.userData.marble ? SFX.clink : SFX.roll)(Math.min(1, v / 4)); });
@@ -249,30 +251,40 @@ G.activities.bottles = () => {
       checkDone();
     }
     function checkDone() {
+      // Tur sonu, konuşma kuyruğundan BAĞIMSIZ çalışır (Aşama 31: kuyruk takılınca tur bitmiyordu)
+      if (broken < total || busyRound) return;
+      busyRound = true;
       const r0 = round;
-      if (broken >= total && !busyRound) {
-        busyRound = true;
-        enqueue(async () => {
-          if (r0 !== round) return;
-          await G.wait(900);
-          await Promise.race([G.celebrate(), G.wait(4200)]);
-          if (stopped || r0 !== round) return;
-          clearAll(); build();
-          $('#btHint').classList.remove('hide');
-        }, true);
+      (async () => {
+        await G.wait(1300);
+        if (stopped || r0 !== round) return;
+        await Promise.race([G.celebrate(), G.wait(4200)]);
+        if (stopped || r0 !== round) return;
+        clearAll(); build();
+        $('#btHint').classList.remove('hide');
+      })();
+    }
+    // Masadan düşüp yerde/masanın arkasında kırılmadan kalan şişe → kırılır (görünmeyen şişe turu kilitlemesin)
+    let sweepT = 0;
+    function sweepFallen(dt) {
+      sweepT += dt; if (sweepT < 0.5) return; sweepT = 0;
+      for (const b of bottles) if (b.alive) {
+        const p = b.body.position;
+        const off = p.y < -0.4 || p.z < -TABLE.d / 2 - 0.1 || Math.abs(p.x) > TABLE.w / 2 + 0.3;
+        if (off && b.body.velocity.length() < 1.2) toBreak.add(b);
       }
     }
 
     /* ---------- Atış ---------- */
     const ballTex = canvasTex(256, 128, (x, w, h) => { const cs = ['#ff4d4d', '#ffd93d', '#4aa8ff', '#55d66b', '#ff9a2e', '#ffffff']; for (let i = 0; i < 6; i++) { x.fillStyle = cs[i]; x.fillRect(i * w / 6, 0, w / 6 + 1, h); } });
-    const ballGeo = new T.SphereGeometry(0.3, 24, 16), ballMat = new T.MeshStandardMaterial({ map: ballTex, roughness: 0.35 });
+    const ballGeo = new T.SphereGeometry(0.36, 24, 16), ballMat = new T.MeshStandardMaterial({ map: ballTex, roughness: 0.35 });
     const tmpV = new T.Vector3();
     function screenOf(v3) { tmpV.copy(v3).project(camera); return { x: (tmpV.x + 1) / 2 * wrap.clientWidth, y: (1 - tmpV.y) / 2 * wrap.clientHeight }; }
     function throwAt(b) {
       if (balls.filter(x => x.body.position.y > -1 && x.life < 1.6).length >= 2) return;   // aynı anda en çok 2 top uçar
       $('#btHint').classList.add('hide');
       const m = new T.Mesh(ballGeo, ballMat); m.castShadow = true; scene.add(m);
-      const body = new C.Body({ mass: 2.2, material: M.ball, shape: new C.Sphere(0.3), linearDamping: 0.02, angularDamping: 0.1 });
+      const body = new C.Body({ mass: 2.2, material: M.ball, shape: new C.Sphere(0.36), linearDamping: 0.02, angularDamping: 0.1 });
       body.userData = { ball: true };
       const S = new C.Vec3(camera.position.x * 0.3 + rnd(-0.2, 0.2), 0.6, 5.2);
       const P = b.body.position, tf = Math.max(0.45, Math.min(0.75, S.distanceTo(P) / 11));
@@ -297,8 +309,8 @@ G.activities.bottles = () => {
       const w = wrap.clientWidth, h = wrap.clientHeight;
       renderer.setSize(w, h, false); camera.aspect = w / h;
       const vf = T.MathUtils.degToRad(camera.fov);
-      const d = Math.max((9.5 / 2) / Math.tan(vf / 2), (7.2 / 2) / (Math.tan(vf / 2) * camera.aspect));
-      camera.position.set(0, 2.0 + d * 0.1, d); camera.lookAt(0, 1.6, 0);
+      const d = Math.max((8.6 / 2) / Math.tan(vf / 2), (6.2 / 2) / (Math.tan(vf / 2) * camera.aspect));
+      camera.position.set(0, 2.4 + d * 0.1, d); camera.lookAt(0, 2.1, 0);
       camera.updateProjectionMatrix();
     }
     resize();
@@ -316,6 +328,7 @@ G.activities.bottles = () => {
       if (stopped) return;
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       world.step(1 / 60, dt, 4);
+      sweepFallen(dt);
       if (toBreak.size) { const list = [...toBreak]; toBreak.clear(); list.forEach(breakBottle); }
       for (const b of bottles) if (b.alive) {
         b.g.position.copy(b.body.position); b.g.quaternion.copy(b.body.quaternion);
