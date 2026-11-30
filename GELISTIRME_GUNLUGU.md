@@ -4,6 +4,37 @@
 
 ---
 
+## Aşama 30 — Yeni oyunlar: Şişeleri Vur, Meyve Kavanozu · 3B Çekiç Oyunu · Dans ve Yemek Zamanı çıkarıldı
+**Tarih:** 30.11.2026
+
+**İstek (Cem):** 2 oyun daha: (1) uzakta üst üste duran, her biri ayrı bilyelerle dolu cam şişeler; tıklanınca o şişeye top
+gidiyor, şişe parçalanıp renkli bilyeler yerlere dağılıyor; tek seferde bütün şişeler dağılmasın, fizik dengesi iyi korunsun.
+(2) Ekrana tıkladıkça içi görünen bir yere meyveler düşsün; 3 benzer meyve birbirine dokununca aynı anda konfetiyle patlasın.
+Dans Edelim'i komple çıkar (Alen sevmedi), Yemek Zamanı'nı da çıkar. Çekiç oyununu daha gerçekçi yap.
+
+**Yapılanlar:**
+- **`js/act/bottles.js` (yeni) — Şişeleri Vur:** Three.js + cannon-es. Panayır tezgâhı (çizgili perde/tente, flamalar, ışıklar,
+  masa, çimen). Şişeler LatheGeometry cam (içinde 18 renkli bilye görünür), aralarında tahta raflar; diziler sırayla
+  4-3-2-1, 3-2-1, 4-3-2, 3-3-2-1. Dokunulan yere en yakın sağlam şişeye alttan çizgili top atılır (en çok 2 top aynı anda).
+  Kırılınca: cam şıngırtısı (sentez), 11 fiziksel bilye saçılır (çarpınca tıngırdar), 16 cam kırığı, renk adı söylenir.
+  Dizinin geri kalanı uyanır ve fiziğe göre ya durur ya düşer; çimene düşen şişe kırılır. Hepsi bitince kutlama + yeni dizi.
+- **`js/vendor/cannon.min.js` (yeni):** cannon-es 0.20 (MIT), esbuild ile `window.CANNON` olarak paketlendi; `G.loadCannon()`.
+- **`js/act/fruits.js` (yeni) — Meyve Kavanozu:** canvas 2B, Fluent 3B meyve görselleri, cam kavanoz çizimi. Dokunulan
+  hizadan meyve düşer, Verlet fiziğiyle yuvarlanır. Aynı türden 3+ meyve değince hepsi birlikte büyüyüp kaybolur, konfeti,
+  "pop" + ışıltı sesi, meyvenin adı (Piku kayıtları zaten vardı). Kavanoz dolunca hepsi patlar, kutlama, yeni tur.
+- **`js/act/pegs.js` (yeniden yazıldı) — 3B Çekiç Oyunu:** tahta sıra, 5 delik, lastik toplar, mavi saplı tahta çekiç.
+  Çekiç hedefin üstüne gidip iner (tahta TOK sesi), top ezilerek deliğe girer, altta rampadan dönerek tepsiye yuvarlanır.
+  Hepsi inince kutlama, toplar zıplayarak karışık deliklere döner.
+- `js/data.js`: Dans Edelim ve Yemek Zamanı çıkarıldı; Şişeleri Vur ve Meyve Kavanozu eklendi. `index.html` script listesi
+  güncellendi. `js/home.js`: yeni oyunlar penguenden hemen sonra gelir. `assets/img/bottle_with_popping_cork.webp` (Fluent).
+- `css/style.css`: `.bottles3d`, `.fruitjar`, `.pegs3d`.
+
+**Test durumu:** Headless Chrome: şişe dizisi kendiliğinden kıpırdamıyor; en alt-soldaki şişeye art arda atış: 1., 2. atışta
+birer şişe kırıldı; alt sıradan iki şişe gidince dizi devrildi (fiziğe uygun), dördüncü atışta tur bitti. Meyve Kavanozu: 30
+dokunuşta birçok üçlü patladı. Çekiç: 5 top sırayla tepsiye indi, kutlamadan sonra deliklere döndü. Tüm bölümler hatasız açılıyor.
+
+---
+
 ## Aşama 29 — Penguen: derin vadiler, yüksek tepeler, keskin virajlar · Top Yuvarla: nota çalan tahta rampalar
 **Tarih:** 29.11.2026
 

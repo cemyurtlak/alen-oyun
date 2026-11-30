@@ -782,3 +782,20 @@ img { -webkit-user-drag: none; }
 .r3-hint .pic { width: 100%; height: 100%; }
 .r3-hint.hide { opacity: 0; }
 @keyframes r3tap { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(14px) scale(.9); } }
+
+/* ---------- Şişeleri Vur (3B, Aşama 30) ---------- */
+.bottles3d { padding: 0; background: #bfe6ff; }
+.bottles3d .topbar { position: relative; z-index: 6; padding: 10px 14px 0; }
+.bt-hint { left: 46%; top: 30%; }
+
+/* ---------- Meyve Kavanozu (Aşama 30) ---------- */
+.fruitjar { padding: 0; background: radial-gradient(120% 80% at 50% 10%, #fff7e8 0%, #ffe3c7 60%, #f7d0a8 100%); }
+.fruitjar .topbar { position: relative; z-index: 6; padding: 10px 14px 0; }
+.fj-wrap { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; }
+.fj-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fj-hint { left: 44%; top: 22%; }
+
+/* ---------- Çekiç Oyunu 3B (Aşama 30) ---------- */
+.pegs3d { padding: 0; background: linear-gradient(180deg, #fdf3e3 0%, #f4e2c8 100%); }
+.pegs3d .topbar { position: relative; z-index: 6; padding: 10px 14px 0; }
+.pg3-hint { left: 44%; top: 36%; }

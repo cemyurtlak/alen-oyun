@@ -315,3 +315,10 @@ G.loadThree = () => window.THREE ? Promise.resolve() : (G._threeP = G._threeP ||
   s.onload = res; s.onerror = () => { G._threeP = null; rej(); };
   document.head.appendChild(s);
 }));
+// Fizik motoru (cannon-es) — yalnızca gerektiğinde yüklenir (Şişe Devirme)
+G.loadCannon = () => window.CANNON ? Promise.resolve() : (G._cannonP = G._cannonP || new Promise((res, rej) => {
+  const s = document.createElement('script');
+  s.src = 'js/vendor/cannon.min.js';
+  s.onload = res; s.onerror = () => { G._cannonP = null; rej(); };
+  document.head.appendChild(s);
+}));

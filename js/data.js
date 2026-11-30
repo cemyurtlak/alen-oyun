@@ -291,10 +291,10 @@ const SOUND_ALIKE = [
 
 const ACTIVITIES = [
   { id: 'penguin', tr: 'Penguen Kayıyor', en: 'Penguin Slide', icon: '🐧' },
+  { id: 'bottles', tr: 'Şişeleri Vur', en: 'Knock the Bottles', icon: '🍾' },
+  { id: 'fruits', tr: 'Meyve Kavanozu', en: 'Fruit Jar', icon: '🍓' },
   { id: 'catrun', tr: 'Kedi Koşusu', en: 'Kitty Run', icon: '😸' },
   { id: 'copy', tr: 'Ses Taklidi', en: 'Copy the Sound', icon: '🐮' },
-  { id: 'dance', tr: 'Dans Edelim', en: "Let's Dance", icon: '🪩' },
-  { id: 'feed', tr: 'Yemek Zamanı', en: 'Meal Time', icon: '🍽️' },
   { id: 'fingers', tr: 'Parmakla Say', en: 'Finger Count', icon: '🖐️' },
   { id: 'eggs', tr: 'Yumurta Sürprizi', en: 'Egg Surprise', icon: '🐣' },
   { id: 'dino', tr: 'Dinozor Yumurtaları', en: 'Dino Eggs', icon: '🦕' },

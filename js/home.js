@@ -74,7 +74,7 @@
     ];
     const saved = Settings.get('homeOrder') || [];
     // Yeni eklenen ve en başta durması istenen kartlar (kayıtlı sırada yoksa en öne)
-    const FIRST = ['act:penguin'];
+    const FIRST = ['act:penguin', 'act:bottles', 'act:fruits'];
     const rank = (k) => { const i = saved.indexOf(k); if (i < 0 && FIRST.includes(k)) return -100 + FIRST.indexOf(k); return i < 0 ? 1000 + all.findIndex(x => x.key === k) : i; };
     all.sort((a, b) => rank(a.key) - rank(b.key));
     const allTiles = all.map((x, k) => x.html(k)).join('');

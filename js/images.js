@@ -1,5 +1,6 @@
 /* 3D görseller: Microsoft Fluent Emoji (MIT lisansı) — emoji -> dosya adı */
 const IMG = {
+"🍾": "bottle_with_popping_cork",
 "🍎": "red_apple",
 "🍌": "banana",
 "🍇": "grapes",
