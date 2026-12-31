@@ -17,7 +17,6 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 |---|---|
 | Renkler | 10 renk, havada süzülen 3D balonlarla |
 | Sayılar | 1–10, **parmaklarla tek tek sayarak** |
-| Kediler | Mutlu, gülen, seven, şaşkın, üzgün, kızgın kediler — her biri farklı tonda miyavlar |
 | Hayvanlar | 36 hayvan (hepsi gerçek sesli ve gerçek fotoğraflı); önce hayvanın **gerçek sesi**, sonra adı söylenir |
 | Kim Bu Ses? | Hayvan sesi çalar, çocuk sesin sahibini bulur |
 | Köpek Balıkları | Okyanus sahnesinde yüzen **renkli köpek balıkları** |
@@ -32,6 +31,7 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 | **Penguen Kayıyor** 🐧 | 3B karlı, kıvrımlı ve her oyunda yeniden üretilen pist. 7 karakter (5 penguen, kedi, köpek). Sapanı aşağı çek-bırak (yana da çekilebilir: sol-arkaya çekersen sağa fırlar); sola/sağa basarak engellerden kaç. Pistte derin vadiler, yüksek tepeler ve keskin virajlar var. Rampalarda 8 çeşit takla, altın halkalar, hediyeler, balıklar, buz tüneli, yeşil NİTRO düğmesi ve ok pistleri |
 | **Şişeleri Vur** 🍾 | 3B panayır tezgâhı, gerçek fizik (cannon-es): tahta raflarla üst üste dizilmiş, her biri ayrı renk bilyeyle dolu cam şişeler. Şişeye (ya da yakınına) dokun → top fırlar, çarptığı şişe kırılır, bilyeler masaya ve çimene saçılıp yuvarlanır, rengi söylenir. Dizi dengede durur, tek atışta hepsi yıkılmaz; hepsi kırılınca kutlama ve yeni dizi |
 | **Meyve Kavanozu** 🍓 | İçi görünen cam kavanoz; ekrana dokundukça o hizadan meyve düşer (sıradaki meyve üstte görünür). Aynı türden 3 meyve birbirine değince hepsi aynı anda konfetiyle patlar, adı söylenir (Elma! Apple!). Kavanoz dolarsa hepsi patlar, yeniden başlar |
+| **Kedileri Bul** 🐈 | 3B oturma odası (gerçekçi eşyalar: koltuk, berjer, dolap, saksı, puf, karton kutu, sepet). Odada 5 kedi saklanır; kulağı, başı ya da kuyruğu görünür, arada bir başını uzatır. Kediye dokununca miyavlar, saklandığı yerden zıplar ve koşarak ekrana gelip öne dizilir; kaçıncı kedi olduğu sayılır (Bir! One!). 7 sn bulunamazsa bir kedi miyavlayıp iyice çıkar. Hepsi bulununca kutlama, yeni saklanma düzeni |
 | **Kedi Koşusu** | Kediler uzaktan koşarak ekrana yaklaşır ve **ekrana zıplar**, camda pati izi bırakır. Her zıplayan kedi farklı bir gerçek miyavla zıplar (20 farklı kayıt); dokunulan kedi ayrıca sayılır (1–10). Sesler sırayla çalar, üst üste binmez. |
 | **Ses Taklidi** | İnek "Mööö", **uluyan köpek** "Auuuu", kedi, ördek, tavuk... Sesi dinler, hece hece duyar, "Sen yap!" der. Mikrofon çocuğun ses çıkarmasını algılar ve **her denemeyi** ödüllendirir. |
 | **Parmakla Say** | Dokundukça parmaklar açılır ve sayılır (1–10); "Kaç tane?" modunda parmak sayısını bulur. |
@@ -115,6 +115,9 @@ tools/                ses_listesi_olustur.js (cümle listesi), ses_uret.py (dizi
 assets/img/           3D görseller (Microsoft Fluent Emoji, MIT lisansı)
 assets/img/tint/      Renklendirilmiş balon, araba, yumurta, köpek balığı
 js/vendor/three.min.js  Three.js r158 (yalnızca 3B oyunlar açılınca yüklenir)
+js/vendor/three-gltf.min.js  GLTFLoader + SkeletonUtils + RoomEnvironment (yalnızca Kedileri Bul açılınca yüklenir)
+assets/models/          Kedileri Bul'un 3B modelleri (GLB) + KAYNAK.txt
+assets/tex/             Zemin dokusu (Poly Haven)
 js/vendor/cannon.min.js cannon-es 0.20 fizik motoru, MIT (yalnızca Şişeleri Vur açılınca yüklenir)
 sw.js, sw_liste.js    Önbellek (servis çalışanı) ve önbelleğe alınacak dosya listesi
 github_yukle.bat      Değişiklikleri GitHub'a gönderir (Git gerekir)
@@ -134,4 +137,5 @@ bu oyun o desteğin yerine geçmez, yanında eğlenceli bir yardımcıdır.
 - Ördek, at, aslan, fil, maymun, baykuş, civciv, uluma, ayı, tilki: [BBC Sound Effects](https://sound-effects.bbcrewind.co.uk) (RemArc lisansı, kişisel kullanım).
 - Müzik ve diğer efektler: Web Audio API ile bu proje için üretilmiştir.
 - Yazı tipi: Baloo 2 (Google Fonts, OFL).
+- Kedi modeli: "Toon Cat FREE", [Omabuarts Studio](https://sketchfab.com/omabuarts) — CC-BY 4.0. Oda eşyaları ve zemin dokusu: [Poly Haven](https://polyhaven.com) — CC0 (`assets/models/KAYNAK.txt`).
 - 3B: [Three.js](https://threejs.org) (MIT); fizik: [cannon-es](https://github.com/pmndrs/cannon-es) (MIT).

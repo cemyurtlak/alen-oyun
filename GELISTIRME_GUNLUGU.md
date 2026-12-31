@@ -4,6 +4,38 @@
 
 ---
 
+## Aşama 32 — "Kediler" bölümü kaldırıldı, yerine 3B "Kedileri Bul" oyunu
+**Tarih:** 31.12.2026
+
+**İstek (Cem):** Kediler bölümünde bazen gerçek kedi bazen saçma görsel geliyor; bölümü komple kaldır. Yerine bir görselde
+gizlenmiş kediler olsun, dokunarak bulunsun, bulunan kedi yürüyerek/koşarak ekrana gelsin. Bu bölümde oyun oluşturma
+becerileri (skill) kullanılsın; güzel olursa oyunun geneline yayılacak.
+
+**Kullanılan beceriler:** `threejs-gelistirme` ve `3b-web-oyun-gorsel-kalite` ("kalite koddan değil varlıktan gelir").
+
+**Yapılanlar:**
+- `js/data.js`: Öğrenelim'deki `cats` (Kediler) kategorisi silindi; oyun listesine `catfind` (Kedileri Bul) eklendi.
+  `js/home.js`: ana sayfada Penguen'den hemen sonra. `index.html`: `js/act/catfind.js`.
+- **`js/act/catfind.js` (yeni):** 3B oturma odası. Eşyalar Poly Haven (CC0) taranmış modelleri: koltuk, berjer, dolap, saksı,
+  puf, karton kutu, hasır sepet, lastik ördek; laminat zemin (PBR doku); pencere, tablolar, halı kodla.
+  Kedi: "Toon Cat FREE" (Omabuarts Studio, CC-BY 4.0), yürüme animasyonlu; palet dokusu boyanarak 6 renk.
+  - 8 saklanma yeri, her turda 5'i seçilir (koltuğun arkası, dolabın üstü, saksının arkası, berjerin arkası, pufun arkası,
+    kutunun içi, sepetin içi). Kediler arada bir başını uzatır; 7 sn bulunamazsa biri miyavlayıp iyice çıkar.
+  - Dokunma: en yakın saklı kedi (64 px / ekranın %13'ü yarıçap, kenarına dokunmak yeter). Iskalanınca eşya sallanır.
+  - Bulunan kedi: gerçek miyav + zıplama + koşarak öne gelip sıraya girer, sayı söylenir (Bir! One! … Beş! Five!).
+    Üstte 5 pati sayacı. Hepsi bulununca kutlama, kediler koşup çıkar, yeni düzen ve yeni renkler.
+  - Görüntü: ACES ton eşleme, RoomEnvironment yansıması, tek yumuşak gölge; kamera odayı dikey/yatay ekrana sığdırır.
+    Kare hızı 27'nin altında kalırsa önce çözünürlük, sonra gölge kapanır.
+- `js/vendor/three-gltf.min.js` (yeni, 52 KB): GLTFLoader + SkeletonUtils + RoomEnvironment; `G.loadGLTF()` (`js/core.js`).
+- `assets/models/` (9 GLB, 2,4 MB) + `KAYNAK.txt`, `assets/tex/` (zemin, 0,4 MB).
+- `sw.js` ve `tools/sw_liste.py`: `.glb` ve `assets/models`, `assets/tex` önbelleğe alınır.
+- `css/style.css`: `.catfind3d`, `.cf-count`, `.cf-pop`.
+
+**Test durumu:** Headless Chrome (dikey 420×820, yatay 900×500 ve 1280×800): oda ve saklanan kediler görünüyor; 5 kedi
+sırayla bulundu, öne koşup dizildi, kutlama sonrası 2. tur geldi. Konsol hatası yok. Gerçek telefonda kare hızı denenmedi.
+
+---
+
 ## Aşama 31 — Şişeleri Vur: büyük şişeler, tur sonu düzeltmesi
 **Tarih:** 30.11.2026
 

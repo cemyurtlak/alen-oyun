@@ -101,22 +101,6 @@ const CATEGORIES = [
     ]
   },
   {
-    id: 'cats', tr: 'Kediler', en: 'Kitties', icon: '😺', type: 'pic', bg: '#ffe9f3',
-    qEn: 'Which one is the {en}?', qTr: 'Hangisi {tr}?',
-    items: [
-      { tr: 'Mutlu kedi', en: 'Happy cat', emoji: '😺', sound: 'Miyav!', snd: 'catHappy' },
-      { tr: 'Gülen kedi', en: 'Laughing cat', emoji: '😹', sound: 'Hi hi hi!', snd: 'kitten' },
-      { tr: 'Seven kedi', en: 'Loving cat', emoji: '😻', sound: 'Mırr mırr!', snd: 'catPurr' },
-      { tr: 'Öpücük veren kedi', en: 'Kissing cat', emoji: '😽', sound: 'Muck!', snd: 'catLove' },
-      { tr: 'Şaşkın kedi', en: 'Surprised cat', emoji: '🙀', sound: 'Miyy?', snd: 'catSurprised' },
-      { tr: 'Üzgün kedi', en: 'Sad cat', emoji: '😿', sound: 'Miyaaav...', snd: 'catSad' },
-      { tr: 'Kızgın kedi', en: 'Angry cat', emoji: '😾', sound: 'Hıhhh!', snd: 'catAngry' },
-      { tr: 'Sarı kedi', en: 'Yellow cat', emoji: '🐈', sound: 'Miyav!', snd: 'cat' },
-      { tr: 'Siyah kedi', en: 'Black cat', emoji: '🐈‍⬛', sound: 'Miyav!', snd: 'catBig' },
-      { tr: 'Yavru kedi', en: 'Kitten', emoji: '🐱', sound: 'Miy miy!', snd: 'kitten' }
-    ]
-  },
-  {
     id: 'animals', tr: 'Hayvanlar', en: 'Animals', icon: '🐶', type: 'pic', bg: '#fdebd3',
     qEn: 'Which one is the {en}?', qTr: 'Hangisi {tr}?',
     items: ANIMALS
@@ -291,6 +275,7 @@ const SOUND_ALIKE = [
 
 const ACTIVITIES = [
   { id: 'penguin', tr: 'Penguen Kayıyor', en: 'Penguin Slide', icon: '🐧' },
+  { id: 'catfind', tr: 'Kedileri Bul', en: 'Find the Kitties', icon: '🐈' },
   { id: 'bottles', tr: 'Şişeleri Vur', en: 'Knock the Bottles', icon: '🍾' },
   { id: 'fruits', tr: 'Meyve Kavanozu', en: 'Fruit Jar', icon: '🍓' },
   { id: 'catrun', tr: 'Kedi Koşusu', en: 'Kitty Run', icon: '😸' },

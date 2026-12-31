@@ -3,7 +3,7 @@
    - Görsel ve sesler: önce önbellek (anında açılır), yoksa indirip saklar
    - Kurulumdan sonra tüm görseller ve efekt sesleri arka planda yavaşça indirilir
    SURUM değeri tools/sw_liste.py ile otomatik güncellenir. */
-const SURUM = '5a54a4f6a4';
+const SURUM = '5d25658d86';
 const KOD = 'alen-kod-' + SURUM, MEDYA = 'alen-medya-v4';
 importScripts('sw_liste.js');
 
@@ -24,7 +24,7 @@ self.addEventListener('activate', e => {
   })());
 });
 
-const medyaMi = (u) => /\.(webp|png|jpg|svg|mp3|woff2?)$/i.test(u.pathname);
+const medyaMi = (u) => /\.(webp|png|jpg|svg|mp3|glb|woff2?)$/i.test(u.pathname);
 
 self.addEventListener('fetch', e => {
   const r = e.request;

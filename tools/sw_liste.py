@@ -6,10 +6,10 @@ import hashlib, json, os, re
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(KOK)
 dosyalar = []
-for kok in ['assets/img', 'assets/sfx']:
+for kok in ['assets/img', 'assets/sfx', 'assets/models', 'assets/tex']:
     for d, _, fs in os.walk(kok):
         for f in fs:
-            if f.lower().endswith(('.webp', '.png', '.jpg', '.svg', '.mp3')):
+            if f.lower().endswith(('.webp', '.png', '.jpg', '.svg', '.mp3', '.glb')):
                 dosyalar.append(os.path.join(d, f).replace('\\', '/'))
 dosyalar.sort()
 open('sw_liste.js', 'w', encoding='utf-8').write(
@@ -19,7 +19,7 @@ h = hashlib.sha1()
 for d, _, fs in sorted(os.walk('.')):
     if d.startswith(('./.git', './tools', './sounds')): continue
     for f in sorted(fs):
-        if f.endswith(('.js', '.css', '.html', '.json', '.webp', '.png', '.mp3')) and f != 'sw.js':
+        if f.endswith(('.js', '.css', '.html', '.json', '.webp', '.png', '.mp3', '.glb', '.jpg')) and f != 'sw.js':
             p = os.path.join(d, f); h.update(p.encode()); h.update(str(os.path.getsize(p)).encode()); h.update(str(int(os.path.getmtime(p))).encode())
 surum = h.hexdigest()[:10]
 s = open('sw.js', encoding='utf-8').read()

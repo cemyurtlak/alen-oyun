@@ -322,3 +322,10 @@ G.loadCannon = () => window.CANNON ? Promise.resolve() : (G._cannonP = G._cannon
   s.onload = res; s.onerror = () => { G._cannonP = null; rej(); };
   document.head.appendChild(s);
 }));
+// glTF model yükleyici + iskelet kopyalama + ortam ışığı (Kedileri Bul) — Three.js'ten sonra, yalnızca gerektiğinde
+G.loadGLTF = () => G.loadThree().then(() => window.THREE_GLTFLoader ? null : (G._gltfP = G._gltfP || new Promise((res, rej) => {
+  const s = document.createElement('script');
+  s.src = 'js/vendor/three-gltf.min.js';
+  s.onload = res; s.onerror = () => { G._gltfP = null; rej(); };
+  document.head.appendChild(s);
+})));

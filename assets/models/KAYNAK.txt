@@ -1,0 +1,12 @@
+Kedileri Bul bölümünün 3B modelleri ve dokuları
+
+cat.glb
+  "Toon Cat FREE" — Omabuarts Studio (https://sketchfab.com/omabuarts)
+  https://sketchfab.com/3d-models/toon-cat-free-b2bd1ee7858444bda366110a2d960386
+  Lisans: CC-BY 4.0 (http://creativecommons.org/licenses/by/4.0/) — yapımcının adı belirtilmelidir.
+  Oyunda renkleri değiştirilerek (gri, siyah, beyaz, kahverengi, krem) kullanılır.
+
+sofa_03, ArmChair_01, painted_wooden_cabinet, potted_plant_02, Ottoman_01, cardboard_box_01,
+wicker_basket_01, rubber_duck_toy (.glb)  ve  assets/tex/laminate_floor_02_*.jpg
+  Poly Haven (https://polyhaven.com) — Lisans: CC0 (kamu malı).
+  gltf-transform ile küçültüldü: dokular 512 px WebP, ağ sadeleştirme.
