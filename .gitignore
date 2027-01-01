@@ -15,3 +15,6 @@ ses_paketi.zip
 
 # Geri donus yedekleri (siteye gitmez)
 /yedek/
+
+# Aileye ozel dosyalar (siteye ve GitHub a gitmez)
+/ozel/

@@ -4,6 +4,62 @@
 
 ---
 
+## Aşama 45 — Köpek balığı müziği: ailenin kendi dosyası, cihazda saklanır
+**Tarih:** 01.01.2027
+
+**İstek (Cem):** Gönderdiği Jaws tema müziği dosyasının ilk 1 dakikası kullanılsın; oyunu yalnızca kendileri oynuyor,
+satmıyorlar.
+
+**Yapılanlar:**
+- Dosyanın ilk 60 saniyesi sese çevrildi: `ozel/kopek_baligi_muzigi.mp3` (bilgisayarda; `.gitignore`'a `/ozel/`
+  eklendi, GitHub'a ve siteye GİTMEZ). Sebep: depo ve site herkese açık; telifli müziği oraya koymak, satılmasa da
+  herkese dağıtmak olur. Müzik bu yüzden oyunun içine gömülmedi.
+- `js/music.js` → `SharkTheme` yeniden yazıldı: Ayarlar'dan seçilen ses dosyasını yalnızca o cihazın tarayıcısında
+  (IndexedDB) saklar ve çalar. Kodla üretilen eski ezgi silindi.
+- `js/home.js`: Ayarlar'a "🦈 Köpek balığı müziği seç" ve "Kaldır" eklendi.
+- `js/learn.js`, `js/act/bubbles.js`: müzik Köpek Balıkları bölümü boyunca ve Baloncuk Patlat'ta köpek balığı
+  ekrandayken çalar; dosya seçilmemişse sessizdir.
+
+**Değişen dosyalar:** `js/music.js`, `js/home.js`, `js/learn.js`, `js/act/bubbles.js`, `css/style.css`, `.gitignore`,
+`ozel/kopek_baligi_muzigi.mp3` (yalnız bilgisayarda), `sw_liste.js`, `sw.js`, belgeler
+
+**Test durumu:** Headless Chrome: dosya yokken çalmıyor; dosya kaydedilince sayfa yenilense de duruyor, Köpek
+Balıkları bölümünde çalıyor, ana menüde susuyor. Hata yok. Telefonda dosya seçme adımı denenmedi.
+
+---
+
+## Aşama 44 — Çekiç'te sarmal kaydırak, Top Yuvarla yenilendi, ses denetimi
+**Tarih:** 01.01.2027
+
+**İstek (Cem):** Çekiç oyununda vurulan top kaydırağa benzeyen bir yerden dönerek aşağı insin. Top Yuvarla daha
+gerçekçi ve etkileyici olsun. Saçma ses var mı, bütün sesler kontrol edilsin.
+
+**Yapılanlar:**
+- `js/act/pegs.js`: sıra uzun ayaklı oldu. Top deliğe girince alttaki eğimli oluktan ortaya yuvarlanır, ortadaki
+  direğin çevresinde 2,25 tur dönen sarı-kırmızı sarmal kaydıraktan iner, yerdeki tepside kendi yerine kayıp durur.
+  Kutlama son topun inmesini bekler.
+- `js/act/roll.js`: taranmış ahşap dokuları (pano ve zemin), ortam yansıması ve film tonlaması, cam bilye gibi parlayan
+  toplar, rampa uçlarında çarpınca dönen renkli fırıldaklar, çarpma/nota/kutu anlarında renkli kıvılcımlar, ışıldayan
+  ksilofon tuşları, hızlı topun arkasında ışık izi. Oyunun akışı ve notalar aynı.
+- **Ses denetimi:**
+  - Oyunun 24 bölümünün hepsi otomatik oynatıldı: kaydı olmayan cümle yok, hata yok, eksik dosya yok.
+  - 793 konuşma kaydı ölçüldü (süre/metin oranı, baş-son sessizliği, ses düzeyi): boş, sessiz ya da baştan kesik kayıt
+    yok. Yalnızca yeni "Ok!" kaydı fazla kısa kesilmişti, ElevenLabs'in kelime zamanına göre yeniden kesildi.
+  - 116 hayvan/taşıt sesi ölçüldü: dördünün başında 0,4–0,8 sn sessizlik vardı (at, iki tavus kuşu, balina), ses geç
+    başlıyordu; baştaki sessizlik kırpıldı (`horse_1t`, `peacock_1t`, `peacock_2t`, `whale_2t`).
+  - Ölçümle anlaşılamayan şey: bir sesin o hayvana gerçekten benzeyip benzemediği. Bunu dinlemeden söyleyemem.
+- `tools/ses_listesi_olustur.js`: dinozor adları sabit listeye eklendi (liste yeniden üretilince düşmesinler).
+
+**Değişen dosyalar:** `js/act/pegs.js`, `js/act/roll.js`, `js/animalsounds.js`, `tools/ses_listesi_olustur.js`,
+`assets/sfx/horse_1t.mp3`, `peacock_1t.mp3`, `peacock_2t.mp3`, `whale_2t.mp3`, `audio/voice/tr_50fd464e85.mp3`,
+`sw_liste.js`, `sw.js`, belgeler
+
+**Test durumu:** Headless Chrome, hata yok. Çekiç: iki top kaydıraktan inip tepside yan yana durdu (ekran görüntüsü).
+Top Yuvarla: toplar rampaları geçti, görüntü denetlendi. Gerçek telefonda akıcılık denenmedi (Top Yuvarla artık daha
+ağır malzemeler kullanıyor).
+
+---
+
 ## Aşama 43 — Gerçekçi taşıt ve yiyecek görselleri, yeni meyveler ve şekiller, 40 yeni ses kaydı
 **Tarih:** 01.01.2027
 

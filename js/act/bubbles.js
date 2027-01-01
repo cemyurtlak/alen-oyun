@@ -158,7 +158,7 @@ G.activities.bubbles = () => {
     const sw = { el, kind, col, dir, size, v, x: dir < 0 ? W + size : -size, y: H * (kind === 'shark' ? 0.3 + Math.random() * 0.3 : 0.2 + Math.random() * 0.55), ph: Math.random() * 6, flee: 0, t: 0 };
     el.addEventListener('pointerdown', (e) => { e.preventDefault(); tapSwimmer(sw); });
     swimmers.push(sw);
-    if (kind === 'shark') { shark = sw; beatT = 0; }
+    if (kind === 'shark') { shark = sw; beatT = 0; SharkTheme.start(); }   // köpek balığı gelince ailenin seçtiği müzik (varsa) çalar
     return sw;
   }
   function tapSwimmer(sw) {
@@ -167,7 +167,7 @@ G.activities.bubbles = () => {
     Sounds.bubble();
     if (sw.kind === 'shark') {
       chomp();
-      if (shark === sw) shark = null;
+      if (shark === sw) { shark = null; SharkTheme.stop(); }
       const c = sw.col;
       if (pending < 3) enqueue(() => Speech.seq(G.both(c.tr + ' köpek balığı!', c.en + ' shark!')));
     } else if (pending < 2) enqueue(() => Speech.seq(G.both('Balık!', 'Fish!')));
@@ -205,9 +205,10 @@ G.activities.bubbles = () => {
       const y = s.y + Math.sin(s.ph) * (s.kind === 'shark' ? 14 : 9);
       // görseller sola bakar: sağa giderken çevrilir
       s.el.style.transform = `translate(${s.x - s.size / 2}px, ${y - s.size / 2}px) scaleX(${s.dir > 0 ? -1 : 1}) rotate(${Math.sin(s.ph * 1.7) * (s.flee ? 9 : 4)}deg)`;
-      if (s.x < -s.size * 1.2 || s.x > W + s.size * 1.2) { s.el.remove(); swimmers.splice(i, 1); if (shark === s) shark = null; }
+      if (s.x < -s.size * 1.2 || s.x > W + s.size * 1.2) { s.el.remove(); swimmers.splice(i, 1); if (shark === s) { shark = null; SharkTheme.stop(); } }
     }
   }
+  G.onLeave(() => SharkTheme.stop());
   if (window.__bubTest) window.__bub = { swimmers, addSwimmer, tapSwimmer };
 
   function loop(now) {

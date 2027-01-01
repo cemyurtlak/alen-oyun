@@ -129,42 +129,44 @@ const Music = (() => {
   };
 })();
 
-/* Köpek balığı müziği (Aşama 41): Köpek Balıkları bölümünde arkada çalan özgün gerilim ezgisi.
-   Derinden gelen iki notalık vuruş (re–la) yavaş başlar, hızlanır, bir tam ses yükselir, sonra yeniden sakinleşir.
-   Kodla üretilir; herhangi bir film müziğinin kopyası değildir. Konuşmaları bastırmasın diye kısık çalar. */
+/* Köpek balığı müziği (Aşama 45): AİLENİN KENDİ SEÇTİĞİ ses dosyası çalınır.
+   Dosya oyunun içinde ya da GitHub'da DURMAZ: Ayarlar'dan telefondaki bir ses dosyası seçilir, yalnızca o cihazın
+   tarayıcısında (IndexedDB) saklanır. Dosya seçilmemişse müzik çalmaz. (Kodla üretilen eski ezgi kaldırıldı.) */
 const SharkTheme = (() => {
-  let timer = null, bus = null, t0 = 0, next = 0, n = 0;
-  function hit(ctx, t, f, dur, vol) {
-    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-    o.type = 'sawtooth'; o2.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f / 2;
-    lp.type = 'lowpass'; lp.frequency.setValueAtTime(480, t); lp.frequency.exponentialRampToValueAtTime(130, t + dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.025); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(lp); o2.connect(lp); lp.connect(g).connect(bus);
-    o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  let audio = null, url = null, want = false, blob = null, loaded = false;
+  const DB = 'alenOzel', STORE = 'files', KEY = 'sharkMusic';
+  function db() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open(DB, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
   }
-  function tick() {
-    const ctx = Sounds.getCtx();
-    if (!ctx || !bus) return;
-    while (next < ctx.currentTime + 0.25) {
-      const ph = ((next - t0) % 16) / 16;                    // 16 sn'lik dalga: sakin → gergin → sakin
-      const k = ph < 0.7 ? ph / 0.7 : 1 - (ph - 0.7) / 0.3;   // 0..1 gerilim
-      const gap = 0.95 - k * 0.68;
-      const up = k > 0.75 ? Math.pow(2, 2 / 12) : 1;
-      hit(ctx, next, (n++ % 2 ? 55 : 73.42) * up, Math.min(0.7, gap * 0.9), 0.5 + k * 0.3);
-      next += gap;
-    }
+  async function idb(mode, fn) {
+    const d = await db();
+    return new Promise((res, rej) => { const tx = d.transaction(STORE, mode), q = fn(tx.objectStore(STORE)); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); });
   }
-  function start() {
-    const ctx = Sounds.getCtx();
-    if (!ctx || timer) return;
-    bus = ctx.createGain(); bus.gain.value = 0.32; bus.connect(ctx.destination);
-    t0 = next = ctx.currentTime + 0.3; n = 0;
-    timer = setInterval(tick, 60);
+  async function load() {
+    if (loaded) return blob;
+    try { blob = await idb('readonly', s => s.get(KEY)) || null; } catch (e) { blob = null; }
+    loaded = true;
+    return blob;
+  }
+  load();   // açılışta hazırla: bölüme girince gecikmesiz başlasın
+  async function start() {
+    want = true;
+    const b = await load();
+    if (!b || !want || audio) return;
+    url = URL.createObjectURL(b);
+    audio = new Audio(url); audio.loop = true; audio.volume = 0.5;
+    audio.play().catch(() => { /* dokunma bekleniyor olabilir: sessiz geç */ });
   }
   function stop() {
-    if (timer) clearInterval(timer);
-    timer = null;
-    if (bus) { const b = bus; bus = null; try { b.gain.setTargetAtTime(0, Sounds.getCtx().currentTime, 0.08); } catch (e) { /* yoksay */ } setTimeout(() => { try { b.disconnect(); } catch (e) { /* yoksay */ } }, 500); }
+    want = false;
+    if (audio) { try { audio.pause(); } catch (e) { /* yoksay */ } audio = null; }
+    if (url) { URL.revokeObjectURL(url); url = null; }
   }
-  return { start, stop, isPlaying: () => !!timer };
+  async function setFile(file) { stop(); await idb('readwrite', s => s.put(file, KEY)); blob = file; loaded = true; }
+  async function clear() { stop(); await idb('readwrite', s => s.delete(KEY)); blob = null; loaded = true; }
+  return { start, stop, setFile, clear, has: async () => !!(await load()), isPlaying: () => !!audio };
 })();

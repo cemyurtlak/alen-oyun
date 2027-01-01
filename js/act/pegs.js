@@ -2,7 +2,8 @@
    ÇEKİÇ OYUNU — 3B gerçekçi "top çakma" tahta oyuncağı (Aşama 30'da yeniden yazıldı)
    Tahta sıranın üstünde 5 delik, deliklerde renkli lastik toplar. Bir topa (ya da yakınına)
    dokununca tahta çekiç kalkar ve topun üstüne iner: "TOK!". Top sıkışıp ezilerek deliğe girer,
-   sıranın içinden düşer, öndeki eğik rampadan DÖNEREK yuvarlanıp öndeki tepsiye gelir; rengi söylenir.
+   sıranın altındaki oluktan ortaya yuvarlanır ve SARMAL KAYDIRAKTAN dönerek aşağı iner (Aşama 44, Cem'in isteği),
+   yerdeki tepside kendi yerine gider; rengi söylenir.
    Hepsi inince kutlama; toplar zıplayarak deliklere (başka sırayla) geri döner.
    Sesler: tahta "tok", lastik top "vıık", yuvarlanma, tepsiye düşüş (sentez).
    ========================================================= */
@@ -86,26 +87,55 @@ G.activities.pegs = () => {
     const shadowCast = (m) => { m.castShadow = m.receiveShadow = true; return m; };
     const box = (w, h, d, mat, x, y, z) => { const m = shadowCast(new T.Mesh(new T.BoxGeometry(w, h, d), mat)); m.position.set(x, y, z); scene.add(m); return m; };
 
+    const FLOOR_Y = -4.7;   // sıra uzun ayaklı: altında sarmal kaydırağa yer var
     // oda: zemin ve halı
     const floor = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshStandardMaterial({ map: woodTex('#e8cfa6', '#b08a5a', 512, 512, 40), roughness: 0.9 }));
-    floor.material.map.repeat.set(4, 4); floor.rotation.x = -Math.PI / 2; floor.position.y = -1.8; floor.receiveShadow = true; scene.add(floor);
+    floor.material.map.repeat.set(4, 4); floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y; floor.receiveShadow = true; scene.add(floor);
     const rug = new T.Mesh(new T.CircleGeometry(5.5, 48), new T.MeshStandardMaterial({ color: 0x8fc9ff, roughness: 1 }));
-    rug.rotation.x = -Math.PI / 2; rug.position.set(0, -1.79, 1); rug.receiveShadow = true; scene.add(rug);
+    rug.rotation.x = -Math.PI / 2; rug.position.set(0, FLOOR_Y + 0.01, 1.4); rug.receiveShadow = true; scene.add(rug);
 
     // tahta sıra
     const BW = 6.0, BD = 2.0;
     box(BW, 0.35, BD, woodA, 0, -0.175, 0);
-    for (const sx of [-1, 1]) box(0.35, 1.45, BD, woodB, sx * (BW / 2 - 0.175), -1.075, 0);
+    for (const sx of [-1, 1]) box(0.35, -FLOOR_Y - 0.35, BD, woodB, sx * (BW / 2 - 0.175), (FLOOR_Y - 0.35) / 2, 0);
     box(BW - 0.7, 0.28, 0.12, woodB, 0, -0.49, BD / 2 - 0.06);     // ön kuşak (altından top yuvarlanıp çıkar)
     box(BW - 0.7, 0.6, 0.12, woodB, 0, -0.6, -BD / 2 + 0.06);
-    // eğik rampa (sıranın altından öne doğru) ve tepsi
-    const RAMP0 = new T.Vector3(0, -0.95, 0.1), RAMP1 = new T.Vector3(0, -1.28, 2.1);
-    { const len = RAMP0.distanceTo(RAMP1), m = box(BW - 0.7, 0.1, len, woodC, 0, (RAMP0.y + RAMP1.y) / 2 - BR - 0.05, (RAMP0.z + RAMP1.z) / 2);
-      m.rotation.x = -Math.atan2(RAMP1.y - RAMP0.y, RAMP1.z - RAMP0.z); }
-    const TRAY = { z: 2.75, y: -1.3 };   // top merkezi (tepsi tabanı yerde)
+    // oluk: deliklerin altında, iki yandan ortaya doğru eğimli; top buradan ortaya yuvarlanır
+    const GUT_Y0 = -0.95, GUT_Y1 = -1.25, GUT_Z = 0.1;
+    for (const sx of [-1, 1]) {
+      const len = BW / 2 - 0.35, m = box(len, 0.08, 1.0, woodC, sx * (len / 2 + 0.05), (GUT_Y0 + GUT_Y1) / 2 - BR - 0.04, GUT_Z);
+      m.rotation.z = sx * Math.atan2(GUT_Y0 - GUT_Y1, len);
+      box(len, 0.3, 0.08, woodB, sx * (len / 2 + 0.05), (GUT_Y0 + GUT_Y1) / 2 - BR + 0.1, GUT_Z + 0.54).rotation.z = sx * Math.atan2(GUT_Y0 - GUT_Y1, len);
+    }
+    // sarmal kaydırak: ortadaki direğin çevresinde iki buçuk tur dönerek yere iner
+    const HC = { x: 0, z: 1.3 }, HR = 1.12, H_TOP = GUT_Y1 - 0.15, H_BOT = FLOOR_Y + BR + 0.32, A0 = 0, A1 = Math.PI * 4.5;
+    const helix = (k) => { const a = A0 + (A1 - A0) * k; return new T.Vector3(HC.x + HR * Math.sin(a), H_TOP + (H_BOT - H_TOP) * k, HC.z - HR * Math.cos(a)); };
+    const HLEN = Math.hypot(HR * (A1 - A0), H_TOP - H_BOT);
+    { const slideMat = new T.MeshStandardMaterial({ color: 0xffc400, roughness: 0.45 }), railMat = new T.MeshStandardMaterial({ color: 0xff5a4e, roughness: 0.45 });
+      const SEG = 72, slat = new T.BoxGeometry(0.98, 0.07, HLEN / SEG * 1.25), rail = new T.BoxGeometry(0.07, 0.34, HLEN / SEG * 1.25);
+      const slats = new T.InstancedMesh(slat, slideMat, SEG), railsO = new T.InstancedMesh(rail, railMat, SEG), railsI = new T.InstancedMesh(rail, railMat, SEG);
+      const o = new T.Object3D(), up = new T.Vector3(0, 1, 0);
+      for (let i = 0; i < SEG; i++) {
+        const k = (i + 0.5) / SEG, p0 = helix(k), p1 = helix(Math.min(1, k + 0.002)), dir = p1.clone().sub(p0).normalize();
+        const out3 = new T.Vector3(p0.x - HC.x, 0, p0.z - HC.z).normalize();
+        o.position.copy(p0).addScaledVector(up, -BR - 0.035); o.up.copy(up); o.lookAt(o.position.clone().add(dir)); o.updateMatrix(); slats.setMatrixAt(i, o.matrix);
+        o.position.copy(p0).addScaledVector(out3, 0.5).addScaledVector(up, -BR + 0.13); o.lookAt(o.position.clone().add(dir)); o.updateMatrix(); railsO.setMatrixAt(i, o.matrix);
+        o.position.copy(p0).addScaledVector(out3, -0.5).addScaledVector(up, -BR + 0.13); o.lookAt(o.position.clone().add(dir)); o.updateMatrix(); railsI.setMatrixAt(i, o.matrix);
+      }
+      for (const m of [slats, railsO, railsI]) { m.castShadow = m.receiveShadow = true; scene.add(m); }
+      const pole = shadowCast(new T.Mesh(new T.CylinderGeometry(0.16, 0.2, H_TOP - FLOOR_Y + 0.5, 20), new T.MeshStandardMaterial({ color: 0x4aa8ff, roughness: 0.5 })));
+      pole.position.set(HC.x, (H_TOP + FLOOR_Y) / 2 + 0.25, HC.z); scene.add(pole);
+      const cap = shadowCast(new T.Mesh(new T.SphereGeometry(0.24, 20, 14), railMat)); cap.position.set(HC.x, H_TOP + 0.55, HC.z); scene.add(cap);
+    }
+    // tepsi: kaydırağın çıkışında, yerde; toplar yan yana dizilir
+    const EXIT = helix(1);
+    const TRAY = { z: EXIT.z + 1.45, y: FLOOR_Y + BR + 0.1 };   // top merkezi
     box(BW - 0.4, 0.1, 1.3, woodA, 0, TRAY.y - BR - 0.05, TRAY.z);
     box(BW - 0.4, 0.35, 0.12, woodB, 0, TRAY.y - BR + 0.12, TRAY.z + 0.62);
+    box(BW - 0.4, 0.35, 0.12, woodB, 0, TRAY.y - BR + 0.12, TRAY.z - 0.62);
     for (const sx of [-1, 1]) box(0.12, 0.35, 1.3, woodB, sx * (BW / 2 - 0.26), TRAY.y - BR + 0.12, TRAY.z);
+    { const m = box(1.0, 0.07, 0.9, woodC, EXIT.x, (EXIT.y + TRAY.y) / 2 - BR + 0.02, (EXIT.z + TRAY.z - 0.62) / 2 + 0.1); m.rotation.x = 0.28; }   // çıkış rampası
+    const SLOT = (n) => (n - (N - 1) / 2) * 0.95;
 
     // delikler
     const HX = [...Array(N)].map((_, i) => (i - (N - 1) / 2) * 1.1);
@@ -119,7 +149,7 @@ G.activities.pegs = () => {
     function shuffleArr(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
     const ballGeo = new T.SphereGeometry(BR, 32, 24);
     const balls = [];
-    let round = 0, down = 0;
+    let round = 0, down = 0, traySeq = 0;
     const TOP_Y = 0.22;
     function placeTop(b) { b.state = 'top'; b.x = HX[b.hole]; b.m.position.set(b.x, TOP_Y, 0); b.m.scale.set(1, 1, 1); b.m.visible = true; }
     shuffleArr(BALL_COLORS).slice(0, N).forEach((c, i) => {
@@ -171,7 +201,7 @@ G.activities.pegs = () => {
       if (down >= N) {
         enqueue(async () => {
           if (r0 !== round) return;
-          await G.wait(900);
+          await G.wait(5200);   // son top kaydıraktan inip tepsiye varsın
           await Promise.race([G.celebrate(), G.wait(4000)]);
           if (stopped) return;
           // toplar zıplayarak başka deliklere döner
@@ -203,8 +233,8 @@ G.activities.pegs = () => {
       const w = wrap.clientWidth, h = wrap.clientHeight;
       renderer.setSize(w, h, false); camera.aspect = w / h;
       const vf = T.MathUtils.degToRad(camera.fov);
-      const d = Math.max((5.6 / 2) / Math.tan(vf / 2), (6.5 / 2) / (Math.tan(vf / 2) * camera.aspect));
-      camera.position.set(0, 0.4 + d * 0.7, d * 0.72 + 1.4); camera.lookAt(0, -0.55, 1.25);
+      const d = Math.max((8.2 / 2) / Math.tan(vf / 2), (6.9 / 2) / (Math.tan(vf / 2) * camera.aspect));
+      camera.position.set(0, -1.2 + d * 0.5, d * 0.86 + 1.6); camera.lookAt(0, -2.05, 1.3);
       camera.updateProjectionMatrix();
     }
     resize();
@@ -238,19 +268,33 @@ G.activities.pegs = () => {
           p.set(b.x, TOP_Y - k * 0.75, 0);
           const sq = Math.sin(k * Math.PI) * 0.22; b.m.scale.set(1 + sq, 1 - sq, 1 + sq);
           if (k >= 1) { b.state = 'fall'; b.t = 0; b.vy = -2; b.m.scale.set(1, 1, 1); }
-        } else if (b.state === 'fall') {   // sıranın içinde düşer (ön kuşak gizler)
+        } else if (b.state === 'fall') {   // deliğin altındaki oluğa düşer
           b.vy -= 18 * dt; p.y += b.vy * dt;
-          if (p.y <= RAMP0.y) { p.y = RAMP0.y; b.state = 'roll'; b.t = 0; b.v = 1.5; b.s = 0; SFX.land(); SFX.roll(); }
-        } else if (b.state === 'roll') {   // rampadan dönerek iner
-          const len = RAMP0.distanceTo(RAMP1); b.v = Math.min(5, b.v + 9 * dt); b.s += b.v * dt;
-          const k = Math.min(1, b.s / len);
-          p.set(b.x, RAMP0.y + (RAMP1.y - RAMP0.y) * k, RAMP0.z + (RAMP1.z - RAMP0.z) * k);
-          b.m.rotation.x += b.v * dt / BR;
-          if (k >= 1) { b.state = 'tray'; b.t = 0; b.vz = b.v; }
-        } else if (b.state === 'tray') {   // tepside yavaşlayıp durur, öndeki kenara hafifçe çarpar
-          b.vz *= Math.pow(0.12, dt); p.z += b.vz * dt; b.m.rotation.x += b.vz * dt / BR;
-          p.y += (TRAY.y - p.y) * Math.min(1, dt * 12);
-          if (p.z > TRAY.z + 0.25) { p.z = TRAY.z + 0.25; if (b.vz > 0.6) SFX.land(); b.vz = -b.vz * 0.3; }
+          const gy = GUT_Y0 + (GUT_Y1 - GUT_Y0) * (1 - Math.abs(b.x) / (BW / 2 - 0.35));
+          if (p.y <= gy) { p.y = gy; b.state = 'gutter'; b.t = 0; b.v = 0.6; SFX.land(); SFX.roll(); }
+        } else if (b.state === 'gutter') { // oluktan ortaya yuvarlanır
+          b.v = Math.min(3.2, b.v + 5 * dt);
+          const dir = -Math.sign(p.x) || 1, nx = p.x + dir * b.v * dt;
+          b.m.rotation.z -= dir * b.v * dt / BR;
+          if (Math.abs(p.x) < 0.05 || Math.sign(nx) !== Math.sign(p.x)) { p.x = 0; b.state = 'drop'; b.t = 0; b.from = p.clone(); }
+          else { p.x = nx; p.y = GUT_Y0 + (GUT_Y1 - GUT_Y0) * (1 - Math.abs(p.x) / (BW / 2 - 0.35)); p.z = GUT_Z; }
+        } else if (b.state === 'drop') {   // oluğun ortasından kaydırağın başına atlar
+          const k = Math.min(1, b.t / 0.22), to = helix(0);
+          p.lerpVectors(b.from, to, k); p.y += Math.sin(k * Math.PI) * 0.12;
+          if (k >= 1) { b.state = 'slide'; b.s = 0; b.v = 1.6; b.tick = 0; SFX.land(); }
+        } else if (b.state === 'slide') {  // sarmal kaydıraktan dönerek iner
+          b.v = Math.min(6.2, b.v + 3.2 * dt); b.s += b.v * dt;
+          const k = Math.min(1, b.s / HLEN), q = helix(k), q2 = helix(Math.min(1, k + 0.004));
+          p.copy(q);
+          const mv = q2.sub(q).normalize(), ax = new T.Vector3(0, 1, 0).cross(mv).normalize();   // yuvarlanma ekseni: harekete dik
+          b.m.rotateOnWorldAxis(ax, b.v * dt / BR);
+          b.tick -= dt; if (b.tick <= 0) { b.tick = 0.42; SFX.roll(); }
+          if (k >= 1) { b.state = 'tray'; b.t = 0; b.vz = Math.min(3.4, b.v); b.slot = SLOT(traySeq++ % N); }
+        } else if (b.state === 'tray') {   // çıkış rampasından tepsiye girer, kendi yerine kayıp durur
+          b.vz *= Math.pow(0.1, dt); p.z += b.vz * dt; b.m.rotation.x += b.vz * dt / BR;
+          p.y += (TRAY.y - p.y) * Math.min(1, dt * 7);
+          if (p.z > TRAY.z + 0.2) { p.z = TRAY.z + 0.2; if (b.vz > 0.6) SFX.land(); b.vz = -b.vz * 0.25; }
+          if (p.z > TRAY.z - 0.35) { const dx = (b.slot - p.x) * Math.min(1, dt * 3.5); p.x += dx; b.m.rotation.z -= dx / BR; }
         } else if (b.state === 'hop') {    // yeni deliğine zıplar
           if (b.t < 0) continue;
           if (!b.hopped) { b.hopped = true; SFX.hop(); }

@@ -93,11 +93,14 @@
 | Yumurta Sürprizi sorulu; ses bitmeden dokunuş alınmaz, ses kuyruğu yok | Cem: hızlı kırınca sesler geride kalıyordu |
 | Hayvan Evleri kaldırıldı (`homes.js` yüklenmiyor) | Cem: eşleşmeler anlaşılmıyordu |
 | Köpek balığı görselleri `shark3_<renk>.webp` (shark2 eski sürüm, kullanılmıyor): `assets/models/shark.glb` modelinden çizilmiş 24 karelik saydam canlandırma (sola bakar) | Cem: fotoğraflar sağa sola dönüyordu, gerçekçi yüzsün istedi. Yeniden çizmek için: three.js ile modeli yükle, Swim klibini 24 adımda çiz, PIL ile animasyonlu WebP kaydet |
-| `SharkTheme` (music.js) KAPALI, çağrılmıyor | Cem kodla üretilen ezgiyi beğenmedi, gerçek Jaws müziğini istedi; o telifli, eklenmez. Serbest lisanslı gerçek bir gerilim kaydı bulunursa eklenebilir |
+| `SharkTheme` (music.js): Ayarlar'dan seçilen dosyayı IndexedDB'de saklayıp çalar; oyunda gömülü müzik yok. Cem'in verdiği dosyanın ilk 1 dk'sı `ozel/kopek_baligi_muzigi.mp3` (gitignore) | Cem Jaws müziğini istedi. Telifli müzik herkese açık depoya/siteye konmaz; aile kendi cihazında seçer. `/ozel/` klasörünü ASLA depoya ekleme |
 | Bölüm başına `optionCount` / `questions` (Yiyecekler 4 ve 20, Şekiller 4) | Cem'in isteği |
 | Ana menü kaydırma yeri `homeScroll` ile saklanır | Cem: eve dönünce en başa sarmasın |
 | Arabalar→Taşıtlar, Meyveler→Yiyecekler birleşti; sorular torba yöntemiyle | Cem: bölümler birbirine benziyor, aynı öğeler yineleniyordu |
 | Dinozor Yumurtaları: şekil yok, dinozor yumurta renginde | Cem'in isteği |
+| Çekiç: top oluk → sarmal kaydırak (`helix(k)`, 72 çıta) → tepsi; sıra uzun ayaklı (`FLOOR_Y = -4.7`) | Cem: top kaydırak gibi bir yerden dönerek insin |
+| Top Yuvarla: `G.loadGLTF()` ile ortam yansıması, taranmış doku, `MeshPhysicalMaterial` bilyeler, fırıldak (`r.wheel`, `r.spin`), kıvılcım havuzu (`burst`) | Cem: daha gerçekçi ve etkileyici olsun. Telefonda yavaşsa önce bilye malzemesini Standard'a çevir |
+| Ses denetimi betikleri: süre/sessizlik ölçümü ve 24 bölümü gezip `Speech.missing()` okuma | Cem: saçma ses var mı diye sordu; ölçümle içerik (hayvana benzerlik) anlaşılmaz, dinlemek gerekir |
 | Sapanda yana nişan: `S.aimX`; bırakınca `vx = −aimX·(3+pull·4)` | Cem: sol arkaya çekince sağa yönelsin |
 | Penguen yanal hareketi dünya koordinatında (`S.wx`, `S.vx`); pist kıvrımı otomatik izlenmez, çitten seker | Cem: kendi kendine ortalaması fiziğe aykırı |
 | Yüzdelik `padding` kullanılmaz | Yüzde, düğme yerine kapsayıcı genişliğine göre hesaplanıyor → görseller küçülüyordu |

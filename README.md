@@ -144,3 +144,7 @@ bu oyun o desteğin yerine geçmez, yanında eğlenceli bir yardımcıdır.
 > **Aşama 42:** Yiyecekler (20 soru) ve Şekiller 4 seçenekle sorulur. Köpek Balıkları'nda müzik yoktur. Ana menü, bir oyundan dönünce kaldığı yerde açılır.
 
 > **Aşama 43:** Taşıtlar ve Yiyecekler gerçekçi görsellerle (`assets/img/photo/`, yapay zekâ üretimi) gösterilir. Yiyecekler'e 10 meyve, Şekiller'e 7 şekil eklendi. Dinozor Yumurtaları rengi ve dinozorun adını söyler.
+
+> **Aşama 44:** Çekiç Oyunu'nda top sarmal kaydıraktan dönerek iner. Top Yuvarla'da fırıldaklar, kıvılcımlar ve cam bilye görünümü var.
+
+> **Aşama 45:** Köpek balığı müziği oyunda gömülü değildir. Ayarlar (⚙️ basılı tut) → "Köpek balığı müziği seç" ile cihazdaki bir ses dosyası seçilir; dosya yalnızca o cihazda saklanır.

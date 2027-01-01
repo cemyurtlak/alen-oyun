@@ -218,6 +218,8 @@
           <button id="tEn">🔊 İngilizce dene</button>
         </div>
         <div class="row"><button id="sStats">📊 Oyun süreleri</button></div>
+        <div class="row shark-music"><label class="filebtn">🦈 Köpek balığı müziği seç<input type="file" id="sShark" accept="audio/*,video/mp4" hidden></label><button id="sSharkDel" hidden>Kaldır</button></div>
+        <p class="note" id="sSharkNote">Seçtiğiniz ses dosyası yalnızca bu cihazda saklanır; Köpek Balıkları bölümünde ve Baloncuk Patlat'ta köpek balığı gelince çalar.</p>
         <button class="close" id="sClose">Kaydet ve kapat</button>
       </div>`;
     document.body.appendChild(wrap);
@@ -232,6 +234,13 @@
     $('#tEn').onclick = () => { save(); Speech.cancel(); Speech.say('Hello Alen!', EN); };
     $('#sClose').onclick = () => { save(); Speech.cancel(); wrap.remove(); renderHome(); };
     $('#sStats').onclick = () => openStats();
+    { // köpek balığı müziği: ailenin kendi dosyası (cihazda saklanır, siteye gitmez)
+      const inp = wrap.querySelector('#sShark'), del = wrap.querySelector('#sSharkDel'), note = wrap.querySelector('#sSharkNote');
+      const show = async () => { const has = await SharkTheme.has(); del.hidden = !has; if (has) note.textContent = 'Müzik seçili. Köpek Balıkları bölümünde ve Baloncuk Patlat\'ta köpek balığı gelince çalar.'; else note.textContent = 'Seçtiğiniz ses dosyası yalnızca bu cihazda saklanır; Köpek Balıkları bölümünde ve Baloncuk Patlat\'ta köpek balığı gelince çalar.'; };
+      inp.onchange = async () => { const f = inp.files && inp.files[0]; if (!f) return; try { await SharkTheme.setFile(f); G.toast('🦈 Müzik kaydedildi'); } catch (e) { G.toast('Müzik kaydedilemedi'); } show(); };
+      del.onclick = async () => { await SharkTheme.clear(); show(); };
+      show();
+    }
   }
 
   /* Oyun süreleri: hangi bölüm ne kadar oynandı (bu cihazda) */

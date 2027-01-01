@@ -7,6 +7,9 @@
    En altta renkli KSİLOFON merdiveni: top basamaktan basamağa zıplar, her basamak bir nota çalar.
    Sonunda cam kutuya düşer ("tın"), rengi söylenir. 6 top bitince kutlama; toplar rafa geri gelir.
    Birden çok top aynı anda yuvarlanabilir. Sesler: yuvarlanma uğultusu (hıza göre), tok, nota, tın.
+   Aşama 44 (Cem: daha gerçekçi ve etkileyici): taranmış ahşap dokuları, ortam yansıması ve film tonlaması,
+   cam bilye gibi parlayan toplar, rampa uçlarında çarpınca DÖNEN fırıldaklar, çarpma ve nota anlarında renkli
+   kıvılcımlar, ışıldayan ksilofon tuşları, topların arkasında ışık izi.
    ========================================================= */
 G.activities.roll = () => {
   const id = G.newFlow();
@@ -19,7 +22,7 @@ G.activities.roll = () => {
   G.bindHome(root);
   let stopped = false;
   G.onLeave(() => { stopped = true; });
-  G.loadThree().then(() => { if (!stopped && G.alive(id)) start(); }, () => {
+  G.loadGLTF().then(() => { if (!stopped && G.alive(id)) start(); }, () => {
     const l = document.getElementById('r3Load'); if (l) l.innerHTML = '<span>Yüklenemedi. İnterneti kontrol edin.</span>';
   });
 
@@ -77,12 +80,18 @@ G.activities.roll = () => {
     renderer.setPixelRatio(Math.min(1.75, window.devicePixelRatio || 1));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
     const scene = new T.Scene();
+    const pmrem = new T.PMREMGenerator(renderer), envRT = pmrem.fromScene(new window.THREE_RoomEnvironment(), 0.04);
+    scene.environment = envRT.texture;
+    G.onLeave(() => { envRT.dispose(); pmrem.dispose(); });
+    const tl = new T.TextureLoader();
+    const pbrTex = (name, suf, rx, ry, srgb) => { const x = tl.load(`assets/tex/${name}_${suf}.jpg`); x.wrapS = x.wrapT = T.RepeatWrapping; x.repeat.set(rx, ry); x.anisotropy = renderer.capabilities.getMaxAnisotropy(); if (srgb) x.colorSpace = T.SRGBColorSpace; return x; };
     const camera = new T.PerspectiveCamera(40, 1, 0.1, 200);
-    scene.add(new T.HemisphereLight(0xfff6e8, 0x8a7a68, 1.6));
-    const sun = new T.DirectionalLight(0xffffff, 2.2);
+    scene.add(new T.HemisphereLight(0xfff6e8, 0x8a7a68, 0.9));
+    const sun = new T.DirectionalLight(0xfff2dc, 2.6);
     sun.position.set(-6, 14, 12); sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.03;
     Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 12, bottom: -12, near: 1, far: 40 });
     sun.shadow.bias = -0.0015;
     scene.add(sun);
@@ -103,15 +112,16 @@ G.activities.roll = () => {
     }
     const woodLight = new T.MeshStandardMaterial({ map: woodTex('#d9a066', '#8a5a2b'), roughness: 0.7 });
     const woodDark = new T.MeshStandardMaterial({ map: woodTex('#b5773f', '#5e3816'), roughness: 0.75 });
-    const boardMat = new T.MeshStandardMaterial({ map: woodTex('#f1d3a8', '#b88a55', 512, 1024, 60), roughness: 0.85 });
+    const boardMat = new T.MeshStandardMaterial({ map: pbrTex('old_wood_floor', 'diff', 2, 3, true), roughnessMap: pbrTex('old_wood_floor', 'rough', 2, 3, false), roughness: 1, color: new T.Color(2.6, 2.3, 1.95), envMapIntensity: 0.25 });   // koyu taranmış doku açık meşe tonuna çekilir
+    [woodLight, woodDark].forEach(m => { m.envMapIntensity = 0.4; });
 
     // arka pano, çerçeve, zemin, halı
     const board = new T.Mesh(new T.BoxGeometry(13.6, 22, 0.5), boardMat); board.position.set(0, 0, -1.05); board.receiveShadow = true; scene.add(board);
     for (const sx of [-1, 1]) { const f = new T.Mesh(new T.BoxGeometry(0.5, 22.4, 0.9), woodDark); f.position.set(sx * 7, 0, -0.85); f.castShadow = f.receiveShadow = true; scene.add(f); }
     { const f = new T.Mesh(new T.BoxGeometry(14.4, 0.5, 0.9), woodDark); f.position.set(0, 11.1, -0.85); scene.add(f); }
-    const floor = new T.Mesh(new T.PlaneGeometry(80, 40), new T.MeshStandardMaterial({ color: 0xe9d8c0, roughness: 0.95 }));
+    const floor = new T.Mesh(new T.PlaneGeometry(80, 40), new T.MeshStandardMaterial({ map: pbrTex('laminate_floor_02', 'diff', 10, 5, true), roughnessMap: pbrTex('laminate_floor_02', 'rough', 10, 5, false), normalMap: pbrTex('laminate_floor_02', 'nor', 10, 5, false), roughness: 1, envMapIntensity: 0.5 }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = -11.2; floor.receiveShadow = true; scene.add(floor);
-    const rug = new T.Mesh(new T.CircleGeometry(9, 48), new T.MeshStandardMaterial({ color: 0x8fc9ff, roughness: 1 }));
+    const rug = new T.Mesh(new T.CircleGeometry(9, 48), new T.MeshStandardMaterial({ color: 0x4f9fe6, roughness: 1, envMapIntensity: 0.1 }));
     rug.rotation.x = -Math.PI / 2; rug.position.set(0, -11.18, 3); rug.receiveShadow = true; scene.add(rug);
 
     /* ---------- Pist ---------- */
@@ -151,20 +161,29 @@ G.activities.roll = () => {
       const bump = new T.Mesh(new T.CylinderGeometry(0.28, 0.28, 1.3, 16), new T.MeshStandardMaterial({ color: [0xff5a5a, 0x4fa3ff, 0xffc53d, 0x5fd36a][i], roughness: 0.4 }));
       bump.rotation.x = Math.PI / 2; bump.position.set(bx, r.y1 + 0.2, 0); bump.castShadow = true; scene.add(bump);
       r.bump = bump; r.bx = bx;
+      // fırıldak: tamponun önünde, top çarpınca hızla döner ve yavaşça durur
+      const wheel = new T.Group(), wc = [0xff5a5a, 0x4fa3ff, 0xffc53d, 0x5fd36a];
+      for (let k = 0; k < 6; k++) {
+        const blade = new T.Mesh(new T.BoxGeometry(0.16, 0.95, 0.06), new T.MeshStandardMaterial({ color: wc[(i + k) % 4], roughness: 0.35, envMapIntensity: 0.8 }));
+        blade.position.set(Math.sin(k * Math.PI / 3) * 0.5, Math.cos(k * Math.PI / 3) * 0.5, 0); blade.rotation.z = -k * Math.PI / 3; blade.castShadow = true; wheel.add(blade);
+      }
+      { const hub = new T.Mesh(new T.SphereGeometry(0.2, 16, 12), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2, metalness: 0.6 })); wheel.add(hub); }
+      wheel.position.set(bx, r.y1 + 0.2, 0.78); scene.add(wheel);
+      r.wheel = wheel; r.spin = 0;
     });
     // Ksilofon merdiveni
     const XYL = [];
     const xCols = [0xff4d4d, 0xff9a2e, 0xffd93d, 0x55d66b, 0x4aa8ff, 0x9a6bff];
     for (let i = 0; i < 6; i++) {
       const x = -5.0 + i * 1.42, y = -5.7 - i * 0.6;
-      const bar = new T.Mesh(new T.BoxGeometry(1.35, 0.26, 1.3), new T.MeshStandardMaterial({ color: xCols[i], roughness: 0.35, metalness: 0.05 }));
+      const bar = new T.Mesh(new T.BoxGeometry(1.35, 0.26, 1.3), new T.MeshStandardMaterial({ color: xCols[i], roughness: 0.3, metalness: 0.08, envMapIntensity: 0.7, emissive: new T.Color(xCols[i]), emissiveIntensity: 0 }));
       bar.position.set(x, y, 0); bar.castShadow = bar.receiveShadow = true; scene.add(bar);
       for (const sx of [-0.5, 0.5]) { const pin = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.1, 8), new T.MeshStandardMaterial({ color: 0xdddddd, metalness: 0.8, roughness: 0.3 })); pin.position.set(x + sx, y + 0.17, 0); scene.add(pin); }
-      XYL.push({ x, y: y + 0.13, m: bar });
+      XYL.push({ x, y: y + 0.13, m: bar, glow: 0, col: xCols[i] });
     }
     // Cam kutu
     const BOX = { x: 4.1, y: -10.0, w: 4.0, h: 2.4 };
-    const glass = new T.MeshStandardMaterial({ color: 0xcfeaff, transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0.1 });
+    const glass = new T.MeshPhysicalMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.22, roughness: 0.03, metalness: 0, clearcoat: 1, envMapIntensity: 1.6 });
     const boxG = new T.Group();
     const bb = new T.Mesh(new T.BoxGeometry(BOX.w, 0.15, 1.6), woodDark); bb.position.y = -BOX.h / 2; bb.receiveShadow = true; boxG.add(bb);
     for (const sx of [-1, 1]) { const w = new T.Mesh(new T.BoxGeometry(0.1, BOX.h, 1.6), glass); w.position.x = sx * BOX.w / 2; boxG.add(w); }
@@ -186,9 +205,37 @@ G.activities.roll = () => {
       queue = queue.then(async () => { try { if (G.alive(id)) await job(); } catch (e) { /* yoksay */ } pending--; });
     }
     const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    /* Kıvılcımlar: tek nokta havuzu (çarpma, nota ve kutuya düşme anlarında renkli parıltı) */
+    const SP_N = 260, spPos = new Float32Array(SP_N * 3), spCol = new Float32Array(SP_N * 3), sparks = [];
+    for (let i = 0; i < SP_N; i++) { spPos[i * 3 + 1] = -99; sparks.push({ life: 0, vx: 0, vy: 0, vz: 0 }); }
+    const spGeo = new T.BufferGeometry(); spGeo.setAttribute('position', new T.BufferAttribute(spPos, 3)); spGeo.setAttribute('color', new T.BufferAttribute(spCol, 3));
+    const spTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,.7)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); })();
+    const spPts = new T.Points(spGeo, new T.PointsMaterial({ size: 0.42, map: spTex, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
+    spPts.frustumCulled = false; scene.add(spPts);
+    let spNext = 0; const spC = new T.Color();
+    function burst(x, y, hex, n = 14, power = 5) {
+      spC.set(hex);
+      for (let k = 0; k < n; k++) {
+        const i = spNext = (spNext + 1) % SP_N, a = Math.random() * Math.PI * 2, v = power * (0.35 + Math.random() * 0.65), s = sparks[i];
+        s.life = 0.45 + Math.random() * 0.35; s.vx = Math.cos(a) * v; s.vy = Math.sin(a) * v + 2; s.vz = Math.random() * 2;
+        spPos[i * 3] = x; spPos[i * 3 + 1] = y; spPos[i * 3 + 2] = 0.5;
+        const w = Math.random() < 0.3 ? 1 : 0; spCol[i * 3] = w || spC.r; spCol[i * 3 + 1] = w || spC.g; spCol[i * 3 + 2] = w || spC.b;
+      }
+    }
+    function stepSparks(dt) {
+      for (let i = 0; i < SP_N; i++) {
+        const s = sparks[i]; if (s.life <= 0) continue;
+        s.life -= dt; s.vy -= 14 * dt;
+        spPos[i * 3] += s.vx * dt; spPos[i * 3 + 1] += s.vy * dt; spPos[i * 3 + 2] += s.vz * dt;
+        if (s.life <= 0) spPos[i * 3 + 1] = -99;
+        else if (s.life < 0.25) { spCol[i * 3] *= 0.9; spCol[i * 3 + 1] *= 0.9; spCol[i * 3 + 2] *= 0.9; }
+      }
+      spGeo.attributes.position.needsUpdate = true; spGeo.attributes.color.needsUpdate = true;
+    }
+
     function makeBall(c) {
       const g = new T.Group();
-      const m = new T.Mesh(ballGeo, new T.MeshStandardMaterial({ color: new T.Color(c.hex), roughness: 0.18, metalness: 0.05 }));
+      const m = new T.Mesh(ballGeo, new T.MeshPhysicalMaterial({ color: new T.Color(c.hex), roughness: 0.12, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.4 }));   // cam bilye parlaklığı
       m.castShadow = true; g.add(m);
       const st = new T.Mesh(stripeGeo, stripeMat); g.add(st); // beyaz şerit: dönüşü gösterir
       scene.add(g);
@@ -251,6 +298,8 @@ G.activities.roll = () => {
         if ((dir > 0 && b.x >= r.bx - 0.28 - R) || (dir < 0 && b.x <= r.bx + 0.28 + R)) {
           SFX.tok(Math.min(1, b.v / 6));
           pulse(r.bump);
+          r.spin = -dir * (8 + b.v * 2.2);                       // fırıldak topun geldiği yöne döner
+          burst(r.bx - dir * 0.4, b.y, b.c.hex, 12, 4 + b.v * 0.4);
           b.state = 'fly';
           b.vx = -dir * Math.min(2.2, b.v * 0.25); b.vy = 0.5;
           b.target = b.ramp + 1 < RAMPS.length ? { ramp: b.ramp + 1 } : { xyl: 0 };
@@ -270,7 +319,7 @@ G.activities.roll = () => {
           const bar = XYL[tg.xyl];
           if (b.vy < 0 && b.y <= bar.y + R && Math.abs(b.x - bar.x) < 1.1) {
             b.y = bar.y + R;
-            SFX.note(tg.xyl); pulse(bar.m);
+            SFX.note(tg.xyl); pulse(bar.m); bar.glow = 1; burst(b.x, bar.y + 0.1, bar.col, 8, 3.5);
             if (tg.xyl + 1 < XYL.length) {
               const nb = XYL[tg.xyl + 1], tf = 0.42;
               b.vx = (nb.x - b.x) / tf; b.vy = (nb.y - b.y) / tf + 0.5 * GRAV * tf;
@@ -286,7 +335,7 @@ G.activities.roll = () => {
         } else if (tg.box) {
           if (b.vy < 0 && b.y <= b.slot.y) {
             b.x = b.slot.x; b.y = b.slot.y; b.state = 'box';
-            SFX.clink();
+            SFX.clink(); burst(b.x, b.y, b.c.hex, 22, 6);
             const r0 = round, c = b.c;
             enqueue(async () => { if (r0 === round) await Speech.seq(G.both(c.tr + '!', c.en + '!')); });
             if (balls.every(x => x.state === 'box')) {
@@ -328,6 +377,7 @@ G.activities.roll = () => {
 
     fillRack();
     let last = performance.now();
+    if (window.__rollTest) window.__roll = { get balls() { return balls; } };
     function frame(now) {
       if (stopped) return;
       const dt = Math.min(0.033, (now - last) / 1000);
@@ -342,6 +392,11 @@ G.activities.roll = () => {
         p.m.scale.set(s, s, s);
         if (p.t > 0.25) { p.m.scale.set(1, 1, 1); pulses.splice(i, 1); }
       }
+      for (const r of RAMPS) if (r.wheel) { r.wheel.rotation.z += r.spin * dt; r.spin *= Math.pow(0.35, dt); }
+      for (const x of XYL) if (x.glow > 0) { x.glow = Math.max(0, x.glow - dt * 2.2); x.m.material.emissiveIntensity = x.glow * 0.9; }
+      // hızlı yuvarlanan topun arkasında ince ışık izi
+      for (const b of balls) if ((b.state === 'ramp' && b.v > 5) && Math.random() < 0.5) burst(b.x, b.y - R * 0.6, b.c.hex, 1, 0.8);
+      stepSparks(dt);
       renderer.render(scene, camera);
       requestAnimationFrame(frame);
     }

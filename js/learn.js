@@ -45,7 +45,7 @@ const Learn = (() => {
   }
 
   function open(cat) {
-    // Köpek balığı müziği (SharkTheme) Aşama 42'de kapatıldı: Cem kodla üretilen ezgiyi beğenmedi. Gerçek film müziği telifli olduğu için eklenmedi.
+    if (cat.id === 'sharks') SharkTheme.start(); else SharkTheme.stop();   // ailenin Ayarlar'dan seçtiği müzik (varsa) bölüm boyunca çalar
     const groups = groupsOf(cat);
     // Tanıtım yok: bölüm doğrudan oyunla başlar, çocuk oynayarak öğrenir (Cem'in isteği)
     if (groups.length === 1) startPlay(cat, 0);

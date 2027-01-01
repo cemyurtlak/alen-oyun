@@ -40,6 +40,9 @@ for (const f of files) {
 /* 2) Sözlük (tek dilli cümlelerin karşılıkları) */
 for (const [tr, en] of Object.entries(PHRASE_EN)) both(tr, en);
 
+/* 2b) Kodda değişkenle kurulan, taramanın göremediği cümleler (Aşama 44) */
+both('Tireks!', 'T-Rex!'); both('Brontozor!', 'Brontosaurus!');   // dino.js → DINOS
+
 /* 3) Veriden üretilen cümleler */
 const lowTr = (s) => s.toLocaleLowerCase('tr-TR');
 for (const c of D.CATEGORIES) {
