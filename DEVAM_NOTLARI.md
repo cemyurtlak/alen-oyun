@@ -131,8 +131,8 @@
 - Konuşma kayıtları (16 MB) arka planda topluca indirilmez, yalnızca bölüm açılınca o bölümünkiler; ilk açılışta internet yoksa çalmaz.
 
 ## Sonraki adımlar
-- **BEKLEYEN SES KAYITLARI (ElevenLabs, Piku, dördüncü hesapta ~8100 karakter var):** Tireks/T-Rex, Brontozor/Brontosaurus, Balık/Fish, yeni meyveler (Mandalina, Kavun, Nar, İncir, Kayısı, Erik, Mango, Avokado, Hindistan cevizi, Yaban mersini), yeni şekiller (Beşgen, Altıgen, Eşkenar dörtgen, Hilal, Artı, Ok, Yarım daire). Bağlayıcı 01.01.2027'de "ücretsiz üretim meşgul" dedi.
-- **BEKLEYEN İSTEKLER (Cem, 01.01.2027):** Taşıtlar ve Yiyecekler için gerçekçi görseller (Canva yapay zekâ + arka plan silme yöntemi ellerde işe yaradı); Şekiller'e yeni şekiller (`shapeSvg`'ye eklenmeli); Çekiç'te vurulan top kaydırak gibi bir yoldan dönerek insin; Top Yuvarla daha gerçekçi ve etkileyici olsun; bütün seslerin denetimi ("saçma ses var mı").
+- **Ses kaydı alma yöntemi (01.01.2027'de çalıştı):** ElevenLabs bağlayıcısı `creative_generate_speech` (Piku `EeQEodFZVtBkjtgK3HBc`, eleven_v4, `generations_count: 1`, cümleler arasında ` [pause] `) → `creative_get_flow_run_status` içindeki `media[].url` kabuktan `curl` ile iner → sessizliklerden bölünür → `audio/voice/<dil>_<md5(anahtar)[:10]>.mp3` + `tools/ses_listesi.json` → `python tools/ses_uret.py`. Dördüncü hesapta ~7400 karakter kaldı.
+- **Görsel üretme yöntemi:** Canva `generate-image` (2:1, tek karede 2×4 nesne, düz renk arka plan) → `remove-background` → Chrome'da `canva.com/M/<id>` sayfasındaki 1600 px görsel `fetch` ile alınıp indirilir (aynı sekmede art arda indirme engelleniyor; Cache Storage'da biriktirip tek dosya indir) → `scipy.ndimage.label` ile nesnelere bölünür. Görseller `assets/img/photo/`.
  / fikirler
 - Baloncuk Patlat'a başka deniz hayvanları (balık, ahtapot, yengeç, kaplumbağa, yunus) eklenebilir. Bunun için ElevenLabs'te adları (TR/EN) seslendirilmeli; Fluent görselleri hazır.
 - İstenirse baloncuk "blop" efekti için BBC'den gerçek su kabarcığı kaydı.

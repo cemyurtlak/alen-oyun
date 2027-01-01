@@ -22,7 +22,7 @@ G.activities.fruits = () => {
   const ALL = FRUITS.filter(f => ['🍎', '🍌', '🍇', '🍓', '🍊', '🍐', '🍒', '🍋', '🍑', '🥝'].includes(f.emoji));
   const rnd = (a, b) => a + Math.random() * (b - a);
   const imgs = {};
-  for (const f of ALL) { const im = new Image(); im.src = imgSrc(f.emoji); imgs[f.emoji] = im; }
+  for (const f of ALL) { const im = new Image(); im.src = f.src || imgSrc(f.emoji); imgs[f.emoji] = im; }
 
   /* ---------- Sesler ---------- */
   const ac = Sounds.getCtx();

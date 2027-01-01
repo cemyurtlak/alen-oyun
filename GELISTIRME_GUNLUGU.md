@@ -4,6 +4,34 @@
 
 ---
 
+## Aşama 43 — Gerçekçi taşıt ve yiyecek görselleri, yeni meyveler ve şekiller, 40 yeni ses kaydı
+**Tarih:** 01.01.2027
+
+**İstek (Cem):** Taşıtlar ve Yiyecekler'de daha gerçekçi görseller olsun; meyve sayısı artsın; Şekiller'de çok az şekil
+var, artsın; dinozorun adı söylensin. "Eksik hiçbir şey kalmasın, her şeyi tamamla; bir şeyi yap diyorsam beklemeye
+alıp tekrar sorma."
+
+**Yapılanlar:**
+- **Görseller:** Canva'nın yapay zekâ görsel üreticisiyle 8 sayfa (her sayfada 4–8 nesne) üretildi, arka planları
+  Canva'da silindi, nesneler tek tek kesilip `assets/img/photo/*.webp` olarak kaydedildi (59 görsel, toplam 1,7 MB):
+  23 taşıt, 22 meyve, 14 yiyecek. `js/data.js` içinde bu öğelere `src` eklendi (emoji alanı duruyor).
+  Meyve Kavanozu da artık bu fotoğrafları kullanıyor. Pilav gerçekçi görseliyle geri geldi.
+- **Yeni meyveler (10):** Mandalina, Kavun, Nar, İncir, Kayısı, Erik, Mango, Avokado, Hindistan cevizi, Yaban mersini.
+- **Yeni şekiller (7):** Beşgen, Altıgen, Eşkenar dörtgen, Hilal, Artı, Ok, Yarım daire (`core.js` → `shapeSvg`).
+- **Ses kayıtları (40):** ElevenLabs'te Piku sesiyle (dördüncü hesap, 662 kredi) TR ve EN birer kayıt alındı, sessizlik
+  aralıklarından 20'şer cümleye bölündü (`audio/voice/`), `tools/ses_listesi.json` ve `audio/voice/index.js`
+  güncellendi (793 kayıt). Kapsam: Tireks/T-Rex, Brontozor/Brontosaurus, Balık/Fish, 10 meyve, 7 şekil.
+  Dinozor Yumurtaları artık rengi ve dinozorun adını söylüyor.
+
+**Değişen dosyalar:** `js/data.js`, `js/core.js`, `js/act/fruits.js`, `assets/img/photo/*.webp` (59),
+`audio/voice/*.mp3` (40 yeni), `audio/voice/index.js`, `tools/ses_listesi.json`, `sw_liste.js`, `sw.js`, belgeler
+
+**Test durumu:** Headless Chrome, hata yok, eksik dosya yok, eksik ses uyarısı yok. Yiyecekler, Taşıtlar, Şekiller ve
+Meyve Kavanozu ekran görüntüleriyle denetlendi; 59 görselin adları tek tek görselle karşılaştırıldı. Ses kayıtları
+dinlenemedi: parça sayısı (20/20) ve süreleri tuttu, ElevenLabs'in kelime zamanlarıyla örtüşüyor.
+
+---
+
 ## Aşama 42 — Yiyecekler ve Şekiller 4 seçenekli, büyük köpek balıkları, müzik kapatıldı, ana menü kaldığı yerde
 **Tarih:** 01.01.2027
 

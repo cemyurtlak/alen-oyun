@@ -196,7 +196,14 @@ const G = (() => {
       star: `<polygon points="${starPoints(50, 53, 46, 21)}" ${fill} stroke="${c}" stroke-width="6" stroke-linejoin="round"/>`,
       heart: `<path d="M50 88 C20 66 4 46 14 28 C24 10 44 13 50 30 C56 13 76 10 86 28 C96 46 80 66 50 88Z" ${fill}/>`,
       rect: `<rect x="4" y="26" width="92" height="48" rx="12" ${fill}/>`,
-      oval: `<ellipse cx="50" cy="50" rx="45" ry="30" ${fill}/>`
+      oval: `<ellipse cx="50" cy="50" rx="45" ry="30" ${fill}/>`,
+      pentagon: `<polygon points="50.0,8.0 91.8,38.4 75.9,87.6 24.1,87.6 8.2,38.4" ${fill} stroke="${c}" stroke-width="5" stroke-linejoin="round"/>`,
+      hexagon: `<polygon points="94.0,52.0 72.0,90.1 28.0,90.1 6.0,52.0 28.0,13.9 72.0,13.9" ${fill} stroke="${c}" stroke-width="5" stroke-linejoin="round"/>`,
+      diamond: `<polygon points="50,6 86,50 50,94 14,50" ${fill} stroke="${c}" stroke-width="5" stroke-linejoin="round"/>`,
+      crescent: `<path d="M62 8 A42 42 0 1 0 62 92 A33 33 0 1 1 62 8Z" ${fill}/>`,
+      plus: `<path d="M38 8 H62 Q66 8 66 12 V34 H88 Q92 34 92 38 V62 Q92 66 88 66 H66 V88 Q66 92 62 92 H38 Q34 92 34 88 V66 H12 Q8 66 8 62 V38 Q8 34 12 34 H34 V12 Q34 8 38 8Z" ${fill}/>`,
+      arrow: `<path d="M8 38 H52 V18 Q52 12 57 16 L93 47 Q96 50 93 53 L57 84 Q52 88 52 82 V62 H8 Q4 62 4 58 V42 Q4 38 8 38Z" ${fill}/>`,
+      semicircle: `<path d="M6 68 A44 44 0 0 1 94 68 Q94 72 90 72 H10 Q6 72 6 68Z" ${fill}/>`
     }[it.shape] || '';
     return `<svg viewBox="0 0 100 100" aria-hidden="true" class="shape-svg">
       <defs><radialGradient id="${id}" cx="35%" cy="30%" r="80%">

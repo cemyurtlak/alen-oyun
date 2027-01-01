@@ -66,28 +66,35 @@ const ANIMALS = [
 
 /* Meyveler (Meyve Kavanozu oyunu da bu listeyi kullanır) */
 const FRUITS = [
-      { tr: 'Elma', en: 'Apple', emoji: '🍎' }, { tr: 'Muz', en: 'Banana', emoji: '🍌' },
-      { tr: 'Üzüm', en: 'Grape', emoji: '🍇' }, { tr: 'Çilek', en: 'Strawberry', emoji: '🍓' },
-      { tr: 'Portakal', en: 'Orange', emoji: '🍊' }, { tr: 'Karpuz', en: 'Watermelon', emoji: '🍉' },
-      { tr: 'Armut', en: 'Pear', emoji: '🍐' }, { tr: 'Kiraz', en: 'Cherry', emoji: '🍒' },
-      { tr: 'Şeftali', en: 'Peach', emoji: '🍑' }, { tr: 'Ananas', en: 'Pineapple', emoji: '🍍' },
-      { tr: 'Limon', en: 'Lemon', emoji: '🍋' }, { tr: 'Kivi', en: 'Kiwi', emoji: '🥝' }
+      { tr: 'Elma', en: 'Apple', emoji: '🍎', src: 'assets/img/photo/apple.webp' }, { tr: 'Muz', en: 'Banana', emoji: '🍌', src: 'assets/img/photo/banana.webp' },
+      { tr: 'Üzüm', en: 'Grape', emoji: '🍇', src: 'assets/img/photo/grapes.webp' }, { tr: 'Çilek', en: 'Strawberry', emoji: '🍓', src: 'assets/img/photo/strawberry.webp' },
+      { tr: 'Portakal', en: 'Orange', emoji: '🍊', src: 'assets/img/photo/orange.webp' }, { tr: 'Karpuz', en: 'Watermelon', emoji: '🍉', src: 'assets/img/photo/watermelon.webp' },
+      { tr: 'Armut', en: 'Pear', emoji: '🍐', src: 'assets/img/photo/pear.webp' }, { tr: 'Kiraz', en: 'Cherry', emoji: '🍒', src: 'assets/img/photo/cherry.webp' },
+      { tr: 'Şeftali', en: 'Peach', emoji: '🍑', src: 'assets/img/photo/peach.webp' }, { tr: 'Ananas', en: 'Pineapple', emoji: '🍍', src: 'assets/img/photo/pineapple.webp' },
+      { tr: 'Limon', en: 'Lemon', emoji: '🍋', src: 'assets/img/photo/lemon.webp' }, { tr: 'Kivi', en: 'Kiwi', emoji: '🥝', src: 'assets/img/photo/kiwi.webp' },
+      // Aşama 43: yeni meyveler (gerçekçi görsel + ElevenLabs kaydı)
+      { tr: 'Mandalina', en: 'Tangerine', src: 'assets/img/photo/tangerine.webp' }, { tr: 'Kavun', en: 'Melon', src: 'assets/img/photo/melon.webp' },
+      { tr: 'Nar', en: 'Pomegranate', src: 'assets/img/photo/pomegranate.webp' }, { tr: 'İncir', en: 'Fig', src: 'assets/img/photo/fig.webp' },
+      { tr: 'Kayısı', en: 'Apricot', src: 'assets/img/photo/apricot.webp' }, { tr: 'Erik', en: 'Plum', src: 'assets/img/photo/plum.webp' },
+      { tr: 'Mango', en: 'Mango', src: 'assets/img/photo/mango.webp' }, { tr: 'Avokado', en: 'Avocado', src: 'assets/img/photo/avocado.webp' },
+      { tr: 'Hindistan cevizi', en: 'Coconut', src: 'assets/img/photo/coconut.webp' }, { tr: 'Yaban mersini', en: 'Blueberry', src: 'assets/img/photo/blueberry.webp' }
 ];
 
 const FOODS = [
-  { tr: 'Ekmek', en: 'Bread', emoji: '🍞' },
-  { tr: 'Peynir', en: 'Cheese', emoji: '🧀' },
-  { tr: 'Havuç', en: 'Carrot', emoji: '🥕' },
-  { tr: 'Yumurta', en: 'Egg', emoji: '🥚' },
-  { tr: 'Bisküvi', en: 'Biscuit', emoji: '🍪' },
-  { tr: 'Makarna', en: 'Pasta', emoji: '🍝' },
-  { tr: 'Tavuk', en: 'Chicken', emoji: '🍗' },
-  { tr: 'Patates', en: 'Potato', emoji: '🥔' },
-  { tr: 'Salatalık', en: 'Cucumber', emoji: '🥒' },
-  { tr: 'Brokoli', en: 'Broccoli', emoji: '🥦' },
-  { tr: 'Mısır', en: 'Corn', emoji: '🌽' },
-  { tr: 'Domates', en: 'Tomato', emoji: '🍅' },
-  { tr: 'Köfte', en: 'Meatball', emoji: '🧆' }
+  { tr: 'Ekmek', en: 'Bread', emoji: '🍞', src: 'assets/img/photo/bread.webp' },
+  { tr: 'Peynir', en: 'Cheese', emoji: '🧀', src: 'assets/img/photo/cheese.webp' },
+  { tr: 'Havuç', en: 'Carrot', emoji: '🥕', src: 'assets/img/photo/carrot.webp' },
+  { tr: 'Yumurta', en: 'Egg', emoji: '🥚', src: 'assets/img/photo/egg.webp' },
+  { tr: 'Bisküvi', en: 'Biscuit', emoji: '🍪', src: 'assets/img/photo/cookie.webp' },
+  { tr: 'Makarna', en: 'Pasta', emoji: '🍝', src: 'assets/img/photo/pasta.webp' },
+  { tr: 'Pilav', en: 'Rice', emoji: '🍚', src: 'assets/img/photo/rice.webp' },
+  { tr: 'Tavuk', en: 'Chicken', emoji: '🍗', src: 'assets/img/photo/chicken.webp' },
+  { tr: 'Patates', en: 'Potato', emoji: '🥔', src: 'assets/img/photo/potato.webp' },
+  { tr: 'Salatalık', en: 'Cucumber', emoji: '🥒', src: 'assets/img/photo/cucumber.webp' },
+  { tr: 'Brokoli', en: 'Broccoli', emoji: '🥦', src: 'assets/img/photo/broccoli.webp' },
+  { tr: 'Mısır', en: 'Corn', emoji: '🌽', src: 'assets/img/photo/corn.webp' },
+  { tr: 'Domates', en: 'Tomato', emoji: '🍅', src: 'assets/img/photo/tomato.webp' },
+  { tr: 'Köfte', en: 'Meatball', emoji: '🧆', src: 'assets/img/photo/meatball.webp' }
 ];
 
 const CATEGORIES = [
@@ -128,29 +135,29 @@ const CATEGORIES = [
     id: 'vehicles', tr: 'Taşıtlar', en: 'Vehicles', icon: '🚓', type: 'pic', bg: '#e4ecf5',
     qEn: 'Which one is the {en}?', qTr: 'Hangisi {tr}?',
     items: [
-      { tr: 'Polis arabası', en: 'Police car', emoji: '🚓', sound: 'Dii duu dii duu!', snd: 'siren' },
-      { tr: 'Ambulans', en: 'Ambulance', emoji: '🚑', sound: 'Dii duu!', snd: 'siren' },
-      { tr: 'İtfaiye', en: 'Fire truck', emoji: '🚒', sound: 'Dii duu!', snd: 'siren' },
-      { tr: 'Taksi', en: 'Taxi', emoji: '🚕', sound: 'Düt düt!', snd: 'car' },
-      { tr: 'Yarış arabası', en: 'Race car', emoji: '🏎️', sound: 'Vınnn!', snd: 'race' },
-      { tr: 'Kamyon', en: 'Truck', emoji: '🚚', sound: 'Döt döt!', snd: 'truck' },
-      { tr: 'Otobüs', en: 'Bus', emoji: '🚌', sound: 'Düt düt!', snd: 'truck' },
-      { tr: 'Kamyonet', en: 'Pickup truck', emoji: '🛻', snd: 'car' },
-      { tr: 'Jip', en: 'Jeep', emoji: '🚙', snd: 'car' },
-      { tr: 'Motosiklet', en: 'Motorcycle', emoji: '🏍️', sound: 'Vırrrın!', snd: 'moto' },
-      { tr: 'Kırmızı araba', en: 'Red car', src: tintSrc('car', 'red'), snd: 'car' },
-      { tr: 'Mavi araba', en: 'Blue car', src: tintSrc('car', 'blue'), snd: 'car' },
-      { tr: 'Sarı araba', en: 'Yellow car', src: tintSrc('car', 'yellow'), snd: 'car' },
-      { tr: 'Yeşil araba', en: 'Green car', src: tintSrc('car', 'green'), snd: 'car' },
-      { tr: 'Pembe araba', en: 'Pink car', src: tintSrc('car', 'pink'), snd: 'car' },
-      { tr: 'Uçak', en: 'Airplane', emoji: '✈️', sound: 'Vıııın!', snd: 'plane' },
-      { tr: 'Tren', en: 'Train', emoji: '🚂', sound: 'Çuf çuf!', snd: 'train' },
-      { tr: 'Gemi', en: 'Ship', emoji: '🚢', sound: 'Düüüt!', snd: 'ship' },
-      { tr: 'Helikopter', en: 'Helicopter', emoji: '🚁', sound: 'Tak tak tak!', snd: 'heli' },
-      { tr: 'Bisiklet', en: 'Bicycle', emoji: '🚲', sound: 'Dırın dırın!', snd: 'bell' },
-      { tr: 'Traktör', en: 'Tractor', emoji: '🚜', sound: 'Tıkı tıkı!', snd: 'tractor' },
-      { tr: 'Roket', en: 'Rocket', emoji: '🚀', sound: 'Fşşşuu!', snd: 'rocket' },
-      { tr: 'Araba', en: 'Car', emoji: '🚗', sound: 'Düt düt!', snd: 'car' }
+      { tr: 'Polis arabası', en: 'Police car', emoji: '🚓', src: 'assets/img/photo/police_car.webp', sound: 'Dii duu dii duu!', snd: 'siren' },
+      { tr: 'Ambulans', en: 'Ambulance', emoji: '🚑', src: 'assets/img/photo/ambulance.webp', sound: 'Dii duu!', snd: 'siren' },
+      { tr: 'İtfaiye', en: 'Fire truck', emoji: '🚒', src: 'assets/img/photo/fire_truck.webp', sound: 'Dii duu!', snd: 'siren' },
+      { tr: 'Taksi', en: 'Taxi', emoji: '🚕', src: 'assets/img/photo/taxi.webp', sound: 'Düt düt!', snd: 'car' },
+      { tr: 'Yarış arabası', en: 'Race car', emoji: '🏎️', src: 'assets/img/photo/race_car.webp', sound: 'Vınnn!', snd: 'race' },
+      { tr: 'Kamyon', en: 'Truck', emoji: '🚚', src: 'assets/img/photo/truck.webp', sound: 'Döt döt!', snd: 'truck' },
+      { tr: 'Otobüs', en: 'Bus', emoji: '🚌', src: 'assets/img/photo/bus.webp', sound: 'Düt düt!', snd: 'truck' },
+      { tr: 'Kamyonet', en: 'Pickup truck', emoji: '🛻', src: 'assets/img/photo/pickup.webp', snd: 'car' },
+      { tr: 'Jip', en: 'Jeep', emoji: '🚙', src: 'assets/img/photo/jeep.webp', snd: 'car' },
+      { tr: 'Motosiklet', en: 'Motorcycle', emoji: '🏍️', src: 'assets/img/photo/motorcycle.webp', sound: 'Vırrrın!', snd: 'moto' },
+      { tr: 'Kırmızı araba', en: 'Red car', src: 'assets/img/photo/car_red.webp', snd: 'car' },
+      { tr: 'Mavi araba', en: 'Blue car', src: 'assets/img/photo/car_blue.webp', snd: 'car' },
+      { tr: 'Sarı araba', en: 'Yellow car', src: 'assets/img/photo/car_yellow.webp', snd: 'car' },
+      { tr: 'Yeşil araba', en: 'Green car', src: 'assets/img/photo/car_green.webp', snd: 'car' },
+      { tr: 'Pembe araba', en: 'Pink car', src: 'assets/img/photo/car_pink.webp', snd: 'car' },
+      { tr: 'Uçak', en: 'Airplane', emoji: '✈️', src: 'assets/img/photo/airplane.webp', sound: 'Vıııın!', snd: 'plane' },
+      { tr: 'Tren', en: 'Train', emoji: '🚂', src: 'assets/img/photo/train.webp', sound: 'Çuf çuf!', snd: 'train' },
+      { tr: 'Gemi', en: 'Ship', emoji: '🚢', src: 'assets/img/photo/ship.webp', sound: 'Düüüt!', snd: 'ship' },
+      { tr: 'Helikopter', en: 'Helicopter', emoji: '🚁', src: 'assets/img/photo/helicopter.webp', sound: 'Tak tak tak!', snd: 'heli' },
+      { tr: 'Bisiklet', en: 'Bicycle', emoji: '🚲', src: 'assets/img/photo/bicycle.webp', sound: 'Dırın dırın!', snd: 'bell' },
+      { tr: 'Traktör', en: 'Tractor', emoji: '🚜', src: 'assets/img/photo/tractor.webp', sound: 'Tıkı tıkı!', snd: 'tractor' },
+      { tr: 'Roket', en: 'Rocket', emoji: '🚀', src: 'assets/img/photo/rocket.webp', sound: 'Fşşşuu!', snd: 'rocket' },
+      { tr: 'Araba', en: 'Car', emoji: '🚗', src: 'assets/img/photo/car.webp', sound: 'Düt düt!', snd: 'car' }
     ]
   },
   {
@@ -178,7 +185,15 @@ const CATEGORIES = [
       { tr: 'Yıldız', en: 'Star', shape: 'star', color: '#ffc400' },
       { tr: 'Kalp', en: 'Heart', shape: 'heart', color: '#ff69b4' },
       { tr: 'Dikdörtgen', en: 'Rectangle', shape: 'rect', color: '#ff8c00' },
-      { tr: 'Oval', en: 'Oval', shape: 'oval', color: '#9b30ff' }
+      { tr: 'Oval', en: 'Oval', shape: 'oval', color: '#9b30ff' },
+      // Aşama 43: yeni şekiller
+      { tr: 'Beşgen', en: 'Pentagon', shape: 'pentagon', color: '#00b8d9' },
+      { tr: 'Altıgen', en: 'Hexagon', shape: 'hexagon', color: '#e8590c' },
+      { tr: 'Eşkenar dörtgen', en: 'Diamond', shape: 'diamond', color: '#d6336c' },
+      { tr: 'Hilal', en: 'Crescent', shape: 'crescent', color: '#f59f00' },
+      { tr: 'Artı', en: 'Plus', shape: 'plus', color: '#37b24d' },
+      { tr: 'Ok', en: 'Arrow', shape: 'arrow', color: '#4263eb' },
+      { tr: 'Yarım daire', en: 'Semicircle', shape: 'semicircle', color: '#ae3ec9' }
     ]
   }
 ];

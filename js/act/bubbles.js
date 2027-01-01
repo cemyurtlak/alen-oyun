@@ -7,7 +7,7 @@
    Sesler sıraya girer: üst üste binmez, sayılar atlanmaz (Kedi Koşusu ile aynı düzen).
    Tanıtım yok — oyun hemen başlar (Cem'in isteği).
    Arka plan (Aşama 36): balıklar ve ara sıra renkli bir köpek balığı yüzer; hepsine dokunulabilir.
-   - Balığa dokununca "blop" deyip hızla kaçar.
+   - Balığa dokununca "blop" deyip hızla kaçar, adı söylenir ("Balık! / Fish!").
    - Köpek balığı gelirken gerilim müziği çalar (özgün, kodla üretilir; film müziği değildir), yaklaştıkça hızlanır.
      Dokununca rengiyle adı söylenir ("Mavi köpek balığı! / Blue shark!") ve kaçar.
    ========================================================= */
@@ -170,7 +170,7 @@ G.activities.bubbles = () => {
       if (shark === sw) shark = null;
       const c = sw.col;
       if (pending < 3) enqueue(() => Speech.seq(G.both(c.tr + ' köpek balığı!', c.en + ' shark!')));
-    }
+    } else if (pending < 2) enqueue(() => Speech.seq(G.both('Balık!', 'Fish!')));
   }
   /* Gerilim müziği: derinden gelen iki vuruşluk motif (re–la, dörtlü aralık), köpek balığı ilerledikçe hızlanır ve yükselir */
   const ac = Sounds.getCtx();

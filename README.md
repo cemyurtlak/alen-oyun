@@ -142,3 +142,5 @@ bu oyun o desteğin yerine geçmez, yanında eğlenceli bir yardımcıdır.
 
 > **Aşama 41:** Arabalar bölümü Taşıtlar'a, Meyveler bölümü Yiyecekler'e katıldı. Köpek Balıkları'ndaki görseller 3B modelden çizilmiş yüzme canlandırmalarıdır ve bölümde özgün bir gerilim ezgisi çalar.
 > **Aşama 42:** Yiyecekler (20 soru) ve Şekiller 4 seçenekle sorulur. Köpek Balıkları'nda müzik yoktur. Ana menü, bir oyundan dönünce kaldığı yerde açılır.
+
+> **Aşama 43:** Taşıtlar ve Yiyecekler gerçekçi görsellerle (`assets/img/photo/`, yapay zekâ üretimi) gösterilir. Yiyecekler'e 10 meyve, Şekiller'e 7 şekil eklendi. Dinozor Yumurtaları rengi ve dinozorun adını söyler.
