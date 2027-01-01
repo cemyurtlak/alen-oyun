@@ -19,7 +19,7 @@ G.activities.fruits = () => {
 
   const $ = (s) => root.querySelector(s);
   const wrap = $('#fjWrap'), canvas = $('#fjc'), ctx = canvas.getContext('2d');
-  const ALL = CATEGORIES.find(c => c.id === 'fruits').items.filter(f => ['🍎', '🍌', '🍇', '🍓', '🍊', '🍐', '🍒', '🍋', '🍑', '🥝'].includes(f.emoji));
+  const ALL = FRUITS.filter(f => ['🍎', '🍌', '🍇', '🍓', '🍊', '🍐', '🍒', '🍋', '🍑', '🥝'].includes(f.emoji));
   const rnd = (a, b) => a + Math.random() * (b - a);
   const imgs = {};
   for (const f of ALL) { const im = new Image(); im.src = imgSrc(f.emoji); imgs[f.emoji] = im; }

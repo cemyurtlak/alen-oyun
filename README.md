@@ -36,7 +36,7 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 | **Parmakla Say** | Ellere her dokunuşta bir parmak açılır ve sayılır (1–10). Eller tek elden üretilmiş temiz fotoğraf setidir. |
 | **Kaç Parmak?** | Eller birkaç parmak gösterir, doğru sayı seçilir; doğru cevapta birlikte sayılır. |
 | **Yumurta Sürprizi** | Oyun bir renk söyler ("Turuncu yumurta!"); doğru yumurtaya dokununca çatlar, içinden yavru çıkar, gerçek sesi ve adı duyulur, sonra yeni soru gelir. Ses çalarken dokunuşlar yok sayılır. |
-| Dinozor Yumurtaları 🦕 | Yumurtaların önünde aynı renkte şekiller; şekle dokun → "Kırmızı! Üçgen!", yumurta çatlar, dinozor çıkar |
+| **Dinozor Yumurtaları** | Yumurtaya dokununca rengi söylenir, çatlar ve içinden aynı renkte dinozor çıkar. |
 | Çekiç Oyunu 🔨 | 3B gerçekçi tahta "top çakma" oyuncağı: topa dokun → tahta çekiç kalkıp iner (TOK!), top ezilerek deliğe girer, sıranın altındaki rampadan dönerek öndeki tepsiye yuvarlanır, rengi söylenir. Hepsi inince toplar zıplayarak deliklere geri döner |
 | Top Yuvarla ⚽ | 3B ahşap bilye pisti: raftaki parlak topa dokun → zikzak rampalardan dönerek yuvarlanır; rampalar tahta marimba gibi ayrı çıtalardan yapılı, top geçtikçe her çıta farklı nota çalar; en altta renkli ksilofon merdiveninde de nota çalar, cam kutuya düşünce rengi söylenir |
 | **Balon Patlat** | Renkli balonlar aşağıdan sürekli uçar, dokununca patlar; bazılarının altında sürpriz hayvan vardır. |
@@ -138,3 +138,6 @@ bu oyun o desteğin yerine geçmez, yanında eğlenceli bir yardımcıdır.
 - Yazı tipi: Baloo 2 (Google Fonts, OFL).
 - Kedi modeli: "Toon Cat FREE", [Omabuarts Studio](https://sketchfab.com/omabuarts) — CC-BY 4.0. Oda eşyaları ve zemin dokusu: [Poly Haven](https://polyhaven.com) — CC0 (`assets/models/KAYNAK.txt`).
 - 3B: [Three.js](https://threejs.org) (MIT); fizik: [cannon-es](https://github.com/pmndrs/cannon-es) (MIT).
+
+
+> **Aşama 41:** Arabalar bölümü Taşıtlar'a, Meyveler bölümü Yiyecekler'e katıldı. Köpek Balıkları'ndaki görseller 3B modelden çizilmiş yüzme canlandırmalarıdır ve bölümde özgün bir gerilim ezgisi çalar.

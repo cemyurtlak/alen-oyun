@@ -45,6 +45,7 @@ const Learn = (() => {
   }
 
   function open(cat) {
+    if (cat.id === 'sharks') SharkTheme.start(); else SharkTheme.stop();   // köpek balığı müziği bölüm boyunca çalar, ana menüde susar
     const groups = groupsOf(cat);
     // Tanıtım yok: bölüm doğrudan oyunla başlar, çocuk oynayarak öğrenir (Cem'in isteği)
     if (groups.length === 1) startPlay(cat, 0);
@@ -225,8 +226,9 @@ const Learn = (() => {
     S.attempts = 0;
     S.locked = false;
     const pool = S.items;
-    let target = rand(pool);
-    if (pool.length > 1) while (target === S.last) target = rand(pool);
+    // Torba yöntemi (Aşama 41): bütün öğeler birer kez sorulmadan hiçbiri yinelenmez; torba dolunca da art arda aynısı gelmez
+    if (!S.bag || S.bagOf !== pool || !S.bag.length) { S.bag = shuffle(pool.slice()); S.bagOf = pool; if (S.bag.length > 1 && S.bag[S.bag.length - 1] === S.last) S.bag.unshift(S.bag.pop()); }
+    let target = S.bag.pop();
     S.target = target;
     S.last = target;
     const n = Math.min(Settings.get('optionCount'), S.cat.items.length);

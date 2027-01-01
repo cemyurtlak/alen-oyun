@@ -64,6 +64,16 @@ const ANIMALS = [
   { tr: 'Cırcır Böceği', en: 'Cricket', emoji: '🦗', snd: 'cricket' }
 ];
 
+/* Meyveler (Meyve Kavanozu oyunu da bu listeyi kullanır) */
+const FRUITS = [
+      { tr: 'Elma', en: 'Apple', emoji: '🍎' }, { tr: 'Muz', en: 'Banana', emoji: '🍌' },
+      { tr: 'Üzüm', en: 'Grape', emoji: '🍇' }, { tr: 'Çilek', en: 'Strawberry', emoji: '🍓' },
+      { tr: 'Portakal', en: 'Orange', emoji: '🍊' }, { tr: 'Karpuz', en: 'Watermelon', emoji: '🍉' },
+      { tr: 'Armut', en: 'Pear', emoji: '🍐' }, { tr: 'Kiraz', en: 'Cherry', emoji: '🍒' },
+      { tr: 'Şeftali', en: 'Peach', emoji: '🍑' }, { tr: 'Ananas', en: 'Pineapple', emoji: '🍍' },
+      { tr: 'Limon', en: 'Lemon', emoji: '🍋' }, { tr: 'Kivi', en: 'Kiwi', emoji: '🥝' }
+];
+
 const FOODS = [
   { tr: 'Ekmek', en: 'Bread', emoji: '🍞' },
   { tr: 'Peynir', en: 'Cheese', emoji: '🧀' },
@@ -71,15 +81,12 @@ const FOODS = [
   { tr: 'Yumurta', en: 'Egg', emoji: '🥚' },
   { tr: 'Bisküvi', en: 'Biscuit', emoji: '🍪' },
   { tr: 'Makarna', en: 'Pasta', emoji: '🍝' },
-  { tr: 'Pilav', en: 'Rice', emoji: '🍚' },
   { tr: 'Tavuk', en: 'Chicken', emoji: '🍗' },
   { tr: 'Patates', en: 'Potato', emoji: '🥔' },
   { tr: 'Salatalık', en: 'Cucumber', emoji: '🥒' },
   { tr: 'Brokoli', en: 'Broccoli', emoji: '🥦' },
   { tr: 'Mısır', en: 'Corn', emoji: '🌽' },
   { tr: 'Domates', en: 'Tomato', emoji: '🍅' },
-  { tr: 'Elma', en: 'Apple', emoji: '🍎' },
-  { tr: 'Muz', en: 'Banana', emoji: '🍌' },
   { tr: 'Köfte', en: 'Meatball', emoji: '🧆' }
 ];
 
@@ -114,10 +121,11 @@ const CATEGORIES = [
   {
     id: 'sharks', tr: 'Köpek Balıkları', en: 'Sharks', icon: '🦈', type: 'pic', bg: '#0b4f8a', theme: 'ocean',
     qEn: 'Which one is the {en}?', qTr: 'Hangisi {tr}?', colorNames: true,
-    items: COLORS.map(c => ({ key: c.key, tr: c.tr + ' köpek balığı', en: c.en + ' shark', src: tintSrc('shark', c.key), color: c.hex }))
+    items: COLORS.map(c => ({ key: c.key, tr: c.tr + ' köpek balığı', en: c.en + ' shark', src: tintSrc('shark2', c.key), color: c.hex }))
   },
   {
-    id: 'cars', tr: 'Arabalar', en: 'Cars', icon: '🚓', type: 'pic', bg: '#e4ecf5', theme: 'road',
+    // Aşama 41: Arabalar ve Taşıtlar tek kartta birleşti (Cem: ikisi birbirine çok benziyor)
+    id: 'vehicles', tr: 'Taşıtlar', en: 'Vehicles', icon: '🚓', type: 'pic', bg: '#e4ecf5',
     qEn: 'Which one is the {en}?', qTr: 'Hangisi {tr}?',
     items: [
       { tr: 'Polis arabası', en: 'Police car', emoji: '🚓', sound: 'Dii duu dii duu!', snd: 'siren' },
@@ -134,13 +142,7 @@ const CATEGORIES = [
       { tr: 'Mavi araba', en: 'Blue car', src: tintSrc('car', 'blue'), snd: 'car' },
       { tr: 'Sarı araba', en: 'Yellow car', src: tintSrc('car', 'yellow'), snd: 'car' },
       { tr: 'Yeşil araba', en: 'Green car', src: tintSrc('car', 'green'), snd: 'car' },
-      { tr: 'Pembe araba', en: 'Pink car', src: tintSrc('car', 'pink'), snd: 'car' }
-    ]
-  },
-  {
-    id: 'vehicles', tr: 'Taşıtlar', en: 'Vehicles', icon: '✈️', type: 'pic', bg: '#e8e6ff',
-    qEn: 'Which one is the {en}?', qTr: 'Hangisi {tr}?',
-    items: [
+      { tr: 'Pembe araba', en: 'Pink car', src: tintSrc('car', 'pink'), snd: 'car' },
       { tr: 'Uçak', en: 'Airplane', emoji: '✈️', sound: 'Vıııın!', snd: 'plane' },
       { tr: 'Tren', en: 'Train', emoji: '🚂', sound: 'Çuf çuf!', snd: 'train' },
       { tr: 'Gemi', en: 'Ship', emoji: '🚢', sound: 'Düüüt!', snd: 'ship' },
@@ -152,21 +154,10 @@ const CATEGORIES = [
     ]
   },
   {
-    id: 'fruits', tr: 'Meyveler', en: 'Fruits', icon: '🍎', type: 'pic', bg: '#e6f8e0',
+    // Aşama 41: Meyveler ve Yiyecekler tek kartta birleşti; anlaşılmayan Pilav görseli çıkarıldı
+    id: 'foods', tr: 'Yiyecekler', en: 'Foods', icon: '🍎', type: 'pic', bg: '#fff1e0',
     qEn: 'Which one is the {en}?', qTr: 'Hangisi {tr}?',
-    items: [
-      { tr: 'Elma', en: 'Apple', emoji: '🍎' }, { tr: 'Muz', en: 'Banana', emoji: '🍌' },
-      { tr: 'Üzüm', en: 'Grape', emoji: '🍇' }, { tr: 'Çilek', en: 'Strawberry', emoji: '🍓' },
-      { tr: 'Portakal', en: 'Orange', emoji: '🍊' }, { tr: 'Karpuz', en: 'Watermelon', emoji: '🍉' },
-      { tr: 'Armut', en: 'Pear', emoji: '🍐' }, { tr: 'Kiraz', en: 'Cherry', emoji: '🍒' },
-      { tr: 'Şeftali', en: 'Peach', emoji: '🍑' }, { tr: 'Ananas', en: 'Pineapple', emoji: '🍍' },
-      { tr: 'Limon', en: 'Lemon', emoji: '🍋' }, { tr: 'Kivi', en: 'Kiwi', emoji: '🥝' }
-    ]
-  },
-  {
-    id: 'foods', tr: 'Yiyecekler', en: 'Foods', icon: '🍞', type: 'pic', bg: '#fff1e0',
-    qEn: 'Which one is the {en}?', qTr: 'Hangisi {tr}?',
-    items: FOODS
+    items: FRUITS.concat(FOODS)
   },
   {
     id: 'letters', tr: 'Harfler', en: 'Letters', icon: '🔤', type: 'letter', bg: '#fff6d6',

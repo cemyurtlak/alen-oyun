@@ -67,6 +67,7 @@
 
   function renderHome(greet) {
     Stats.stop();
+    if (typeof SharkTheme !== 'undefined') SharkTheme.stop();
     const id = G.newFlow();
     // Tüm kartlar tek alanda; sıra ebeveyn/çocuk tarafından basılı tutup sürüklenerek değiştirilir ve kalıcı saklanır
     const all = [
@@ -238,6 +239,8 @@
     CATEGORIES.forEach(c => { names['cat:' + c.id] = [c.icon, c.tr]; });
     names['act:copy'] = ['🐮', 'Ses Taklidi (kaldırıldı)'];
     names['act:homes'] = ['🏠', 'Hayvan Evleri (kaldırıldı)'];
+    names['cat:cars'] = ['🚓', 'Arabalar (Taşıtlar ile birleşti)'];
+    names['cat:fruits'] = ['🍎', 'Meyveler (Yiyecekler ile birleşti)'];
     const rows = Stats.summary(), max = Math.max(1, ...rows.map(r => r.sec));
     const total = rows.reduce((a, r) => a + r.sec, 0), tToday = rows.reduce((a, r) => a + r.today, 0), tWeek = rows.reduce((a, r) => a + r.week, 0);
     const w = document.createElement('div');

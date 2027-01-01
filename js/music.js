@@ -128,3 +128,43 @@ const Music = (() => {
     onBeat: (fn) => { beatCb = fn; }
   };
 })();
+
+/* Köpek balığı müziği (Aşama 41): Köpek Balıkları bölümünde arkada çalan özgün gerilim ezgisi.
+   Derinden gelen iki notalık vuruş (re–la) yavaş başlar, hızlanır, bir tam ses yükselir, sonra yeniden sakinleşir.
+   Kodla üretilir; herhangi bir film müziğinin kopyası değildir. Konuşmaları bastırmasın diye kısık çalar. */
+const SharkTheme = (() => {
+  let timer = null, bus = null, t0 = 0, next = 0, n = 0;
+  function hit(ctx, t, f, dur, vol) {
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth'; o2.type = 'triangle'; o.frequency.value = f; o2.frequency.value = f / 2;
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(480, t); lp.frequency.exponentialRampToValueAtTime(130, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.025); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); o2.connect(lp); lp.connect(g).connect(bus);
+    o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  }
+  function tick() {
+    const ctx = Sounds.getCtx();
+    if (!ctx || !bus) return;
+    while (next < ctx.currentTime + 0.25) {
+      const ph = ((next - t0) % 16) / 16;                    // 16 sn'lik dalga: sakin → gergin → sakin
+      const k = ph < 0.7 ? ph / 0.7 : 1 - (ph - 0.7) / 0.3;   // 0..1 gerilim
+      const gap = 0.95 - k * 0.68;
+      const up = k > 0.75 ? Math.pow(2, 2 / 12) : 1;
+      hit(ctx, next, (n++ % 2 ? 55 : 73.42) * up, Math.min(0.7, gap * 0.9), 0.5 + k * 0.3);
+      next += gap;
+    }
+  }
+  function start() {
+    const ctx = Sounds.getCtx();
+    if (!ctx || timer) return;
+    bus = ctx.createGain(); bus.gain.value = 0.32; bus.connect(ctx.destination);
+    t0 = next = ctx.currentTime + 0.3; n = 0;
+    timer = setInterval(tick, 60);
+  }
+  function stop() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    if (bus) { const b = bus; bus = null; try { b.gain.setTargetAtTime(0, Sounds.getCtx().currentTime, 0.08); } catch (e) { /* yoksay */ } setTimeout(() => { try { b.disconnect(); } catch (e) { /* yoksay */ } }, 500); }
+  }
+  return { start, stop, isPlaying: () => !!timer };
+})();

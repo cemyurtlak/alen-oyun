@@ -4,6 +4,45 @@
 
 ---
 
+## Aşama 41 — Yüzen 3B köpek balıkları ve müziği, bölümler birleşti, renkli dinozorlar
+**Tarih:** 01.01.2027
+
+**İstek (Cem):**
+1. Köpek Balıkları'nda görseller gerçekçi değil, yüzmek yerine sağa sola dönen fotoğraflar; gerçekçi yüzsün, arkada
+   köpek balığı müziği olsun.
+2. Arabalar ve Taşıtlar tek kartta birleşsin. Meyveler ve Yiyecekler de birleşsin; Pilav görseli anlaşılmıyor.
+   Meyvelerde hep aynıları geliyor, bazen art arda aynısı.
+3. Dinozor Yumurtaları'nda dinozor yumurtayla aynı renkte olsun, alttaki şekiller kalksın; basınca renk ve
+   dinozorun adı söylensin.
+
+**Yapılanlar:**
+- Köpek balıkları: animasyonlu (iskeletli) gerçekçi bir büyük beyaz köpek balığı modeli (Mateus Schwaab, CC-BY 4.0,
+  Sketchfab) indirildi; yüzme döngüsü 24 karelik saydam canlandırmalara çizildi, sırtı 10 renge boyandı
+  (`assets/img/tint/shark2_<renk>.webp`, her biri ~180 KB; `shark2_real` boyasız). Köpek Balıkları bölümü ve
+  Baloncuk Patlat bunları kullanıyor. Kartlar artık sağa sola dönmüyor, hafifçe süzülüyor (`sharkDrift`).
+- `js/music.js` → `SharkTheme`: bölüm boyunca arkada kısık çalan özgün gerilim ezgisi (kodla üretilir; film müziği
+  kopyası değil). `learn.js` bölüme girince başlatır, ana menüde `home.js` susturur.
+- `js/data.js`: `cars` bölümü `vehicles` içine alındı (23 taşıt, tek kart "Taşıtlar"). `fruits` bölümü `foods` içine
+  alındı (tek kart "Yiyecekler"); Pilav çıkarıldı; `FRUITS` sabiti eklendi (Meyve Kavanozu onu kullanıyor).
+- `js/learn.js`: sorular torba yöntemiyle seçiliyor; bütün öğeler birer kez sorulmadan hiçbiri yinelenmez.
+- `js/act/dino.js`: şekiller kaldırıldı; dinozor yumurtayla aynı renkte (`assets/img/tint/t_rex_<renk>.webp`,
+  `sauropod_<renk>.webp`). Dokununca renk söyleniyor. Dinozor adları ("Tireks/T-Rex", "Brontozor/Brontosaurus")
+  koda yazıldı ama ElevenLabs kaydı olmadığı için şimdilik sessiz geçiyor.
+
+**Değişen dosyalar:** `js/data.js`, `js/learn.js`, `js/home.js`, `js/music.js`, `js/act/dino.js`, `js/act/bubbles.js`,
+`js/act/fruits.js`, `css/style.css`, `assets/models/shark.glb`, `assets/models/KAYNAK.txt`,
+`assets/img/tint/shark2_*.webp` (11), `t_rex_*.webp` (7), `sauropod_*.webp` (7), `sw_liste.js`, `sw.js`, belgeler
+
+**Test durumu:** Headless Chrome, hata yok. Köpek balıkları kartlarda yüzüyor, müzik bölümde çalıyor ve ana menüde
+susuyor. Taşıtlar ve Yiyecekler tek kart; 8 soruda yinelenen öğe gelmedi. Dinozorlar yumurta renginde çıktı.
+Gerçek telefonda müziğin ses düzeyi ve canlandırmaların akıcılığı denenmedi.
+
+**Bekleyen (ElevenLabs'in ücretsiz üretimi o an meşguldü, kayıt alınamadı):** dinozor adları, "Balık", yeni meyve ve
+şekil adları. Ayrıca bekleyen istekler: Taşıtlar ve Yiyecekler için gerçekçi görseller, Şekiller'e yeni şekiller,
+Çekiç'te topun kaydıraktan dönerek inmesi, Top Yuvarla'nın yenilenmesi, bütün seslerin denetimi.
+
+---
+
 ## Aşama 40 — Kaç Parmak? ayrı kart, yeni el görselleri, sorulu Yumurta Sürprizi, Hayvan Evleri kaldırıldı
 **Tarih:** 01.01.2027
 

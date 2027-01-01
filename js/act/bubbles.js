@@ -150,7 +150,7 @@ G.activities.bubbles = () => {
     const el = document.createElement('button');
     el.className = 'swimmer ' + kind;
     let size, src, col = null, v;
-    if (kind === 'shark') { col = rand(COLORS); src = tintSrc('shark', col.key); size = Math.max(150, vm * 0.36); v = W / 9 + 40; }
+    if (kind === 'shark') { col = rand(COLORS); src = tintSrc('shark2', col.key); size = Math.max(190, vm * 0.46); v = W / 9 + 40; }
     else { src = rand(FISH); size = Math.max(64, vm * (0.11 + Math.random() * 0.06)); v = 40 + Math.random() * 50; }
     el.innerHTML = `<img src="${src}" alt="" draggable="false">`;
     el.style.width = el.style.height = size + 'px';

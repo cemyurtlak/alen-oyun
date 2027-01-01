@@ -14,3 +14,7 @@ Bahçe: painted_wooden_bench, wine_barrel_01, tree_stump_01, planter_box_01, woo
 Dokular: assets/tex/laminate_floor_02_*, leafy_grass_*, old_wood_floor_* (.jpg)
   Poly Haven (https://polyhaven.com) — Lisans: CC0 (kamu malı).
   gltf-transform ile küçültüldü: dokular 512 px WebP, ağ sadeleştirme.
+
+shark.glb — "Great White Shark" (https://sketchfab.com/3d-models/great-white-shark-e4f107a6d87b424fb165aba9a53d0665)
+  by Mateus Schwaab (https://sketchfab.com/Mehrus), CC-BY-4.0. Yüzme canlandırması assets/img/tint/shark2_*.webp
+  dosyalarına bu modelden çizildi (24 kare, renkler sırt dokusu boyanarak).

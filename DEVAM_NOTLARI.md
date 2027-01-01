@@ -92,6 +92,10 @@
 | Parmakla Say ve Kaç Parmak? iki ayrı kart (`fingers`, `howmany`; ikisi de `fingerGame`) | Cem'in isteği |
 | Yumurta Sürprizi sorulu; ses bitmeden dokunuş alınmaz, ses kuyruğu yok | Cem: hızlı kırınca sesler geride kalıyordu |
 | Hayvan Evleri kaldırıldı (`homes.js` yüklenmiyor) | Cem: eşleşmeler anlaşılmıyordu |
+| Köpek balığı görselleri `shark2_<renk>.webp`: `assets/models/shark.glb` modelinden çizilmiş 24 karelik saydam canlandırma (sola bakar) | Cem: fotoğraflar sağa sola dönüyordu, gerçekçi yüzsün istedi. Yeniden çizmek için: three.js ile modeli yükle, Swim klibini 24 adımda çiz, PIL ile animasyonlu WebP kaydet |
+| `SharkTheme` (music.js) yalnız Köpek Balıkları bölümünde çalar | Cem'in isteği; telifli film müziği kullanılmaz, özgün ezgi |
+| Arabalar→Taşıtlar, Meyveler→Yiyecekler birleşti; sorular torba yöntemiyle | Cem: bölümler birbirine benziyor, aynı öğeler yineleniyordu |
+| Dinozor Yumurtaları: şekil yok, dinozor yumurta renginde | Cem'in isteği |
 | Sapanda yana nişan: `S.aimX`; bırakınca `vx = −aimX·(3+pull·4)` | Cem: sol arkaya çekince sağa yönelsin |
 | Penguen yanal hareketi dünya koordinatında (`S.wx`, `S.vx`); pist kıvrımı otomatik izlenmez, çitten seker | Cem: kendi kendine ortalaması fiziğe aykırı |
 | Yüzdelik `padding` kullanılmaz | Yüzde, düğme yerine kapsayıcı genişliğine göre hesaplanıyor → görseller küçülüyordu |
@@ -124,7 +128,10 @@
 - Çocuğun adı değişirse adlı cümleler (Merhaba Alen!) için yeni ad ElevenLabs'te seslendirilmeli (aksi halde o cümleler sessiz geçer).
 - Konuşma kayıtları (16 MB) arka planda topluca indirilmez, yalnızca bölüm açılınca o bölümünkiler; ilk açılışta internet yoksa çalmaz.
 
-## Sonraki adımlar / fikirler
+## Sonraki adımlar
+- **BEKLEYEN SES KAYITLARI (ElevenLabs, Piku, dördüncü hesapta ~8100 karakter var):** Tireks/T-Rex, Brontozor/Brontosaurus, Balık/Fish, yeni meyveler (Mandalina, Kavun, Nar, İncir, Kayısı, Erik, Mango, Avokado, Hindistan cevizi, Yaban mersini), yeni şekiller (Beşgen, Altıgen, Eşkenar dörtgen, Hilal, Artı, Ok, Yarım daire). Bağlayıcı 01.01.2027'de "ücretsiz üretim meşgul" dedi.
+- **BEKLEYEN İSTEKLER (Cem, 01.01.2027):** Taşıtlar ve Yiyecekler için gerçekçi görseller (Canva yapay zekâ + arka plan silme yöntemi ellerde işe yaradı); Şekiller'e yeni şekiller (`shapeSvg`'ye eklenmeli); Çekiç'te vurulan top kaydırak gibi bir yoldan dönerek insin; Top Yuvarla daha gerçekçi ve etkileyici olsun; bütün seslerin denetimi ("saçma ses var mı").
+ / fikirler
 - Baloncuk Patlat'a başka deniz hayvanları (balık, ahtapot, yengeç, kaplumbağa, yunus) eklenebilir. Bunun için ElevenLabs'te adları (TR/EN) seslendirilmeli; Fluent görselleri hazır.
 - İstenirse baloncuk "blop" efekti için BBC'den gerçek su kabarcığı kaydı.
 - ElevenLabs'te kaydedilecekler: yiyecek adları (Ot, Kemik, Balık, Bal, Sinek, Solucan, Fıstık), "Dinozor!", "İnek ne yer?" gibi sorular.
