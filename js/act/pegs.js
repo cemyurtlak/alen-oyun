@@ -143,7 +143,9 @@ G.activities.pegs = () => {
     const AXIS = new T.Vector3().crossVectors(D, new T.Vector3(0, 1, 0)).normalize();
     const RAISED = 1.0;
     const pivotFor = (x) => new T.Vector3(x, TOP_Y + BR + HEAD_H / 2, 0).sub(D);
-    const M = { pos: pivotFor(HX[N - 2] + 0.5), from: null, to: null, theta: RAISED, phase: 'idle', t: 0, target: null, q: [] };
+    const IDLE = 1.45;   // beklerken dik durur: sap hiçbir topu kapatmaz
+    const HOME = pivotFor(HX[N - 1] - 0.3);
+    const M = { pos: HOME.clone(), from: null, to: null, theta: IDLE, phase: 'idle', t: 0, target: null, q: [] };
     function setMallet() { mallet.position.copy(M.pos); mallet.quaternion.setFromAxisAngle(AXIS, M.theta); }
     setMallet();
 
@@ -220,11 +222,12 @@ G.activities.pegs = () => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       // çekiç: hedefe git → in (TOK) → kısa bekle → kalk
       M.t += dt;
-      if (M.phase === 'idle' && M.q.length) { M.target = M.q.shift(); M.from = M.pos.clone(); M.to = pivotFor(M.target.x); M.phase = 'move'; M.t = 0; SFX.swish(); }
-      if (M.phase === 'move') { const k = Math.min(1, M.t / 0.16); M.pos.lerpVectors(M.from, M.to, ease(k)); M.theta = RAISED + Math.sin(k * Math.PI) * 0.15; if (k >= 1) { M.phase = 'down'; M.t = 0; } }
+      if (M.phase === 'idle' && M.q.length) { M.target = M.q.shift(); M.th0 = M.theta; M.from = M.pos.clone(); M.to = pivotFor(M.target.x); M.phase = 'move'; M.t = 0; SFX.swish(); }
+      if (M.phase === 'move') { const k = Math.min(1, M.t / 0.16); M.pos.lerpVectors(M.from, M.to, ease(k)); M.theta = (M.th0 || RAISED) + (RAISED - (M.th0 || RAISED)) * ease(k) + Math.sin(k * Math.PI) * 0.15; if (k >= 1) { M.phase = 'down'; M.t = 0; } }
       else if (M.phase === 'down') { const k = Math.min(1, M.t / 0.09); M.theta = RAISED * (1 - k * k); if (k >= 1) { M.phase = 'hold'; M.t = 0; impact(M.target); } }
       else if (M.phase === 'hold') { M.theta = -0.03; if (M.t > 0.08) { M.phase = 'up'; M.t = 0; } }
       else if (M.phase === 'up') { const k = Math.min(1, M.t / 0.22); M.theta = RAISED * ease(k); if (k >= 1) { M.phase = 'idle'; M.t = 0; } }
+      else if (M.phase === 'idle' && M.t > 0.45) { M.theta = Math.min(IDLE, M.theta + dt * 1.5); M.pos.lerp(HOME, Math.min(1, dt * 5)); }   // iş yoksa kenardaki yerine döner
       setMallet();
       // toplar
       for (const b of balls) {

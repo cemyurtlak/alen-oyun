@@ -815,3 +815,23 @@ img { -webkit-user-drag: none; }
 @keyframes cfSpark { from { transform: rotate(var(--a)) translateY(-10px) scale(1); opacity: 1; } to { transform: rotate(var(--a)) translateY(-90px) scale(.3); opacity: 0; } }
 .cf-fade { position: absolute; inset: 0; z-index: 7; background: #fff; opacity: 0; pointer-events: none; transition: opacity .35s; }
 .cf-fade.on { opacity: 1; }
+
+/* ---------- Aşama 34: küçük düzeltmeler ---------- */
+/* Dar ekranda başlık iki satıra bölünmesin: simge solda, Türkçe ad üstte, İngilizce ad altında */
+@media (max-width: 560px) {
+  .topbar .title:has(.title-ic) { display: grid; grid-template-columns: auto auto; column-gap: 8px; align-items: center; white-space: nowrap; font-size: clamp(17px, 4.6vw, 22px); padding: 5px 16px 4px; }
+  .topbar .title:has(.title-ic) .title-ic { grid-row: 1 / span 2; }
+  .topbar .title:has(.title-ic) small { grid-column: 2; text-align: left; line-height: 1; }
+}
+/* Sapan ipucu balonların değil sapanın üstünde dursun */
+.sling-hint { top: auto; bottom: 34%; }
+/* Balonu Üfle: balon baştan daha büyük ve ekranın ortasına yakın */
+.blow-balloon { margin-bottom: 14vh; }
+/* Oyun süreleri */
+.stats-panel { max-height: 88vh; display: flex; flex-direction: column; }
+.stats-list { overflow-y: auto; flex: 1; min-height: 0; margin: 6px 0 10px; }
+.stats-row { display: flex; align-items: center; gap: 10px; padding: 7px 2px; border-bottom: 1px solid rgba(0,0,0,.06); }
+.stats-ic { width: 38px; height: 38px; flex: 0 0 auto; } .stats-ic .pic { width: 100%; height: 100%; }
+.stats-main { flex: 1; min-width: 0; text-align: left; } .stats-main b { font-size: 16px; } .stats-main small { display: block; color: #6b7aa1; font-size: 12px; }
+.stats-bar { height: 8px; border-radius: 6px; background: #eef1f8; margin: 3px 0; overflow: hidden; } .stats-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #4aa8ff, #55d66b); }
+.stats-t { font-weight: 800; white-space: nowrap; }

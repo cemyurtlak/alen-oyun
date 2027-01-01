@@ -31,7 +31,7 @@ G.activities.blow = () => {
   }
 
   function render() {
-    bal.style.setProperty('--s', 0.35 + size * 1.0);
+    bal.style.setProperty('--s', 0.5 + size * 0.85);
     $('#meter').style.width = (size * 100) + '%';
   }
 

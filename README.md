@@ -114,6 +114,8 @@ audio/voice/          ElevenLabs (Piku) konuşma kayıtları + index.js
 tools/                ses_listesi_olustur.js (cümle listesi), ses_uret.py (dizin + eksik listesi), elevenlabs_bol.py (bölme)
 assets/img/           3D görseller (Microsoft Fluent Emoji, MIT lisansı)
 assets/img/tint/      Renklendirilmiş balon, araba, yumurta, köpek balığı
+js/stats.js           Oyun süreleri sayacı (Ebeveyn Ayarları → Oyun süreleri)
+yedek/                Geri dönüş yedekleri (siteye gönderilmez)
 js/vendor/three.min.js  Three.js r158 (yalnızca 3B oyunlar açılınca yüklenir)
 js/vendor/three-gltf.min.js  GLTFLoader + SkeletonUtils + RoomEnvironment (yalnızca Kedileri Bul açılınca yüklenir)
 assets/models/          Kedileri Bul'un 3B modelleri (GLB) + KAYNAK.txt

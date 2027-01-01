@@ -66,6 +66,7 @@
   }
 
   function renderHome(greet) {
+    Stats.stop();
     const id = G.newFlow();
     // Tüm kartlar tek alanda; sıra ebeveyn/çocuk tarafından basılı tutup sürüklenerek değiştirilir ve kalıcı saklanır
     const all = [
@@ -89,12 +90,12 @@
         <p class="order-hint">Kartların yerini değiştirmek için karta basılı tutup sürükleyin.</p>
       </div>`);
     enableReorder($('#tiles'));
-    $$('[data-cat]', root).forEach(b => b.onclick = () => { if (b._dragged) return; Sounds.tap(); Learn.open(CATEGORIES[+b.dataset.cat]); });
+    $$('[data-cat]', root).forEach(b => b.onclick = () => { if (b._dragged) return; Sounds.tap(); Stats.start('cat:' + CATEGORIES[+b.dataset.cat].id); Learn.open(CATEGORIES[+b.dataset.cat]); });
     $$('[data-act]', root).forEach(b => b.onclick = () => {
       if (b._dragged) return;
       Sounds.tap();
       const fn = G.activities[b.dataset.act];
-      if (fn) fn(); else G.toast('Yakında!');
+      if (fn) { Stats.start('act:' + b.dataset.act); fn(); } else G.toast('Yakında!');
     });
     G.longPress($('#gear'), 800, openSettings, () => G.toast('Ayarlar için ⚙️ düğmesine basılı tutun'));
     $('#full').onclick = () => G.toggleFullscreen();
@@ -213,6 +214,7 @@
           <button id="tTr">🔊 Türkçe dene</button>
           <button id="tEn">🔊 İngilizce dene</button>
         </div>
+        <div class="row"><button id="sStats">📊 Oyun süreleri</button></div>
         <button class="close" id="sClose">Kaydet ve kapat</button>
       </div>`;
     document.body.appendChild(wrap);
@@ -226,6 +228,36 @@
     $('#tTr').onclick = () => { save(); Speech.cancel(); Speech.say('Merhaba Alen!', TR); };
     $('#tEn').onclick = () => { save(); Speech.cancel(); Speech.say('Hello Alen!', EN); };
     $('#sClose').onclick = () => { save(); Speech.cancel(); wrap.remove(); renderHome(); };
+    $('#sStats').onclick = () => openStats();
+  }
+
+  /* Oyun süreleri: hangi bölüm ne kadar oynandı (bu cihazda) */
+  function openStats() {
+    const names = {};
+    ACTIVITIES.forEach(a => { names['act:' + a.id] = [a.icon, a.tr]; });
+    CATEGORIES.forEach(c => { names['cat:' + c.id] = [c.icon, c.tr]; });
+    const rows = Stats.summary(), max = Math.max(1, ...rows.map(r => r.sec));
+    const total = rows.reduce((a, r) => a + r.sec, 0), tToday = rows.reduce((a, r) => a + r.today, 0), tWeek = rows.reduce((a, r) => a + r.week, 0);
+    const w = document.createElement('div');
+    w.className = 'modal';
+    w.innerHTML = `
+      <div class="panel stats-panel">
+        <h2>📊 Oyun süreleri</h2>
+        <p class="note">Bugün <b>${Stats.fmt(tToday)}</b> · Son 7 gün <b>${Stats.fmt(tWeek)}</b> · Toplam <b>${Stats.fmt(total)}</b> (${esc(Stats.since())} tarihinden beri, yalnız bu cihaz)</p>
+        <div class="stats-list">${rows.length ? rows.map(r => { const n = names[r.key] || ['❔', r.key]; return `
+          <div class="stats-row">
+            <span class="stats-ic">${pic(n[0])}</span>
+            <div class="stats-main"><b>${esc(n[1])}</b><div class="stats-bar"><i style="width:${Math.max(3, r.sec / max * 100)}%"></i></div>
+              <small>${r.opens} kez açıldı · bugün ${Stats.fmt(r.today)} · 7 gün ${Stats.fmt(r.week)} · son ${esc(r.last || '-')}</small></div>
+            <span class="stats-t">${Stats.fmt(r.sec)}</span>
+          </div>`; }).join('') : '<p class="note">Henüz kayıt yok. Oyun oynandıkça burada görünecek.</p>'}</div>
+        <div class="row"><button id="stReset">Sıfırla</button></div>
+        <button class="close" id="stClose">Kapat</button>
+      </div>`;
+    document.body.appendChild(w);
+    w.querySelector('#stClose').onclick = () => w.remove();
+    let armed = false;
+    w.querySelector('#stReset').onclick = (e) => { if (!armed) { armed = true; e.target.textContent = 'Emin misin? Tekrar bas'; return; } Stats.reset(); w.remove(); openStats(); };
   }
 
   /* ---------- Başlat ---------- */

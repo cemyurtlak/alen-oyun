@@ -158,6 +158,8 @@ G.activities.bottles = () => {
       const g = new T.Group();
       const glass = new T.Mesh(bottleGeo, new T.MeshStandardMaterial({ color: new T.Color(c.hex).lerp(new T.Color(0xffffff), 0.8), transparent: true, opacity: 0.32, roughness: 0.02, metalness: 0.25, depthWrite: false }));
       glass.castShadow = true; g.add(glass);
+      // camın kenar çizgisi: şişe biçimi uzaktan da okunsun (Aşama 34)
+      const rim = new T.Mesh(bottleGeo, new T.MeshBasicMaterial({ color: new T.Color(c.hex).lerp(new T.Color(0x224466), 0.55), side: T.BackSide, transparent: true, opacity: 0.5, depthWrite: false })); rim.scale.set(1.045, 1.012, 1.045); g.add(rim);
       const cap = new T.Mesh(capGeo, new T.MeshStandardMaterial({ color: 0xd9d9d9, metalness: 0.7, roughness: 0.3 })); cap.position.y = 1.27 * SY - BH / 2 + 0.04; g.add(cap);
       const mm = marbleMat(c);   // içerideki bilyeler (görünür)
       // camın içi: tabandan omza kadar katman katman renkli bilye

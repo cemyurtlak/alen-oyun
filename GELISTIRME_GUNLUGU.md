@@ -4,6 +4,32 @@
 
 ---
 
+## Aşama 34 — Yedek, oyun süreleri sayacı, küçük düzeltmeler
+**Tarih:** 01.01.2027
+
+**İstek (Cem):** Hiçbir oyunu kaldırmadan düzeltmeleri uygula, ama şu anki hali yedekle (Alen beğenmezse geri dönülecek).
+Arka planda, sonradan bakılabilecek "hangi oyun ne kadar oynandı" sayacı olsun. Sorular yaşına uygun değil diye
+basitleştirilmesin (sayıların hepsini biliyor).
+
+**Yapılanlar:**
+- **Yedek:** `yedek/alen_yedek_2027-01-01_asama33.zip` (kod + kayıtlar + 3B modeller) ve `yedek/OKU.txt`. Aynı hal
+  GitHub'da commit `f041e70`. `yedek/` klasörü `.gitignore`'da (siteye gitmez).
+- **`js/stats.js` (yeni) — oyun süreleri:** her oyun/öğrenme bölümü için toplam süre, açılma sayısı, son oynama günü ve
+  gün gün süre (60 gün). 5 sn'de bir sayar; ekran kapalıysa ya da 45 sn dokunulmadıysa saymaz. Cihazda saklanır
+  (`localStorage: alenStats`). `js/home.js`: bölüm açılınca `Stats.start`, ana sayfaya dönünce `Stats.stop`;
+  Ebeveyn Ayarları'na "📊 Oyun süreleri" düğmesi ve liste ekranı (bugün / 7 gün / toplam, çubuklu sıralama, sıfırlama).
+- **Düzeltmeler (oyun kaldırılmadı, soru zorluğu değişmedi):**
+  - Dar ekranda üst çubuk başlıkları tek satır (simge solda, Türkçe ad üstte, İngilizce altta).
+  - Sapan: "Geri çek, bırak!" ipucu balonların üstünden sapanın üstüne indi.
+  - Çekiç Oyunu: çekiç beklerken sağ kenarda dik durur ve vuruştan sonra oraya döner; topları kapatmaz.
+  - Şişeleri Vur: şişelere koyu kenar çizgisi (cam biçimi uzaktan da seçiliyor).
+  - Balonu Üfle: balon baştan daha büyük ve daha yukarıda.
+
+**Test durumu:** Headless Chrome 420×820: düzeltilen beş ekran görüntüyle kontrol edildi; sayaç 6 bölümde süre ve açılma
+kaydetti, ayarlardaki liste açıldı. Konsol hatası yok.
+
+---
+
 ## Aşama 33 — Kedileri Bul: kedi ekrana atlıyor, üç mekân, sayma kalktı
 **Tarih:** 31.12.2026
 

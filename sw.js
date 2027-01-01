@@ -3,12 +3,12 @@
    - Görsel ve sesler: önce önbellek (anında açılır), yoksa indirip saklar
    - Kurulumdan sonra tüm görseller ve efekt sesleri arka planda yavaşça indirilir
    SURUM değeri tools/sw_liste.py ile otomatik güncellenir. */
-const SURUM = '3906e109d1';
+const SURUM = 'a03afb852f';
 const KOD = 'alen-kod-' + SURUM, MEDYA = 'alen-medya-v4';
 importScripts('sw_liste.js');
 
 const KABUK = ['./', 'index.html', 'css/style.css', 'manifest.json', 'audio/voice/index.js',
-  'js/images.js', 'js/data.js', 'js/settings.js', 'js/audiocache.js', 'js/speech.js', 'js/sounds.js',
+  'js/images.js', 'js/data.js', 'js/settings.js', 'js/stats.js', 'js/audiocache.js', 'js/speech.js', 'js/sounds.js',
   'js/animalsounds.js', 'js/mic.js', 'js/music.js', 'js/core.js', 'js/learn.js', 'js/home.js'];
 
 self.addEventListener('install', e => {

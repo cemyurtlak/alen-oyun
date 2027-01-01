@@ -12,3 +12,6 @@ __pycache__/
 ses_kur_ve_yukle.bat
 ses_kur_log.txt
 ses_paketi.zip
+
+# Geri donus yedekleri (siteye gitmez)
+/yedek/
