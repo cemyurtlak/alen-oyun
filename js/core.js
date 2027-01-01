@@ -211,7 +211,7 @@ const G = (() => {
   /* Parmaklı eller: GERÇEK el fotoğrafları (Wikimedia Commons "Finger-counting to 5 from pointer",
      "Closed fist"), assets/img/real/hand_0..5.webp. n = açık parmak sayısı (0–10).
      1–5 tek el; 6–10 iki el (birinci el 5 parmak, ikinci el aynalanmış). */
-  const handSrc = (k) => `assets/img/real/hand_${Math.max(0, Math.min(5, k))}.webp`;
+  const handSrc = (k) => `assets/img/real/hand2_${Math.max(0, Math.min(5, k))}.webp`;   // Aşama 40: tek elden üretilmiş temiz set (eski hand_0..5 kullanılmıyor)
   function handImg(k, mirror) {
     return `<img class="hand ${mirror ? 'mirror' : ''}" src="${handSrc(k)}" alt="" draggable="false">`;
   }

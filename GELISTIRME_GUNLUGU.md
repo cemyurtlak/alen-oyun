@@ -4,6 +4,37 @@
 
 ---
 
+## Aşama 40 — Kaç Parmak? ayrı kart, yeni el görselleri, sorulu Yumurta Sürprizi, Hayvan Evleri kaldırıldı
+**Tarih:** 01.01.2027
+
+**İstek (Cem):**
+1. Parmakla Say'da iki oyun varmış; iki ayrı karta bölünsün. Eller güzel görünmüyor (gri artıklar, kesik kenarlar);
+   gerekirse başka yapay zekâyla temizlensin ya da gerçeği üretilsin. Sayılar kartlarında da yeni eller kullanılsın.
+2. Yumurta Sürprizi'nde Alen yumurtaları art arda kırınca sesler geride kalıyor. Oyun soru sorsun (ör. turuncu yumurta),
+   doğru yumurta kırılınca sesler çalsın, sonra yeni soru gelsin.
+3. Hayvan Evleri komple kaldırılsın (hangi ev hangi hayvanın, anlaşılmıyor).
+
+**Yapılanlar:**
+- `js/act/fingers.js`: sekmeler kaldırıldı; `fingers` (Parmakla Say) ve yeni `howmany` (Kaç Parmak?) iki ayrı kart.
+- Yeni el görselleri: Canva'nın yapay zekâ görsel üreticisiyle tek karede, aynı elin 0–5 parmak gösterdiği altı el
+  üretildi, arka planı Canva'da silindi, kırpılıp bilek altı yumuşakça soldurularak
+  `assets/img/real/hand2_0..5.webp` olarak kaydedildi. `js/core.js` → `handSrc` bunları kullanıyor; Sayılar
+  kartları da aynı işlevi kullandığı için orada da yeni eller görünüyor. Eski `hand_0..5.webp` duruyor, kullanılmıyor.
+- `js/act/eggs.js` sorulu oldu: "Turuncu yumurta! / Orange egg!" denir (kayıtlar zaten vardı), doğru yumurta kırılır,
+  yavrunun sesi ve adı bitince yeni soru gelir. Ses çalarken dokunuşlar yok sayılır; yanlış yumurta sallanır ve soru
+  yinelenir; cevap gelmezse soru 7 sn'de bir yinelenir. Ses kuyruğu kaldırıldı.
+- `js/data.js`, `index.html`: Hayvan Evleri (`homes`) kaldırıldı; `js/act/homes.js` klasörde duruyor, yüklenmiyor.
+
+**Değişen dosyalar:** `js/act/fingers.js`, `js/act/eggs.js`, `js/core.js`, `js/data.js`, `js/home.js`, `index.html`,
+`assets/img/real/hand2_0..5.webp`, `sw_liste.js`, `sw.js`, `README.md`, `DEVAM_NOTLARI.md`, `GELISTIRME_GUNLUGU.md`
+
+**Test durumu:** Headless Chrome, hata yok. 15 kart var, Kaç Parmak? ayrı açılıyor. Yumurtalara art arda 9 kez basınca
+yalnızca doğru olan kırıldı; iki tur boyunca her soru → ses → ad → yeni soru sırasıyla geldi. Yeni eller iki oyunda da
+temiz göründü (ekran görüntüsü). "Hangisi turuncu yumurta?" gibi tam soru cümlesi yok; yalnızca renk + yumurta deniyor
+(tam cümle için ElevenLabs'te yeni kayıt gerekir).
+
+---
+
 ## Aşama 39 — Sapan: hayvan seçimi sağda, aşağıdan yukarıya
 **Tarih:** 01.01.2027
 

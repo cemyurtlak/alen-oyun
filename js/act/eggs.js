@@ -1,8 +1,10 @@
 /* =========================================================
    YUMURTA SÜRPRİZİ — renkli yumurtalara dokun, çatlasın,
    içinden civciv, ördek yavrusu, kedi... çıksın!
-   Tek dokunuşta çatlar; yavrunun gerçek sesi ve adı duyulur.
-   Art arda dokununca sesler sıraya girer, atlanmaz.
+   SORULU (Aşama 40): oyun bir renk söyler ("Turuncu yumurta! / Orange egg!"), çocuk o yumurtayı bulur.
+   Doğru yumurta çatlar; yavrunun gerçek sesi ve adı duyulur, bitince yeni soru gelir.
+   Ses çalarken dokunuşlar yok sayılır: sesler birikmez, eski yumurtanın sesi sonradan çalmaz.
+   (Eskiden her yumurta tek dokunuşta kırılıyordu; hızlı basınca sesler sıraya girip geride kalıyordu.)
    ========================================================= */
 G.activities.eggs = () => {
   const { $, $$, rand, shuffle, wait, TR, EN } = G;
@@ -33,10 +35,10 @@ G.activities.eggs = () => {
     </div>`);
   G.bindHome(root);
 
-  let hatched = 0, round = 0;
+  let round = 0, target = null, busy = true, flow = id, repeatT = 0;
+  const alive = (f) => G.alive(id) && f === flow;
 
   function makeEggs() {
-    hatched = 0;
     round++;
     const cols = shuffle(COLORS.filter(c => c.key !== 'black')).slice(0, 3);
     const kids = shuffle(BABIES_IN).slice(0, 3);
@@ -52,59 +54,63 @@ G.activities.eggs = () => {
       el._c = cols[i]; el._k = kids[i];
       el.onclick = () => tapEgg(el);
     });
+    Speech.preload(cols.map(c => [c.tr + ' yumurta!', 'tr-TR']).concat(cols.map(c => [c.en + ' egg!', 'en-US'])));
   }
 
-  /* Sesler sıraya girer: art arda dokununca hiçbir ses kesilmez ya da atlanmaz.
-     Her turda en fazla 3 yavru sesi + kutlama sıraya girer; tur değişince eski turun bekleyen sesleri atlanır
-     (yeni yumurtalarda alakasız ses çıkmasın). Kutlama/yeni tur adımı her zaman eklenir → oyun asla takılmaz. */
-  let queue = Promise.resolve(), pending = 0, introOn = true;
-  function enqueue(job, force) {
-    if (pending >= 5 && !force) return;
-    pending++;
-    queue = queue.then(async () => {
-      try { if (G.alive(id)) await job(); } catch (e) { /* yoksay */ }
-      pending--;
-    });
-  }
-  const announce = (k, r) => async () => {
-    if (r !== round) return; // eski turun sesi: atla
-    if (k.snd) await AnimalSounds.play(k.snd);
-    if (!G.alive(id)) return;
-    await Speech.seq([{ t: `Sürpriz! ${k.tr}!`, l: TR, pitch: 1.4 }, 150, { t: `A ${k.en.toLowerCase()}!`, l: EN, pitch: 1.4 }]);
-  };
+  const sayTarget = () => Speech.seq(G.both(target._c.tr + ' yumurta!', target._c.en + ' egg!'));
 
-  // Tek dokunuşta çatlar ve içinden yavru çıkar
-  function tapEgg(el) {
-    // ilk dokunuşta açılış konuşmasını kes (sonrakiler sıraya girer, kesilmez)
-    if (introOn) { introOn = false; Speech.cancel(); }
-    const k = el._k;
-    if (el.classList.contains('hatched')) {
-      // çıkmış yavruya dokununca sesi ve adı yine duyulsun
-      G.anim(el.querySelector('.baby-in'), 'wiggle');
-      if (pending === 0) enqueue(announce(k, round)); // yalnızca sessizken (sıra birikmesin)
+  // Yeni soru: kırılmamış yumurtalardan biri seçilir ve rengi söylenir
+  async function ask() {
+    const left = $$('.egg', root).filter(e => !e.classList.contains('hatched'));
+    if (!left.length) return nextRound();
+    target = rand(left);
+    const f = flow;
+    busy = false;                      // soru söylenirken de cevap verilebilir
+    clearTimeout(repeatT);
+    await sayTarget();
+    // cevap gelmezse soru 7 sn'de bir yinelenir
+    const again = () => { if (alive(f) && !busy && target) { sayTarget(); repeatT = setTimeout(again, 7000); } };
+    if (alive(f) && !busy) repeatT = setTimeout(again, 7000);
+  }
+
+  async function nextRound() {
+    const f = flow;
+    busy = true;
+    await Promise.race([G.celebrate({ extra: [{ t: 'Yeni yumurtalar geliyor!', l: TR }, { t: 'More eggs!', l: EN }] }), wait(6000)]);
+    if (!alive(f)) return;
+    makeEggs();
+    await wait(500);
+    if (alive(f)) ask();
+  }
+
+  async function tapEgg(el) {
+    if (busy || el.classList.contains('hatched')) { G.anim(el, 'wiggle'); return; }
+    if (el !== target) {               // yanlış yumurta: sallanır, soru yeniden söylenir
+      G.anim(el, 'shake');
+      Sounds.tap();
+      if (!Speech.busy()) sayTarget();
       return;
     }
+    busy = true;
+    clearTimeout(repeatT);
+    Speech.cancel();
+    const f = flow, k = el._k;
+    target = null;
     el.querySelector('.crack path').setAttribute('d', CRACK[2]);
     el.classList.add('hatched');
     Sounds.pop();
     Sounds.crunch();
     G.burstAt(el, ['✨', '⭐'], 12);
-    enqueue(announce(k, round), true);
-    hatched++;
-    if (hatched >= 3) {
-      hatched = 0;
-      const r = round;
-      enqueue(async () => {
-        if (r !== round) return;
-        // kutlama sırasında dokunulamasın, yeni yumurtalar mutlaka gelsin
-        $$('.egg', root).forEach(e => { e.onclick = null; });
-        await Promise.race([G.celebrate({ extra: [{ t: 'Yeni yumurtalar geliyor!', l: TR }, { t: 'More eggs!', l: EN }] }), wait(6000)]);
-        if (G.alive(id) && r === round) makeEggs();
-      }, true);
-    }
+    // yavrunun sesi ve adı bitmeden yeni soru gelmez
+    if (k.snd) await Promise.race([AnimalSounds.play(k.snd), wait(5000)]);
+    if (!alive(f)) return;
+    await Speech.seq([{ t: `Sürpriz! ${k.tr}!`, l: TR, pitch: 1.4 }, 150, { t: `A ${k.en.toLowerCase()}!`, l: EN, pitch: 1.4 }]);
+    if (!alive(f)) return;
+    await wait(250);
+    if (alive(f)) ask();
   }
 
+  G.onLeave(() => clearTimeout(repeatT));
   makeEggs();
-  Speech.seq([{ t: 'Yumurtalara dokun!', l: TR, pitch: 1.3 }, 150, { t: 'Tap the eggs!', l: EN, pitch: 1.3 }, 150,
-    { t: 'İçinden ne çıkacak?', l: TR, pitch: 1.3 }]).then(() => { introOn = false; });
+  wait(600).then(() => { if (alive(id)) ask(); });
 };

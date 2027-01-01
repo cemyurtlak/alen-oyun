@@ -1,14 +1,17 @@
 /* =========================================================
-   PARMAKLA SAY
-   • Say: ellere her dokunuşta bir parmak açılır ve sayılır (1-10).
-   • Kaç tane?: eller birkaç parmak gösterir, çocuk doğru sayıyı seçer.
+   PARMAKLA SAY ve KAÇ PARMAK? — ana menüde iki ayrı kart (Aşama 40; eskiden tek kartta iki sekmeydi)
+   • Parmakla Say (fingers): ellere her dokunuşta bir parmak açılır ve sayılır (1-10).
+   • Kaç Parmak? (howmany): eller birkaç parmak gösterir, çocuk doğru sayıyı seçer.
    ========================================================= */
-G.activities.fingers = () => {
+G.activities.fingers = () => fingerGame('count');
+G.activities.howmany = () => fingerGame('quiz');
+function fingerGame(startMode) {
   const { $, $$, rand, shuffle, wait, TR, EN } = G;
   let mode = 'count', n = 0, target = 0, lock = false, rounds = 0, counting = false;
 
-  const root = G.screen('fingers', G.topbar(`${pic('🖐️', 'title-ic')} Parmakla Say <small>Finger Count</small>`) + `
-    <div class="tabs"><button class="tab on" data-m="count">${pic('☝️')} Say · Count</button><button class="tab" data-m="quiz">${pic('✌️')} Kaç tane? · How many?</button></div>
+  const root = G.screen('fingers', G.topbar(startMode === 'count'
+    ? `${pic('🖐️', 'title-ic')} Parmakla Say <small>Finger Count</small>`
+    : `${pic('✌️', 'title-ic')} Kaç Parmak? <small>How Many Fingers?</small>`) + `
     <div class="finger-stage">
       <div class="big-num" id="num"></div>
       <button class="hand-box" id="hb">${G.hands(10)}</button>
@@ -102,10 +105,5 @@ G.activities.fingers = () => {
 
   hb.onclick = () => { if (mode === 'count') countTap(); else { G.anim(hb, 'wiggle'); } };
   $('#reset').onclick = () => { Sounds.tap(); setupCount(); };
-  $$('.tab', root).forEach(t => t.onclick = () => {
-    Sounds.tap();
-    $$('.tab', root).forEach(x => x.classList.toggle('on', x === t));
-    if (t.dataset.m === 'count') setupCount(); else { rounds = 0; setupQuiz(); }
-  });
-  setupCount();
-};
+  if (startMode === 'count') setupCount(); else { rounds = 0; setupQuiz(); }
+}

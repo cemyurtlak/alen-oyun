@@ -237,6 +237,7 @@
     ACTIVITIES.forEach(a => { names['act:' + a.id] = [a.icon, a.tr]; });
     CATEGORIES.forEach(c => { names['cat:' + c.id] = [c.icon, c.tr]; });
     names['act:copy'] = ['🐮', 'Ses Taklidi (kaldırıldı)'];
+    names['act:homes'] = ['🏠', 'Hayvan Evleri (kaldırıldı)'];
     const rows = Stats.summary(), max = Math.max(1, ...rows.map(r => r.sec));
     const total = rows.reduce((a, r) => a + r.sec, 0), tToday = rows.reduce((a, r) => a + r.today, 0), tWeek = rows.reduce((a, r) => a + r.week, 0);
     const w = document.createElement('div');
