@@ -70,7 +70,7 @@
 | Dokunma güvencesi `core.js` sonunda: düğmeye inen ve ≤40 px kayan dokunuş tıklama sayılır | Basınca küçülen/yüzen kartlarda kenardan dokunuş kayboluyordu. Yeni oyunda tıklama yerine `pointerdown` kullanılıyorsa sorun olmaz; çift sayım korunur |
 | Penguen oyununda pist `buildCourse()` ile her turda yeniden üretilir (rastgele kıvrım `CRV` + dizilim); nesneler pist eksenine göre `lx` (yanal konum) ile saklanır | Dünya x = `cx(z) + lx`; çarpışmalar yanal konumla hesaplanır |
 | Top Yuvarla rampaları 8'er tahta çıtadan (marimba); notalar pentatonik `pn(5 − rampa·2 + çıta)`, gidiş sırasına göre yükselir; sola giden rampada çıta dizisi ters | Cem: üstteki tahtalar da nota çalsın; en alttaki renkli ksilofon aynen kalsın (tahta merdivene çevrilmesin) |
-| Penguen pistinde dönüş gücü hıza bağlı: `max(8, v·0,5)` | Derin virajlar hızlıyken de dönülebilsin |
+| Penguen yönlendirme: parmağın ekrandaki yatay yeri = hedef şerit (`S.follow`), yanal hız piste göre en çok 6,5 (Aşama 35; eski "sol/sağ yarıya bas, hıza bağlı güç" kaldırıldı) | Cem: bir anda o yöne kayıyordu, çok zordu |
 | Kedileri Bul "önce varlık" kuralıyla yapıldı: hazır GLB modeller (Poly Haven CC0 eşyalar, CC-BY kedi), PBR zemin, RoomEnvironment + ACES + tek gölge. `G.loadGLTF()` → `window.THREE_GLTFLoader / THREE_SkeletonUtils / THREE_RoomEnvironment` (three@0.158 örneklerinden esbuild ile, global THREE'ye bağlanarak paketlendi) | Cem: bu bölümde oyun yapma becerileri kullanılsın; güzel olursa oyunun geneline yayılacak. Kodla çizilen şekiller yerine hazır modeller çok daha iyi görünüyor |
 | Kedi renkleri: modelin 64 px palet dokusunda yalnız turuncu tonlar (ton 8–58°, doygunluk > 0,22) hedef renge çevrilir | Tek modelden 6 renk kedi; göz, burun, beyaz karın bozulmaz |
 | Oyun süreleri `js/stats.js`: yalnız etkin süre (45 sn dokunma yoksa durur), cihazda `localStorage.alenStats`. Yeni oyun eklenince ayrıca bir şey yapmak gerekmez (home.js tıklamasında sayılır) | Cem: hangi oyunu ne kadar oynadığını sonradan görmek istiyor |
@@ -83,6 +83,10 @@
 | Öğrenelim'deki "Kediler" (emoji yüzlü kediler) bölümü Aşama 32'de kaldırıldı | Cem: bazen gerçek kedi bazen saçma görsel geliyordu |
 | 3B oyunlar `G.loadThree()` ile Three.js yükler | Penguen Kayıyor ve Top Yuvarla 3B; diğer 2B bölümler isteğe göre sırayla 3B'ye çevrilebilir (Cem: "çoğu yer 3 boyutlu olsa daha güzel") |
 | Penguen pist yüksekliği `hY(z)` yalnızca z'ye bağlı; `S.y` zemine göre yükseklik. Yeni bir pist nesnesi eklerken y'ye `hY(z)` eklenmeli (`add()` bunu kendisi yapar; `puff`/`confettiAt` de) | Zemin düzlemi tek parça bükülebilsin, çarpışmalar göreli yükseklikle aynı kalsın |
+| Kedi Koşusu 3B (`catrun.js`): catfind ile aynı kedi modeli, renk dokusu ve atlama; test kancası `__crTest` → `__cr` | Cem: fotoğraflar yürüyordu, gerçekçi hareket eden 3B kedi istedi |
+| Sapan (`sling.js`): atışlar `shots[]` içinde, sapan hemen dolar (en çok 6 atış) | Cem: beklemeden art arda atmak istiyor |
+| Baloncuk: balık/köpek balığı `swimmers[]` (JS ile yüzer, `.swimmer` düğmesi); gerilim müziği kodla üretilir | Cem Jaws müziği istedi; telifli, kopyalanmaz → özgün motif |
+| Balonu Üfle'den çıkınca `Mic.release()` | Mikrofon açıkken telefon sesi arama kanalına alıp yükseltiyor; açık kalınca her oyuna taşınıyordu |
 | Sapanda yana nişan: `S.aimX`; bırakınca `vx = −aimX·(3+pull·4)` | Cem: sol arkaya çekince sağa yönelsin |
 | Penguen yanal hareketi dünya koordinatında (`S.wx`, `S.vx`); pist kıvrımı otomatik izlenmez, çitten seker | Cem: kendi kendine ortalaması fiziğe aykırı |
 | Yüzdelik `padding` kullanılmaz | Yüzde, düğme yerine kapsayıcı genişliğine göre hesaplanıyor → görseller küçülüyordu |
@@ -107,6 +111,8 @@
 
 ## Bilinen sorunlar / sınırlamalar
 - iOS Safari tam ekran API'sini desteklemez → "Ana ekrana ekle" ile açılınca tam ekran olur.
+- Balonu Üfle açıkken (mikrofon açık) telefonda ses düzeyi yükselebilir; bu telefonun davranışı, tarayıcıdan kapatılamıyor. Rahatsız ederse oyun dokunmayla şişirmeye çevrilebilir.
+- Balıklara dokununca ad söylenmiyor: "Balık / Fish" kaydı yok (ElevenLabs'ten üretilirse eklenir).
 - Mikrofon algılama eşiği gürültülü ortamda hassas olabilir; gerçek cihazda Alen'le denenip ayarlanmalı (`mic.js` → `thr`).
 - Konuşan Kedi: `MediaRecorder` + `decodeAudioData` gerektirir (Chrome/Edge/Safari 14.1+).
 - Kaydı olmayan taşıtlar (yarış arabası, motosiklet, gemi, bisiklet, traktör, roket) sessiz; istenirse BBC'den gerçek kayıt eklenebilir.

@@ -4,6 +4,61 @@
 
 ---
 
+## Aşama 36 — Kedi Koşusu 3B, Sapan'da art arda atış, dokunulabilen balıklar ve köpek balığı, üflemede ses düzeyi
+**Tarih:** 01.01.2027
+
+**İstek (Cem):**
+1. Kedi Koşusu'ndaki kediler gerçekçi hareket eden 3B kediler olsun; şimdikinde yalnızca fotoğraflar yürüyor.
+2. Sapan'da beklemeden art arda atılabilsin; atışın gidip balonu patlatması beklenmesin.
+3. Baloncuk Patlat'ta arka plandaki balıklara da dokunulabilsin, arkada köpek balıkları da yüzsün, köpek balığı gelince
+   Jaws müziği çalsın.
+4. Balonu Üfle'de telefonun sesi kısık olsa da ses bir anda kendi kendine açılıyor.
+
+**Yapılanlar:**
+- `js/act/catrun.js` baştan yazıldı (3B). Çitli, çimenli toprak patika; Kedileri Bul'daki animasyonlu kedi modeli
+  (6 renk) uzaktan koşarak gelir, adımları hızına göre oynar, patikada hafifçe kıvrılır. Yaklaşınca ya da dokununca
+  ekrana atlar, camda pati izi bırakır, aşağı kayar. Miyav, 1–10 sayma, 10'da kutlama, boş yere dokununca yeni kedi
+  aynen korundu. Eski 2B sürüm yedekte (`yedek/` zip ve GitHub f041e70).
+- `js/act/sling.js`: atışlar artık `shots[]` listesinde; bırakır bırakmaz sapan yeniden dolar. Aynı anda en çok 6 atış
+  havada olabilir, her biri kendi balonunu patlatır.
+- `js/act/bubbles.js`: CSS ile kayan süs balıkları kaldırıldı; yerine dokunulabilen balıklar (en çok 5) ve 18–30 sn'de
+  bir geçen renkli köpek balığı geldi. Balık dokununca "blop" deyip kaçar. Köpek balığı ekrandayken gerilim müziği
+  çalar, ilerledikçe hızlanıp yükselir; dokununca rengiyle adı söylenir (kayıtlar zaten vardı) ve kaçar.
+  **Jaws müziği kullanılmadı:** telifli olduğu için melodisi kopyalanmadı; yerine kodla üretilen özgün bir gerilim
+  motifi var (re–la, dörtlü aralık).
+- `js/mic.js` + `js/act/blow.js`: `Mic.release()` eklendi; Balonu Üfle'den çıkınca mikrofon kapatılıyor.
+  Sebep: mikrofon açılınca telefon sesi "arama" kanalına alıyor ve medya ses düzeyini dikkate almıyor. Eskiden mikrofon
+  açık kaldığı için bu durum diğer oyunlara da taşınıyordu. Oyunun içindeyken (mikrofon açıkken) yükselme telefonun
+  davranışıdır, tarayıcıdan kapatılamıyor.
+- `css/style.css`: `.catrun3d`, `.swimmer`.
+
+**Değişen dosyalar:** `js/act/catrun.js`, `js/act/sling.js`, `js/act/bubbles.js`, `js/act/blow.js`, `js/mic.js`,
+`css/style.css`, `sw.js`, `sw_liste.js`, `README.md`, `DEVAM_NOTLARI.md`, `GELISTIRME_GUNLUGU.md`
+
+**Test durumu:** Headless Chrome, hata yok. Kedi Koşusu: kediler koştu, atladı, pati izi çıktı, dokunulan kedi sayıldı.
+Sapan: 0,16 sn arayla 4 atış yapıldı, hepsi uçtu. Baloncuk: köpek balığı ve balıklar yüzdü, dokununca kaçtılar.
+Üfleme: çıkınca mikrofon kapandı. Gerçek telefonda ses düzeyi ve gerilim müziği denenmedi.
+
+---
+
+## Aşama 35 — Penguen: parmağı izleyen yumuşak yönlendirme
+**Tarih:** 01.01.2027
+
+**İstek (Cem):** Pengueni sağa sola kaydırmak çok zor, bir anda o yöne kayıyor; daha kolay bir yol olsun.
+
+**Sebep:** Ekranın sol/sağ yarısına basınca karakter o yöne hızla ivmeleniyordu; Aşama 29'da dönüş gücü hıza bağlanınca
+(hızın yarısı kadar yanal hız) nitroda bir anda çite gidiyordu.
+
+**Yapılanlar (`js/act/penguin.js`):**
+- Parmak ekrandayken parmağın yatay yeri pistteki hedef şerit olur (sol kenar → pistin solu, orta → orta, sağ → sağı).
+  Karakter oraya en çok 6,5 birim/sn ile yumuşakça kayar ve gelince durur; parmak sürüklenince izler. Hız piste göre
+  ölçülür, parmak tutulurken virajda pistle birlikte döner. Parmak kalkınca eski fizik (sürtünmeyle kayma) sürer.
+- Ok tuşları ve yön düğmeleri de aynı yumuşak hızı (6) kullanır.
+
+**Test durumu:** Headless Chrome: parmak %20'de → şerit −3,6'da durdu; %80 → +3,8; %50 → 0 civarı. Çite çarpmadı. Hata yok.
+
+---
+
 ## Aşama 34 — Yedek, oyun süreleri sayacı, küçük düzeltmeler
 **Tarih:** 01.01.2027
 

@@ -39,6 +39,7 @@ G.activities.sling = () => {
   let balloons = [], parts = [], deco = [];
   // mermi (dünya koordinatı, metre): x sağ, y yukarı, z ileri
   const P = { x: 0, y: 1.1, z: 1.2, vx: 0, vy: 0, vz: 0, rot: 0, state: 'rest' };
+  const shots = [];   // havadaki atışlar (Aşama 36): beklemeden art arda atılabilir, sapan hemen yeniden dolar
   let drag = { dx: 0, dy: 0 };
 
   const horizon = () => H * 0.42;
@@ -171,22 +172,24 @@ G.activities.sling = () => {
   function drawAmmo() {
     const im = images[ammo.e];
     if (!im.complete) return;
-    let x, y, size;
-    if (P.state === 'rest' || P.state === 'drag') {
-      const p0 = pouch(), s = Math.min(W, H) / 700;
-      x = p0.x + drag.dx; y = p0.y + drag.dy; size = 150 * s * (1 + Math.min(1, drag.dy / 200) * 0.15);
-    } else {
-      const p = proj(P.x, P.y, P.z);
-      x = p.sx; y = p.sy; size = 1.1 * p.s;
-      // gölge
-      const sh = proj(P.x, 0, P.z);
-      ctx.fillStyle = 'rgba(0,0,0,.18)';
-      ctx.beginPath(); ctx.ellipse(sh.sx, sh.sy, size * 0.35, size * 0.1, 0, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.save(); ctx.translate(x, y); ctx.rotate(P.rot);
+    const p0 = pouch(), s0 = Math.min(W, H) / 700;
+    const x = p0.x + drag.dx, y = p0.y + drag.dy, size = 150 * s0 * (1 + Math.min(1, drag.dy / 200) * 0.15);
+    ctx.save(); ctx.translate(x, y);
     ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 6;
     ctx.drawImage(im, -size / 2, -size / 2, size, size);
     ctx.restore();
+  }
+  function drawShots() {
+    shots.slice().sort((a, b) => b.z - a.z).forEach(sh => {
+      const im = images[sh.e]; if (!im || !im.complete) return;
+      const p = proj(sh.x, sh.y, sh.z), size = 1.1 * p.s, g = proj(sh.x, 0, sh.z);
+      ctx.fillStyle = 'rgba(0,0,0,.18)';
+      ctx.beginPath(); ctx.ellipse(g.sx, g.sy, size * 0.35, size * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.translate(p.sx, p.sy); ctx.rotate(sh.rot);
+      ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 6;
+      ctx.drawImage(im, -size / 2, -size / 2, size, size);
+      ctx.restore();
+    });
   }
 
   // Nişan çizgisi (atış yolunun önizlemesi)
@@ -272,24 +275,23 @@ G.activities.sling = () => {
   }
 
   function physics(dt) {
-    if (P.state !== 'fly') return;
-    P.vy -= G_ACC * dt;
-    P.x += P.vx * dt; P.y += P.vy * dt; P.z += P.vz * dt;
-    P.rot += dt * 7;
-    let hit = false;
-    balloons.forEach(b => {
-      if (b.alive && b.cy != null && Math.abs(P.z - b.z) < 1.3 && Math.hypot(P.x - b.x, P.y - b.cy) < b.r + 0.7) { popBalloon(b); hit = true; }
-    });
-    // vuruşta ya da hedeflerin ötesine geçince atış biter → çocuk hemen yeniden atabilir
-    if (hit || P.y < 0.3 || P.z > 26) {
-      P.state = 'done';
-      setTimeout(() => { if (G.alive(id)) { resetShot(); Sounds.whoosh(); } }, 450);
+    for (let i = shots.length - 1; i >= 0; i--) {
+      const sh = shots[i];
+      sh.vy -= G_ACC * dt;
+      sh.x += sh.vx * dt; sh.y += sh.vy * dt; sh.z += sh.vz * dt;
+      sh.rot += dt * 7;
+      let hit = false;
+      balloons.forEach(b => {
+        if (b.alive && b.cy != null && Math.abs(sh.z - b.z) < 1.3 && Math.hypot(sh.x - b.x, sh.y - b.cy) < b.r + 0.7) { popBalloon(b); hit = true; }
+      });
+      if (hit || sh.y < 0.3 || sh.z > 26) shots.splice(i, 1);
     }
   }
 
   function fire(v) {
-    P.x = 0; P.y = 1.1; P.z = 1.2;
-    P.vx = v.vx; P.vy = v.vy; P.vz = v.vz; P.state = 'fly';
+    if (shots.length >= 6) shots.shift();
+    shots.push({ x: 0, y: 1.1, z: 1.2, vx: v.vx, vy: v.vy, vz: v.vz, rot: 0, e: ammo.e });
+    P.state = 'rest';               // sapan hemen yeniden dolu: atışın bitmesi beklenmez
     drag = { dx: 0, dy: 0 };
     Sounds.whoosh();
     if (ammo.snd) AnimalSounds.play(ammo.snd);
@@ -352,8 +354,8 @@ G.activities.sling = () => {
     physics(dt);
     drawWorld(t);
     drawBalloons(t);
-    if (P.state === 'fly' || P.state === 'done') { drawSling(true); drawSling(false); drawAmmo(); }
-    else { drawPreview(); drawSling(true); drawAmmo(); drawSling(false); }
+    drawPreview(); drawSling(true); drawAmmo(); drawSling(false);
+    drawShots();
     drawParts(dt);
     requestAnimationFrame(frame);
   }

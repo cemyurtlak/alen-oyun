@@ -32,7 +32,7 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 | **Şişeleri Vur** 🍾 | 3B panayır tezgâhı, gerçek fizik (cannon-es): tahta raflarla üst üste dizilmiş, her biri ayrı renk bilyeyle dolu cam şişeler. Şişeye (ya da yakınına) dokun → top fırlar, çarptığı şişe kırılır, bilyeler masaya ve çimene saçılıp yuvarlanır, rengi söylenir. Dizi dengede durur, tek atışta hepsi yıkılmaz; hepsi kırılınca kutlama ve yeni dizi |
 | **Meyve Kavanozu** 🍓 | İçi görünen cam kavanoz; ekrana dokundukça o hizadan meyve düşer (sıradaki meyve üstte görünür). Aynı türden 3 meyve birbirine değince hepsi aynı anda konfetiyle patlar, adı söylenir (Elma! Apple!). Kavanoz dolarsa hepsi patlar, yeniden başlar |
 | **Kedileri Bul** 🐈 | 3B, gerçekçi eşyalı üç mekân sırayla gelir: oturma odası, bahçe, çatı katı. Her mekânda 5 kedi saklanır; kulağı, başı ya da kuyruğu görünür, arada bir başını uzatır. Kediye dokununca miyavlar, saklandığı yerden zıplar, koşarak öne gelir ve ekrana atlar (yüzü ekranı kaplar), sonra aşağı kayıp gider. 7 sn bulunamazsa bir kedi miyavlayıp iyice çıkar. Hepsi bulununca kutlama ve başka mekân |
-| **Kedi Koşusu** | Kediler uzaktan koşarak ekrana yaklaşır ve **ekrana zıplar**, camda pati izi bırakır. Her zıplayan kedi farklı bir gerçek miyavla zıplar (20 farklı kayıt); dokunulan kedi ayrıca sayılır (1–10). Sesler sırayla çalar, üst üste binmez. |
+| **Kedi Koşusu** | 3B çimenli patikada animasyonlu 3B kediler (6 renk) uzaktan koşarak gelir ve **ekrana atlar**, camda pati izi bırakır. Her atlayan kedi gerçek bir miyavla atlar; dokunulan kedi hemen atlar ve sayılır (1–10, 10'da kutlama). Boş yere dokununca yeni kedi gelir. |
 | **Ses Taklidi** | İnek "Mööö", **uluyan köpek** "Auuuu", kedi, ördek, tavuk... Sesi dinler, hece hece duyar, "Sen yap!" der. Mikrofon çocuğun ses çıkarmasını algılar ve **her denemeyi** ödüllendirir. |
 | **Parmakla Say** | Dokundukça parmaklar açılır ve sayılır (1–10); "Kaç tane?" modunda parmak sayısını bulur. |
 | **Yumurta Sürprizi** | Renkli yumurtaya **bir kez** dokun, çatlasın; içinden civciv, ördek, kedi, baykuş... çıksın. Gerçek sesi ve adı duyulur; art arda dokununca sesler sıraya girer, hiçbiri atlanmaz. |
@@ -41,9 +41,9 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 | Top Yuvarla ⚽ | 3B ahşap bilye pisti: raftaki parlak topa dokun → zikzak rampalardan dönerek yuvarlanır; rampalar tahta marimba gibi ayrı çıtalardan yapılı, top geçtikçe her çıta farklı nota çalar; en altta renkli ksilofon merdiveninde de nota çalar, cam kutuya düşünce rengi söylenir |
 | **Hayvan Evleri** | Doğrudan oyun: hayvanı **parmakla doğru evine sürükle** (ya da eve dokun). Doğru evde "Ördek gölde yaşar" denir; iki yanlışta doğru ev parlar. |
 | **Balon Patlat** | Renkli balonlar aşağıdan sürekli uçar, dokununca patlar; bazılarının altında sürpriz hayvan vardır. |
-| Baloncuk Patlat 🫧 | Su altında yükselen baloncuklara dokun: blop! İçindeki hayvan (36 hayvandan biri) kurtulur, gerçek sesi ve adı duyulur; boş baloncuklar sayılır |
-| **Sapan** | Sapan ekranın altında: hayvanı **kendine doğru geri çek** — nişanlanan balon parlak halkayla gösterilir — **bırak** → hayvan tam o balona uçar. Dikey ve yatay ekranda balonlar hep görünür. Balona dokunmak da otomatik atış yapar. |
-| **Balonu Üfle** | Mikrofona üfledikçe balon şişer ve patlar (ağız-dudak kaslarını çalıştırır). |
+| Baloncuk Patlat 🫧 | Su altında yükselen baloncuklara dokun: blop! İçindeki hayvan (36 hayvandan biri) kurtulur, gerçek sesi ve adı duyulur; boş baloncuklar sayılır. Arkada yüzen balıklara ve ara sıra geçen renkli köpek balığına da dokunulur; köpek balığı gelirken gerilim müziği çalar, dokununca rengiyle adı söylenir |
+| **Sapan** | Sapan ekranın altında: hayvanı **kendine doğru geri çek** — nişanlanan balon parlak halkayla gösterilir — **bırak** → hayvan tam o balona uçar. Dikey ve yatay ekranda balonlar hep görünür. Balona dokunmak da otomatik atış yapar. Atışlar beklemeden art arda yapılabilir. |
+| **Balonu Üfle** | Mikrofona üfledikçe balon şişer ve patlar (ağız-dudak kaslarını çalıştırır). Çıkınca mikrofon kapanır. |
 
 ## Kullanım
 

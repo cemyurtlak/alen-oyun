@@ -5,7 +5,7 @@
    Mikrofon izni yoksa oyun yine çalışır: ebeveyn 👍 düğmesine basar.
    ========================================================= */
 const Mic = (() => {
-  let analyser = null, buf = null, state = 'idle', stream = null;
+  let analyser = null, buf = null, state = 'idle', stream = null, src = null;
   const frame = () => new Promise(r => requestAnimationFrame(() => r()));
 
   async function ensure() {
@@ -16,7 +16,7 @@ const Mic = (() => {
         audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false }
       });
       const ctx = Sounds.getCtx();
-      const src = ctx.createMediaStreamSource(stream);
+      src = ctx.createMediaStreamSource(stream);
       analyser = ctx.createAnalyser();
       analyser.fftSize = 1024;
       buf = new Float32Array(analyser.fftSize);
@@ -64,5 +64,14 @@ const Mic = (() => {
     return 'silence';
   }
 
-  return { ensure, level, listen, state: () => state, ready: () => !!analyser, stream: () => stream };
+  /* Mikrofonu bırak (Aşama 36). Mikrofon açıkken telefon sesi "arama" kanalına alır: ses düzeyi kısık olsa da oyun
+     bir anda yüksek çıkar. Üfleme oyunundan çıkınca mikrofon kapatılır ki ses eski düzeyine dönsün. */
+  function release() {
+    try { if (stream) stream.getTracks().forEach(t => t.stop()); } catch (e) { /* yoksay */ }
+    try { if (src) src.disconnect(); } catch (e) { /* yoksay */ }
+    stream = null; analyser = null; buf = null; src = null; state = 'idle';
+    try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) { /* yoksay */ }
+  }
+
+  return { ensure, release, level, listen, state: () => state, ready: () => !!analyser, stream: () => stream };
 })();

@@ -63,7 +63,8 @@ G.activities.blow = () => {
     newBalloon();
     await Speech.seq([300, { t: 'Balonu üfle! Fuuuu!', l: TR, pitch: 1.3 }, 150, { t: 'Blow the balloon!', l: EN, pitch: 1.3 }]);
     const ok = await Mic.ensure();
-    if (!G.alive(id)) return;
+    if (!G.alive(id)) { Mic.release(); return; }
+    G.onLeave(() => Mic.release());   // çıkınca mikrofon kapanır, telefonun sesi eski düzeyine döner
     if (!ok) { $('#tip span').textContent = 'Balona dokun! · Tap the balloon!'; return; }
     // Üfleme döngüsü: ses seviyesi eşiği aşınca balon büyür, sessizlikte azıcık söner
     let base = 0.01;

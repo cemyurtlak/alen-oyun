@@ -7,7 +7,8 @@
      Çekerken SOLA/SAĞA da çekilebilir: sol-arkaya çekilince bırakınca sağa doğru fırlar (sarı nişan noktaları yönü gösterir).
    • YOKUŞLAR: pist yer yer iner, yer yer çıkar; inişte hızlanır, çıkışta yavaşlar, havada yokuş aşağı daha uzun uçar.
    • Pist her oyunda YENİDEN ÜRETİLİR: kıvrımlar ve tüm nesnelerin yerleri her seferinde farklıdır.
-     Pist sağa sola kıvrılır; virajda karakter hafifçe dışa kayar. Sol/sağa basılı tut → o yöne kayar.
+     Pist sağa sola kıvrılır; virajda karakter hafifçe dışa kayar. Parmağını ekrana koy → karakter yumuşakça
+     parmağın altına kayar ve orada durur (parmağı sürükleyince izler).
    • Engeller (kaya, kardan adam, kütük, buz blok): çarpınca seker, döner, yavaşlar — oyun bitmez.
    • Rampalar: zıplar ve her seferinde FARKLI TAKLA (geri takla, öne takla, çift takla, fıçı dönüşü,
      topaç dönüşü, burgu); havadaki ALTIN HALKALARDAN geçince yıldız.
@@ -626,11 +627,11 @@ G.activities.penguin = () => {
     canvas.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (S.phase === 'aim') { drag = { y0: e.clientY, x0: e.clientX, last: 0 }; canvas.setPointerCapture(e.pointerId); $('#pgHint').classList.add('hide'); return; }
-      if (S.phase === 'ride') { const r = canvas.getBoundingClientRect(); drag = { steer: true }; S.steer = (e.clientX - r.left) < r.width / 2 ? -1 : 1; canvas.setPointerCapture(e.pointerId); }
+      if (S.phase === 'ride') { const r = canvas.getBoundingClientRect(); drag = { steer: true }; S.follow = (e.clientX - r.left) / r.width; canvas.setPointerCapture(e.pointerId); }   // parmağı izle (Aşama 35)
     });
     canvas.addEventListener('pointermove', (e) => {
       if (!drag) return;
-      if (drag.steer) { const r = canvas.getBoundingClientRect(); S.steer = (e.clientX - r.left) < r.width / 2 ? -1 : 1; return; }
+      if (drag.steer) { const r = canvas.getBoundingClientRect(); S.follow = (e.clientX - r.left) / r.width; return; }
       const p = Math.max(0, Math.min(1, (e.clientY - drag.y0) / (wrap.clientHeight * 0.42)));
       S.pull = p;
       // yana çekme: sola çekilirse bırakınca sağa doğru fırlar (sapan gibi)
@@ -640,7 +641,7 @@ G.activities.penguin = () => {
     const endDrag = () => {
       if (!drag) return;
       const wasSteer = drag.steer; drag = null;
-      if (wasSteer) { S.steer = (held.l ? -1 : 0) + (held.r ? 1 : 0); return; }
+      if (wasSteer) { S.follow = null; S.steer = (held.l ? -1 : 0) + (held.r ? 1 : 0); return; }
       if (S.phase === 'aim') {
         if (S.pull < 0.12) { S.pull = 0; S.aimX = 0; $('#pgHint').classList.remove('hide'); return; }
         launch();
@@ -796,9 +797,21 @@ G.activities.penguin = () => {
         // GERÇEKÇİ YANAL HAREKET (Aşama 26): kızak dünyada kendi yönünde gider, pistin kıvrımını kendiliğinden
         // izlemez. S.vx = dünyadaki yanal hız. Basılı tutunca o yöne ivmelenir; bırakınca sürtünmeyle yavaşça
         // azalır (kendi kendine ortalanmaz). Pist dönünce yönlendirilmezse çite yaklaşır, çite değince seker.
-        const steering = S.phase === 'ride' && S.steer !== 0;
-        // dönüş gücü hızla artar: derin virajlar hızlıyken de dönülebilsin
-        if (steering) S.vx += (S.steer * Math.max(8, S.v * 0.5) - S.vx) * Math.min(1, dt * 3);
+        // YÖNLENDİRME (Aşama 35): parmak ekrana değdiği sürece karakter parmağın gösterdiği şeride yumuşakça kayar ve
+        // oraya gelince durur. Hız piste göre ölçülür; virajda parmak
+        // tutuluyorsa pistle birlikte döner. Ok tuşları/düğmeler de aynı yumuşak hızı kullanır.
+        const following = S.phase === 'ride' && S.follow != null;
+        const steering = following || (S.phase === 'ride' && S.steer !== 0);
+        if (steering) {
+          let want;
+          if (following) {
+            // parmağın ekrandaki yeri = pistteki yer: sol kenar → pistin solu, orta → orta, sağ kenar → sağı
+            const target = Math.max(-(HALF - 0.8), Math.min(HALF - 0.8, (S.follow - 0.5) * 2 * HALF * 1.15));
+            const d = target - S.x;
+            want = Math.abs(d) < 0.12 ? 0 : Math.max(-6.5, Math.min(6.5, d * 2.4));
+          } else want = S.steer * 6;
+          S.vx += (-dcx(S.z) * S.v + want - S.vx) * Math.min(1, dt * 5);
+        }
         else S.vx *= Math.max(0, 1 - dt * (S.air ? 0.2 : 0.9));
         S.wx += S.vx * dt;
         S.x = S.wx - cx(S.z);
