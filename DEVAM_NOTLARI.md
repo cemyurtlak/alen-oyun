@@ -87,6 +87,7 @@
 | Sapan (`sling.js`): atışlar `shots[]` içinde, sapan hemen dolar (en çok 6 atış) | Cem: beklemeden art arda atmak istiyor |
 | Baloncuk: balık/köpek balığı `swimmers[]` (JS ile yüzer, `.swimmer` düğmesi); gerilim müziği kodla üretilir | Cem Jaws müziği istedi; telifli, kopyalanmaz → özgün motif |
 | Oyunda mikrofon YOK (Aşama 38): Ses Taklidi kaldırıldı, Balonu Üfle dokunmayla; `mic.js`, `imitate.js`, `parrot.js` yüklenmiyor | Cem: mikrofon açılınca telefon sesi kendi kendine yükseltiyordu; "oyunun hiçbir yerinde mikrofon ihtiyacı olmasın". Mikrofonlu oyun ekleme |
+| Sapan'da hayvan seçimi sağ kenarda, alttan üste (`.ammo-pick`, `column-reverse`) | Cem'in isteği (Aşama 39) |
 | Sapanda yana nişan: `S.aimX`; bırakınca `vx = −aimX·(3+pull·4)` | Cem: sol arkaya çekince sağa yönelsin |
 | Penguen yanal hareketi dünya koordinatında (`S.wx`, `S.vx`); pist kıvrımı otomatik izlenmez, çitten seker | Cem: kendi kendine ortalaması fiziğe aykırı |
 | Yüzdelik `padding` kullanılmaz | Yüzde, düğme yerine kapsayıcı genişliğine göre hesaplanıyor → görseller küçülüyordu |

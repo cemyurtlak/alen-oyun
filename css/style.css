@@ -453,7 +453,9 @@ img { -webkit-user-drag: none; }
 .sling { padding: 0; }
 .sling .topbar { position: absolute; top: 0; padding: 10px 14px 0; }
 .sling canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
-.ammo-pick { position: absolute; left: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; gap: 8px; z-index: 3; }
+/* Sapan: hayvan seçimi ekranın sağında, aşağıdan yukarıya dizilir (Aşama 39) */
+.ammo-pick { position: absolute; right: max(8px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column-reverse; gap: 10px; z-index: 5; }
+.ammo-pick .cp .pic { width: clamp(44px, 8vmin, 62px); height: clamp(44px, 8vmin, 62px); }
 .ammo-pick .cp { padding: 4px; }
 .sling-hint { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.92);
   padding: 4px 22px 4px 10px; border-radius: 999px; font-size: clamp(18px, 3vmin, 28px); font-weight: 800; box-shadow: var(--shadow); transition: opacity .5s; pointer-events: none; }

@@ -4,6 +4,21 @@
 
 ---
 
+## Aşama 39 — Sapan: hayvan seçimi sağda, aşağıdan yukarıya
+**Tarih:** 01.01.2027
+
+**İstek (Cem):** Sapan oyununda seçilecek hayvanlar ekranın sağında olsun, aşağıdan yukarıya dizilsin.
+
+**Yapılanlar:** `css/style.css` → `.ammo-pick` sol alttaki yatay sıradan sağ kenarda dikey sıraya alındı
+(`column-reverse`: ilk hayvan en altta). Düğmeler biraz büyütüldü.
+
+**Değişen dosyalar:** `css/style.css`, `sw_liste.js`, `sw.js`, `README.md`, `DEVAM_NOTLARI.md`, `GELISTIRME_GUNLUGU.md`
+
+**Test durumu:** Headless Chrome ekran görüntüsü (420×820): beş hayvan sağ kenarda alttan üste dizili, sapanın ve
+ipucunun üstüne binmiyor. Hata yok.
+
+---
+
 ## Aşama 38 — Oyunda mikrofon kalmadı: Ses Taklidi kaldırıldı, Balonu Üfle dokunmayla
 **Tarih:** 01.01.2027
 

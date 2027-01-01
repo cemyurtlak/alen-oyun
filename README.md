@@ -41,7 +41,7 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 | **Hayvan Evleri** | Doğrudan oyun: hayvanı **parmakla doğru evine sürükle** (ya da eve dokun). Doğru evde "Ördek gölde yaşar" denir; iki yanlışta doğru ev parlar. |
 | **Balon Patlat** | Renkli balonlar aşağıdan sürekli uçar, dokununca patlar; bazılarının altında sürpriz hayvan vardır. |
 | Baloncuk Patlat 🫧 | Su altında yükselen baloncuklara dokun: blop! İçindeki hayvan (36 hayvandan biri) kurtulur, gerçek sesi ve adı duyulur; boş baloncuklar sayılır. Arkada yüzen balıklara ve ara sıra geçen renkli köpek balığına da dokunulur; köpek balığı gelirken gerilim müziği çalar, dokununca rengiyle adı söylenir |
-| **Sapan** | Sapan ekranın altında: hayvanı **kendine doğru geri çek** — nişanlanan balon parlak halkayla gösterilir — **bırak** → hayvan tam o balona uçar. Dikey ve yatay ekranda balonlar hep görünür. Balona dokunmak da otomatik atış yapar. Atışlar beklemeden art arda yapılabilir. |
+| **Sapan** | Sapan ekranın altında: hayvanı **kendine doğru geri çek** — nişanlanan balon parlak halkayla gösterilir — **bırak** → hayvan tam o balona uçar. Dikey ve yatay ekranda balonlar hep görünür. Balona dokunmak da otomatik atış yapar. Atışlar beklemeden art arda yapılabilir. Atılacak hayvan sağ kenardaki dikey sıradan seçilir. |
 | **Balonu Üfle** | Balona dokundukça şişer ve patlar; her balonun rengi söylenir. Mikrofon kullanılmaz. |
 
 ## Kullanım
