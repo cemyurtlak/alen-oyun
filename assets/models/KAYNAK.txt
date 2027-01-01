@@ -6,7 +6,11 @@ cat.glb
   Lisans: CC-BY 4.0 (http://creativecommons.org/licenses/by/4.0/) — yapımcının adı belirtilmelidir.
   Oyunda renkleri değiştirilerek (gri, siyah, beyaz, kahverengi, krem) kullanılır.
 
-sofa_03, ArmChair_01, painted_wooden_cabinet, potted_plant_02, Ottoman_01, cardboard_box_01,
-wicker_basket_01, rubber_duck_toy (.glb)  ve  assets/tex/laminate_floor_02_*.jpg
+Oda: sofa_03, ArmChair_01, painted_wooden_cabinet, potted_plant_02, Ottoman_01, cardboard_box_01,
+     wicker_basket_01, rubber_duck_toy
+Bahçe: painted_wooden_bench, wine_barrel_01, tree_stump_01, planter_box_01, wooden_crate_02, fern_02,
+     watering_can_metal_01, wooden_bucket_01
+Çatı katı: wooden_bookshelf_worn, WoodenTable_01, vintage_suitcase, plastic_crate_02 (+ fıçı, sandık, kutu, kova)
+Dokular: assets/tex/laminate_floor_02_*, leafy_grass_*, old_wood_floor_* (.jpg)
   Poly Haven (https://polyhaven.com) — Lisans: CC0 (kamu malı).
   gltf-transform ile küçültüldü: dokular 512 px WebP, ağ sadeleştirme.

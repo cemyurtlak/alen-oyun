@@ -4,6 +4,28 @@
 
 ---
 
+## Aşama 33 — Kedileri Bul: kedi ekrana atlıyor, üç mekân, sayma kalktı
+**Tarih:** 31.12.2026
+
+**İstek (Cem):** Seçilen kediler koşarak gelip ekrana zıplasın, sonra gitsinler. Hep aynı mekânda olmasınlar, mekânlar
+değişsin. 1 2 3 4 5 diye saymaya gerek yok.
+
+**Yapılanlar (`js/act/catfind.js`):**
+- Bulunan kedi artık öne dizilmiyor: saklandığı yerden zıplar, orta koridordan koşar, ekrana atlar (kameranın 1,75 m önüne
+  gelir, yüzü kameraya döner ve ekranı kaplar), 0,75 sn sevinçle sallanır, aşağı kayıp gider. "Hop" ve "bop" sesleri.
+- Sayı konuşması kaldırıldı (yalnız gerçek miyav). Pati sayacı duruyor.
+- Üç mekân (`SCENES`): oturma odası (aynı), **bahçe** (çim, tahta çit, tepeler ve gökyüzü, çiçekler; bank, fıçı, kütük,
+  saksı kasası, sandık, eğrelti otları, kova, sulama kabı; 8 saklanma yeri), **çatı katı** (eski tahta zemin, tahta duvar,
+  yuvarlak pencere, kilim; kitaplık, masa, fıçı, sandık, bavullar, karton kutu, plastik kasa; 7 saklanma yeri).
+  İlk mekân rastgele; her tur bitince beyaz geçişle sıradaki mekâna geçilir. Sıradaki mekânın modelleri arka planda iner.
+- Tur sonu: bütün kediler gidince kutlama → yeni mekân (konuşma kuyruğundan bağımsız).
+- Yeni varlıklar: 9 GLB (Poly Haven CC0) + çim ve eski tahta zemin dokuları. `assets/models` toplam 5,0 MB, `assets/tex` 1,2 MB.
+
+**Test durumu:** Headless Chrome 420×820: üç mekânda saklı/uzanmış kedi görüntüleri kontrol edildi; bahçe → çatı katı → oda
+sırasıyla 3 tur oynandı, kediler ekrana atlayıp gitti, mekân değişti. Konsol hatası yok. Gerçek telefonda denenmedi.
+
+---
+
 ## Aşama 32 — "Kediler" bölümü kaldırıldı, yerine 3B "Kedileri Bul" oyunu
 **Tarih:** 31.12.2026
 

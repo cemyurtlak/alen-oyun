@@ -813,3 +813,5 @@ img { -webkit-user-drag: none; }
 .cf-pop b:nth-child(odd) { background: #4aa8ff; }
 @keyframes cfRing { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
 @keyframes cfSpark { from { transform: rotate(var(--a)) translateY(-10px) scale(1); opacity: 1; } to { transform: rotate(var(--a)) translateY(-90px) scale(.3); opacity: 0; } }
+.cf-fade { position: absolute; inset: 0; z-index: 7; background: #fff; opacity: 0; pointer-events: none; transition: opacity .35s; }
+.cf-fade.on { opacity: 1; }
