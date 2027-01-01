@@ -65,6 +65,7 @@
     </button>`;
   }
 
+  let homeScroll = 0;   // ana menüde kalınan yer (Aşama 42): eve dönünce liste en başa sarmaz
   function renderHome(greet) {
     Stats.stop();
     if (typeof SharkTheme !== 'undefined') SharkTheme.stop();
@@ -92,6 +93,7 @@
       </div>`);
     enableReorder($('#tiles'));
     $$('[data-cat]', root).forEach(b => b.onclick = () => { if (b._dragged) return; Sounds.tap(); Stats.start('cat:' + CATEGORIES[+b.dataset.cat].id); Learn.open(CATEGORIES[+b.dataset.cat]); });
+    { const sc = root.querySelector('.home-scroll'); if (sc) { sc.scrollTop = homeScroll; requestAnimationFrame(() => { sc.scrollTop = homeScroll; }); sc.addEventListener('scroll', () => { homeScroll = sc.scrollTop; }, { passive: true }); } }
     $$('[data-act]', root).forEach(b => b.onclick = () => {
       if (b._dragged) return;
       Sounds.tap();

@@ -45,7 +45,7 @@ const Learn = (() => {
   }
 
   function open(cat) {
-    if (cat.id === 'sharks') SharkTheme.start(); else SharkTheme.stop();   // köpek balığı müziği bölüm boyunca çalar, ana menüde susar
+    // Köpek balığı müziği (SharkTheme) Aşama 42'de kapatıldı: Cem kodla üretilen ezgiyi beğenmedi. Gerçek film müziği telifli olduğu için eklenmedi.
     const groups = groupsOf(cat);
     // Tanıtım yok: bölüm doğrudan oyunla başlar, çocuk oynayarak öğrenir (Cem'in isteği)
     if (groups.length === 1) startPlay(cat, 0);
@@ -214,7 +214,7 @@ const Learn = (() => {
     S.q = 0;
     S.score = 0;
     S.last = null;
-    S.total = 10; // her turda 10 soru (Cem'in isteği)
+    S.total = S.cat.questions || 10; // her turda 10 soru; bölüm kendi sayısını verebilir (Yiyecekler: 20)
     nextQuestion();
   }
 
@@ -231,7 +231,7 @@ const Learn = (() => {
     let target = S.bag.pop();
     S.target = target;
     S.last = target;
-    const n = Math.min(Settings.get('optionCount'), S.cat.items.length);
+    const n = Math.min(S.cat.optionCount || Settings.get('optionCount'), S.cat.items.length);   // bölüm kendi seçenek sayısını verebilir (Yiyecekler: 4)
     // Benzer renkler ve SESİ BENZEYEN hayvanlar (ör. aslan–kaplan) aynı soruda birlikte çıkmaz
     const similar = (a, b) => (a.key && b.key && SIMILAR[a.key] && SIMILAR[a.key].includes(b.key)) ||
       (a.snd && b.snd && SOUND_ALIKE.some(g => g.includes(a.snd) && g.includes(b.snd)));
@@ -259,7 +259,7 @@ const Learn = (() => {
     let h = '';
     for (let i = 0; i < S.total; i++) {
       const cls = i < S.score ? 'got' : (i === S.q - 1 ? 'now' : '');
-      h += `<span class="${cls}">${i < S.score ? pic('⭐') : '<i></i>'}</span>`;
+      h += `<span class="${cls}" style="width:min(44px, calc((100vw - 170px) / ${S.total}))">${i < S.score ? pic('⭐') : '<i></i>'}</span>`;
     }
     return h;
   }

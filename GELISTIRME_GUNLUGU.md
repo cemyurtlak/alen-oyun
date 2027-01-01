@@ -4,6 +4,34 @@
 
 ---
 
+## Aşama 42 — Yiyecekler ve Şekiller 4 seçenekli, büyük köpek balıkları, müzik kapatıldı, ana menü kaldığı yerde
+**Tarih:** 01.01.2027
+
+**İstek (Cem):** Yiyeceklerde 4 seçenek çıksın ve daha çok şey sorsun. Şekiller de 4 seçenekli olsun. Köpek balığı hâlâ
+gerçekçi değil, biri çok aşağıda kalmış; müzik çok kötü, internetten gerçek Jaws müziği eklensin. Ana sayfa tuşuna
+basınca menü en başa dönmesin, kalınan yerden devam etsin.
+
+**Yapılanlar:**
+- `js/data.js` + `js/learn.js`: bölüm kendi `optionCount` ve `questions` değerini verebiliyor. Yiyecekler 4 seçenek ve
+  turda 20 soru; Şekiller 4 seçenek. Diğer bölümler ayardaki değerde (3 seçenek, 10 soru).
+- `css/style.css`: seçenek satırları ortada toplanıyor (`align-content: center`), biri aşağıda tek kalmıyor; dikey
+  ekranda 4 seçenek 2×2. Yıldız çubuğu soru sayısına göre küçülüp ekrana sığıyor.
+- Köpek balıkları yeniden çizildi (`shark3_<renk>.webp`): daha yakın açı, renk sırtın dokusunu ve gölgesini koruyarak
+  yıkanıyor, gövde hafifçe yalpalıyor. Kartlar dikey ekranda satır başına bir balık olacak kadar büyütüldü.
+  Eski `shark2_*.webp` dosyaları kullanılmıyor (bilgisayarda ve depoda duruyor).
+- Müzik: kodla üretilen gerilim ezgisi Köpek Balıkları bölümünde ve Baloncuk Patlat'ta kapatıldı. **Gerçek Jaws müziği
+  eklenmedi:** telifli bir film müziği; indirip oyuna koymak mümkün değil. `SharkTheme` kodu duruyor, çağrılmıyor.
+- `js/home.js`: ana menünün kaydırma yeri saklanıyor; eve dönünce aynı yerde açılıyor.
+
+**Değişen dosyalar:** `js/data.js`, `js/learn.js`, `js/home.js`, `js/act/bubbles.js`, `css/style.css`,
+`assets/img/tint/shark3_*.webp` (11), `sw_liste.js`, `sw.js`, belgeler
+
+**Test durumu:** Headless Chrome, hata yok. Yiyecekler ve Şekiller 4 seçenekle 2×2 açıldı, Yiyecekler'de 20 yıldız
+ekrana sığdı. Köpek balıkları alt alta, büyük. Menü 900 piksel aşağıdayken üç bölüme girip çıkıldı, her seferinde
+900'de açıldı. Müzik çalmıyor.
+
+---
+
 ## Aşama 41 — Yüzen 3B köpek balıkları ve müziği, bölümler birleşti, renkli dinozorlar
 **Tarih:** 01.01.2027
 

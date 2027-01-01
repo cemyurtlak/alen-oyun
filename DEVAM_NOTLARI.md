@@ -92,8 +92,10 @@
 | Parmakla Say ve Kaç Parmak? iki ayrı kart (`fingers`, `howmany`; ikisi de `fingerGame`) | Cem'in isteği |
 | Yumurta Sürprizi sorulu; ses bitmeden dokunuş alınmaz, ses kuyruğu yok | Cem: hızlı kırınca sesler geride kalıyordu |
 | Hayvan Evleri kaldırıldı (`homes.js` yüklenmiyor) | Cem: eşleşmeler anlaşılmıyordu |
-| Köpek balığı görselleri `shark2_<renk>.webp`: `assets/models/shark.glb` modelinden çizilmiş 24 karelik saydam canlandırma (sola bakar) | Cem: fotoğraflar sağa sola dönüyordu, gerçekçi yüzsün istedi. Yeniden çizmek için: three.js ile modeli yükle, Swim klibini 24 adımda çiz, PIL ile animasyonlu WebP kaydet |
-| `SharkTheme` (music.js) yalnız Köpek Balıkları bölümünde çalar | Cem'in isteği; telifli film müziği kullanılmaz, özgün ezgi |
+| Köpek balığı görselleri `shark3_<renk>.webp` (shark2 eski sürüm, kullanılmıyor): `assets/models/shark.glb` modelinden çizilmiş 24 karelik saydam canlandırma (sola bakar) | Cem: fotoğraflar sağa sola dönüyordu, gerçekçi yüzsün istedi. Yeniden çizmek için: three.js ile modeli yükle, Swim klibini 24 adımda çiz, PIL ile animasyonlu WebP kaydet |
+| `SharkTheme` (music.js) KAPALI, çağrılmıyor | Cem kodla üretilen ezgiyi beğenmedi, gerçek Jaws müziğini istedi; o telifli, eklenmez. Serbest lisanslı gerçek bir gerilim kaydı bulunursa eklenebilir |
+| Bölüm başına `optionCount` / `questions` (Yiyecekler 4 ve 20, Şekiller 4) | Cem'in isteği |
+| Ana menü kaydırma yeri `homeScroll` ile saklanır | Cem: eve dönünce en başa sarmasın |
 | Arabalar→Taşıtlar, Meyveler→Yiyecekler birleşti; sorular torba yöntemiyle | Cem: bölümler birbirine benziyor, aynı öğeler yineleniyordu |
 | Dinozor Yumurtaları: şekil yok, dinozor yumurta renginde | Cem'in isteği |
 | Sapanda yana nişan: `S.aimX`; bırakınca `vx = −aimX·(3+pull·4)` | Cem: sol arkaya çekince sağa yönelsin |

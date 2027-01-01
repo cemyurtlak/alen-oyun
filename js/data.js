@@ -121,7 +121,7 @@ const CATEGORIES = [
   {
     id: 'sharks', tr: 'Köpek Balıkları', en: 'Sharks', icon: '🦈', type: 'pic', bg: '#0b4f8a', theme: 'ocean',
     qEn: 'Which one is the {en}?', qTr: 'Hangisi {tr}?', colorNames: true,
-    items: COLORS.map(c => ({ key: c.key, tr: c.tr + ' köpek balığı', en: c.en + ' shark', src: tintSrc('shark2', c.key), color: c.hex }))
+    items: COLORS.map(c => ({ key: c.key, tr: c.tr + ' köpek balığı', en: c.en + ' shark', src: tintSrc('shark3', c.key), color: c.hex }))
   },
   {
     // Aşama 41: Arabalar ve Taşıtlar tek kartta birleşti (Cem: ikisi birbirine çok benziyor)
@@ -156,6 +156,7 @@ const CATEGORIES = [
   {
     // Aşama 41: Meyveler ve Yiyecekler tek kartta birleşti; anlaşılmayan Pilav görseli çıkarıldı
     id: 'foods', tr: 'Yiyecekler', en: 'Foods', icon: '🍎', type: 'pic', bg: '#fff1e0',
+    optionCount: 4, questions: 20,   // Aşama 42 (Cem): 4 seçenek, turda 20 soru
     qEn: 'Which one is the {en}?', qTr: 'Hangisi {tr}?',
     items: FRUITS.concat(FOODS)
   },
@@ -168,6 +169,7 @@ const CATEGORIES = [
   },
   {
     id: 'shapes', tr: 'Şekiller', en: 'Shapes', icon: '⭐', type: 'shape', bg: '#ffe6f4',
+    optionCount: 4,   // Aşama 42 (Cem)
     qEn: 'Which one is the {en}?', qTr: 'Hangisi {tr}?',
     items: [
       { tr: 'Daire', en: 'Circle', shape: 'circle', color: '#ff2d2d' },

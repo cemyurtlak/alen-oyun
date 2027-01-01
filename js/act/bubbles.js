@@ -150,7 +150,7 @@ G.activities.bubbles = () => {
     const el = document.createElement('button');
     el.className = 'swimmer ' + kind;
     let size, src, col = null, v;
-    if (kind === 'shark') { col = rand(COLORS); src = tintSrc('shark2', col.key); size = Math.max(190, vm * 0.46); v = W / 9 + 40; }
+    if (kind === 'shark') { col = rand(COLORS); src = tintSrc('shark3', col.key); size = Math.max(190, vm * 0.46); v = W / 9 + 40; }
     else { src = rand(FISH); size = Math.max(64, vm * (0.11 + Math.random() * 0.06)); v = 40 + Math.random() * 50; }
     el.innerHTML = `<img src="${src}" alt="" draggable="false">`;
     el.style.width = el.style.height = size + 'px';
@@ -205,7 +205,6 @@ G.activities.bubbles = () => {
       const y = s.y + Math.sin(s.ph) * (s.kind === 'shark' ? 14 : 9);
       // görseller sola bakar: sağa giderken çevrilir
       s.el.style.transform = `translate(${s.x - s.size / 2}px, ${y - s.size / 2}px) scaleX(${s.dir > 0 ? -1 : 1}) rotate(${Math.sin(s.ph * 1.7) * (s.flee ? 9 : 4)}deg)`;
-      if (s === shark) sharkMusic(dt, Math.min(1, s.t * s.v / (W + s.size * 2)));
       if (s.x < -s.size * 1.2 || s.x > W + s.size * 1.2) { s.el.remove(); swimmers.splice(i, 1); if (shark === s) shark = null; }
     }
   }
