@@ -1,7 +1,7 @@
 /* =========================================================
-   BALONU ÜFLE — mikrofona üfledikçe balon şişer, sonunda patlar!
-   Üfleme ağız-dudak kaslarını çalıştırır (konuşma ve yemek için faydalı).
-   Mikrofon yoksa balona dokunarak şişirilir.
+   BALONU ÜFLE — balona dokundukça şişer, sonunda patlar!
+   Mikrofon KULLANILMAZ (Aşama 38, Cem: oyunun hiçbir yerinde mikrofon olmasın; mikrofon açılınca
+   telefon sesi kendi kendine yükseltiyordu). Her dokunuş bir "fuu" pompası.
    ========================================================= */
 G.activities.blow = () => {
   const { $, rand, wait, TR, EN } = G;
@@ -12,7 +12,7 @@ G.activities.blow = () => {
       <div class="blow-meter"><div id="meter"></div></div>
       <button class="blow-balloon" id="bal"><img class="pic" id="bimg" alt="" draggable="false"></button>
       <div class="pump">${pic('🌬️')}</div>
-      <div class="blow-tip" id="tip">${pic('😮')}<span>Fuuu! Üfle! · Blow!</span></div>
+      <div class="blow-tip" id="tip">${pic('😮')}<span>Balona dokun! · Tap the balloon!</span></div>
     </div>`);
   G.bindHome(root);
 
@@ -62,23 +62,5 @@ G.activities.blow = () => {
   (async () => {
     newBalloon();
     await Speech.seq([300, { t: 'Balonu üfle! Fuuuu!', l: TR, pitch: 1.3 }, 150, { t: 'Blow the balloon!', l: EN, pitch: 1.3 }]);
-    const ok = await Mic.ensure();
-    if (!G.alive(id)) { Mic.release(); return; }
-    G.onLeave(() => Mic.release());   // çıkınca mikrofon kapanır, telefonun sesi eski düzeyine döner
-    if (!ok) { $('#tip span').textContent = 'Balona dokun! · Tap the balloon!'; return; }
-    // Üfleme döngüsü: ses seviyesi eşiği aşınca balon büyür, sessizlikte azıcık söner
-    let base = 0.01;
-    const t0 = performance.now();
-    function tick() {
-      if (!G.alive(id)) return;
-      const l = Mic.level();
-      if (performance.now() - t0 < 600) base = Math.max(base, l * 1.5);
-      else if (!popping) {
-        if (l > Math.max(0.035, base * 2.5)) { grow(Math.min(0.02, l * 0.06)); bal.classList.add('blowing'); }
-        else { size = Math.max(0, size - 0.0015); render(); bal.classList.remove('blowing'); }
-      }
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
   })();
 };

@@ -86,7 +86,7 @@
 | Kedi Koşusu 3B (`catrun.js`): catfind ile aynı kedi modeli, renk dokusu ve atlama; test kancası `__crTest` → `__cr` | Cem: fotoğraflar yürüyordu, gerçekçi hareket eden 3B kedi istedi |
 | Sapan (`sling.js`): atışlar `shots[]` içinde, sapan hemen dolar (en çok 6 atış) | Cem: beklemeden art arda atmak istiyor |
 | Baloncuk: balık/köpek balığı `swimmers[]` (JS ile yüzer, `.swimmer` düğmesi); gerilim müziği kodla üretilir | Cem Jaws müziği istedi; telifli, kopyalanmaz → özgün motif |
-| Balonu Üfle ve Ses Taklidi'nden çıkınca `Mic.release()` | Mikrofon açıkken telefon sesi arama kanalına alıp yükseltiyor; açık kalınca her oyuna taşınıyordu |
+| Oyunda mikrofon YOK (Aşama 38): Ses Taklidi kaldırıldı, Balonu Üfle dokunmayla; `mic.js`, `imitate.js`, `parrot.js` yüklenmiyor | Cem: mikrofon açılınca telefon sesi kendi kendine yükseltiyordu; "oyunun hiçbir yerinde mikrofon ihtiyacı olmasın". Mikrofonlu oyun ekleme |
 | Sapanda yana nişan: `S.aimX`; bırakınca `vx = −aimX·(3+pull·4)` | Cem: sol arkaya çekince sağa yönelsin |
 | Penguen yanal hareketi dünya koordinatında (`S.wx`, `S.vx`); pist kıvrımı otomatik izlenmez, çitten seker | Cem: kendi kendine ortalaması fiziğe aykırı |
 | Yüzdelik `padding` kullanılmaz | Yüzde, düğme yerine kapsayıcı genişliğine göre hesaplanıyor → görseller küçülüyordu |
@@ -111,9 +111,7 @@
 
 ## Bilinen sorunlar / sınırlamalar
 - iOS Safari tam ekran API'sini desteklemez → "Ana ekrana ekle" ile açılınca tam ekran olur.
-- Balonu Üfle açıkken (mikrofon açık) telefonda ses düzeyi yükselebilir; bu telefonun davranışı, tarayıcıdan kapatılamıyor. Rahatsız ederse oyun dokunmayla şişirmeye çevrilebilir.
 - Balıklara dokununca ad söylenmiyor: "Balık / Fish" kaydı yok (ElevenLabs'ten üretilirse eklenir).
-- Mikrofon algılama eşiği gürültülü ortamda hassas olabilir; gerçek cihazda Alen'le denenip ayarlanmalı (`mic.js` → `thr`).
 - Konuşan Kedi: `MediaRecorder` + `decodeAudioData` gerektirir (Chrome/Edge/Safari 14.1+).
 - Kaydı olmayan taşıtlar (yarış arabası, motosiklet, gemi, bisiklet, traktör, roket) sessiz; istenirse BBC'den gerçek kayıt eklenebilir.
 - ElevenLabs kesimleri otomatik doğrulandı ama kulakla dinlenmedi; hatalı kesim bildirilirse o paket yeniden üretilir.

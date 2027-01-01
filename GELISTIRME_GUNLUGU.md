@@ -4,6 +4,27 @@
 
 ---
 
+## Aşama 38 — Oyunda mikrofon kalmadı: Ses Taklidi kaldırıldı, Balonu Üfle dokunmayla
+**Tarih:** 01.01.2027
+
+**İstek (Cem):** Ses Taklidi oyundan kaldırılsın (zaten doğru çalışmıyordu). Balonu Üfle'de mikrofona gerek olmasın.
+Oyunun hiçbir yerinde mikrofon ihtiyacı olmasın.
+
+**Yapılanlar:**
+- `js/data.js`: Ses Taklidi (`copy`) etkinlik listesinden çıkarıldı. Ana menüde 15 oyun kaldı.
+- `index.html`: `js/mic.js` ve `js/act/imitate.js` artık yüklenmiyor. `sw.js` ön yükleme listesinden `mic.js` çıkarıldı.
+- `js/act/blow.js`: mikrofon kodu silindi. Balon dokundukça şişiyor (8–9 dokunuşta patlar); ipucu "Balona dokun!".
+- `js/home.js`: oyun süreleri listesinde eski Ses Taklidi kaydı "Ses Taklidi (kaldırıldı)" adıyla görünür.
+- `js/mic.js`, `js/act/imitate.js` dosyaları klasörde duruyor ama kullanılmıyor (silmek için Cem'in onayı gerekir).
+
+**Değişen dosyalar:** `js/data.js`, `index.html`, `sw.js`, `sw_liste.js`, `js/act/blow.js`, `js/home.js`, `README.md`,
+`DEVAM_NOTLARI.md`, `GELISTIRME_GUNLUGU.md`
+
+**Test durumu:** Headless Chrome: Ses Taklidi kutusu yok, 15 oyun var. Balon 9 dokunuşta patladı. Sayfa mikrofonu hiç
+istemedi (getUserMedia çağrısı 0), `Mic` nesnesi yüklü değil. Hata yok.
+
+---
+
 ## Aşama 37 — Ses Taklidi'nden çıkınca da mikrofon kapanıyor
 **Tarih:** 01.01.2027
 

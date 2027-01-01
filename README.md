@@ -33,7 +33,6 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 | **Meyve Kavanozu** 🍓 | İçi görünen cam kavanoz; ekrana dokundukça o hizadan meyve düşer (sıradaki meyve üstte görünür). Aynı türden 3 meyve birbirine değince hepsi aynı anda konfetiyle patlar, adı söylenir (Elma! Apple!). Kavanoz dolarsa hepsi patlar, yeniden başlar |
 | **Kedileri Bul** 🐈 | 3B, gerçekçi eşyalı üç mekân sırayla gelir: oturma odası, bahçe, çatı katı. Her mekânda 5 kedi saklanır; kulağı, başı ya da kuyruğu görünür, arada bir başını uzatır. Kediye dokununca miyavlar, saklandığı yerden zıplar, koşarak öne gelir ve ekrana atlar (yüzü ekranı kaplar), sonra aşağı kayıp gider. 7 sn bulunamazsa bir kedi miyavlayıp iyice çıkar. Hepsi bulununca kutlama ve başka mekân |
 | **Kedi Koşusu** | 3B çimenli patikada animasyonlu 3B kediler (6 renk) uzaktan koşarak gelir ve **ekrana atlar**, camda pati izi bırakır. Her atlayan kedi gerçek bir miyavla atlar; dokunulan kedi hemen atlar ve sayılır (1–10, 10'da kutlama). Boş yere dokununca yeni kedi gelir. |
-| **Ses Taklidi** | İnek "Mööö", **uluyan köpek** "Auuuu", kedi, ördek, tavuk... Sesi dinler, hece hece duyar, "Sen yap!" der. Mikrofon çocuğun ses çıkarmasını algılar ve **her denemeyi** ödüllendirir. |
 | **Parmakla Say** | Dokundukça parmaklar açılır ve sayılır (1–10); "Kaç tane?" modunda parmak sayısını bulur. |
 | **Yumurta Sürprizi** | Renkli yumurtaya **bir kez** dokun, çatlasın; içinden civciv, ördek, kedi, baykuş... çıksın. Gerçek sesi ve adı duyulur; art arda dokununca sesler sıraya girer, hiçbiri atlanmaz. |
 | Dinozor Yumurtaları 🦕 | Yumurtaların önünde aynı renkte şekiller; şekle dokun → "Kırmızı! Üçgen!", yumurta çatlar, dinozor çıkar |
@@ -43,7 +42,7 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 | **Balon Patlat** | Renkli balonlar aşağıdan sürekli uçar, dokununca patlar; bazılarının altında sürpriz hayvan vardır. |
 | Baloncuk Patlat 🫧 | Su altında yükselen baloncuklara dokun: blop! İçindeki hayvan (36 hayvandan biri) kurtulur, gerçek sesi ve adı duyulur; boş baloncuklar sayılır. Arkada yüzen balıklara ve ara sıra geçen renkli köpek balığına da dokunulur; köpek balığı gelirken gerilim müziği çalar, dokununca rengiyle adı söylenir |
 | **Sapan** | Sapan ekranın altında: hayvanı **kendine doğru geri çek** — nişanlanan balon parlak halkayla gösterilir — **bırak** → hayvan tam o balona uçar. Dikey ve yatay ekranda balonlar hep görünür. Balona dokunmak da otomatik atış yapar. Atışlar beklemeden art arda yapılabilir. |
-| **Balonu Üfle** | Mikrofona üfledikçe balon şişer ve patlar (ağız-dudak kaslarını çalıştırır). Çıkınca mikrofon kapanır. |
+| **Balonu Üfle** | Balona dokundukça şişer ve patlar; her balonun rengi söylenir. Mikrofon kullanılmaz. |
 
 ## Kullanım
 
@@ -53,9 +52,7 @@ yanlışta kısa **"Hayıııır!"** (hemen yeniden denenebilir). 2 yanlıştan 
 4. **Ebeveyn ayarları:** sol üstteki ⚙️ düğmesine **basılı tutun** (çocuk yanlışlıkla açmasın diye).
    Çocuğun adı, seçenek sayısı (2–4), soru sayısı, konuşma dili, soru sırası (önce İngilizce/Türkçe).
 
-> **Mikrofon:** Ses Taklidi ve Balonu Üfle mikrofon izni ister.
-> Mikrofon yalnızca ses *seviyesini* ölçer; hiçbir şey kaydedilip bir yere gönderilmez
-> Mikrofon izni yoksa ebeveyn 👍 düğmesine basar.
+> **Mikrofon:** Oyunun hiçbir yerinde mikrofon kullanılmaz ve izin istenmez (Aşama 38).
 
 
 ## Ana sayfa
@@ -99,12 +96,12 @@ js/audiocache.js      Ortak ses motoru (önceden yükleme, gecikmesiz çalma)
 js/speech.js          Konuşma kayıtlarını çalar (ElevenLabs Piku; bilgisayar sesi yok)
 js/sounds.js          Alkış, ta-da, "vuuu", patlama, çıtır sesleri
 js/animalsounds.js    Hayvan/taşıt sesleri (sadece gerçek kayıtlar)
-js/mic.js             Mikrofon: ses ve üfleme algılama
+js/mic.js             (kullanılmıyor; mikrofon Aşama 38'de kaldırıldı)
 js/music.js           Dans müziği (özgün ezgiler)
 js/core.js            Ortak altyapı: ekran, konfeti, kutlama, eller (parmak)
 js/learn.js           Öğren + soru-cevap motoru
 js/home.js            Başla ekranı, ana sayfa, ayarlar
-js/act/*.js           Oyunlar: penguin, bottles (Şişeleri Vur), fruits (Meyve Kavanozu), catrun, imitate (Ses Taklidi),
+js/act/*.js           Oyunlar: penguin, bottles (Şişeleri Vur), fruits (Meyve Kavanozu), catrun, 
                       dino, pegs (Çekiç), roll, fingers, eggs, homes, sling, pop, bubbles, blow
                       (dance.js ve feed.js artık oyunda kullanılmıyor; Aşama 30'da listeden çıkarıldı)
 assets/img/real/      Gerçek hayvan fotoğrafları (KAYNAK.txt)
