@@ -4,6 +4,21 @@
 
 ---
 
+## Aşama 37 — Ses Taklidi'nden çıkınca da mikrofon kapanıyor
+**Tarih:** 01.01.2027
+
+**İstek (Cem):** Artık hiçbir yerde ses kendi kendine açılmayacak, değil mi?
+
+**Yapılanlar:** Kontrol edildi: mikrofonu iki oyun kullanıyor, Balonu Üfle ve Ses Taklidi. Aşama 36'da yalnızca Balonu
+Üfle düzeltilmişti. `js/act/imitate.js`: Ses Taklidi'nden çıkınca da `Mic.release()` çağrılıyor.
+Bu iki oyunun içindeyken (mikrofon açıkken) telefon sesi yükseltebilir; bu tarayıcıdan kapatılamıyor.
+
+**Değişen dosyalar:** `js/act/imitate.js`, `sw_liste.js`, `sw.js`, `GELISTIRME_GUNLUGU.md`, `DEVAM_NOTLARI.md`
+
+**Test durumu:** Sözdizimi denetlendi; Balonu Üfle'deki aynı çağrı Aşama 36'da denenmişti. Gerçek telefonda denenmedi.
+
+---
+
 ## Aşama 36 — Kedi Koşusu 3B, Sapan'da art arda atış, dokunulabilen balıklar ve köpek balığı, üflemede ses düzeyi
 **Tarih:** 01.01.2027
 

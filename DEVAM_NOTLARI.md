@@ -86,7 +86,7 @@
 | Kedi Koşusu 3B (`catrun.js`): catfind ile aynı kedi modeli, renk dokusu ve atlama; test kancası `__crTest` → `__cr` | Cem: fotoğraflar yürüyordu, gerçekçi hareket eden 3B kedi istedi |
 | Sapan (`sling.js`): atışlar `shots[]` içinde, sapan hemen dolar (en çok 6 atış) | Cem: beklemeden art arda atmak istiyor |
 | Baloncuk: balık/köpek balığı `swimmers[]` (JS ile yüzer, `.swimmer` düğmesi); gerilim müziği kodla üretilir | Cem Jaws müziği istedi; telifli, kopyalanmaz → özgün motif |
-| Balonu Üfle'den çıkınca `Mic.release()` | Mikrofon açıkken telefon sesi arama kanalına alıp yükseltiyor; açık kalınca her oyuna taşınıyordu |
+| Balonu Üfle ve Ses Taklidi'nden çıkınca `Mic.release()` | Mikrofon açıkken telefon sesi arama kanalına alıp yükseltiyor; açık kalınca her oyuna taşınıyordu |
 | Sapanda yana nişan: `S.aimX`; bırakınca `vx = −aimX·(3+pull·4)` | Cem: sol arkaya çekince sağa yönelsin |
 | Penguen yanal hareketi dünya koordinatında (`S.wx`, `S.vx`); pist kıvrımı otomatik izlenmez, çitten seker | Cem: kendi kendine ortalaması fiziğe aykırı |
 | Yüzdelik `padding` kullanılmaz | Yüzde, düğme yerine kapsayıcı genişliğine göre hesaplanıyor → görseller küçülüyordu |

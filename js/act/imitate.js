@@ -139,7 +139,8 @@
       if (!await Speech.seq(G.both(cfg.introTr, cfg.introEn))) return;
       // izin penceresi cevaplanmazsa oyun beklemesin (izin sonradan verilirse mikrofon yine kullanılır)
       const ok = await Promise.race([Mic.ensure(), wait(5000).then(() => false)]);
-      if (!G.alive(id0)) return;
+      if (!G.alive(id0)) { Mic.release(); return; }
+      G.onLeave(() => Mic.release());   // çıkınca mikrofon kapanır (Aşama 37): telefonun sesi eski düzeyine döner
       if (!ok) G.toast('Mikrofon kapalı — çocuk söyleyince 👍 düğmesine basın', 4200);
       run();
     })();
